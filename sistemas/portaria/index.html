@@ -10,19 +10,20 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
     :root {
-      --bg: #07130d;
-      --bg-surface: #0f241a;
-      --bg-surface-raised: #153325;
-      --border: rgba(181, 201, 154, 0.18);
-      --border-accent: rgba(249, 195, 31, 0.35);
-      --gold: #f9c31f;
-      --gold-deep: #c9980e;
-      --text: #f0f6f2;
-      --text-muted: #9bb7a7;
-      --emerald: #00a878;
-      --danger: #ef4444;
-      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
-      --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.55);
+      --bg: #f4f6fa;
+      --bg-surface: #ffffff;
+      --bg-surface-raised: #f8fafc;
+      --border: #e2e8f0;
+      --border-accent: #cbd5e1;
+      --primary: #2563eb;
+      --primary-deep: #1d4ed8;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -40,17 +41,20 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background-image: radial-gradient(circle at 50% 0%, #10261b 0%, #07130d 70%);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(219, 234, 254, 0.6) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(254, 243, 199, 0.5) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(241, 245, 249, 0.8) 0px, transparent 50%);
       background-attachment: fixed;
       padding-bottom: 5rem;
     }
 
-    /* Topbar */
+    /* Topbar Clara e Nítida */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 28, 20, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -59,6 +63,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .brand-area {
@@ -70,15 +75,16 @@
     }
 
     .brand-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: #ffffff;
-      padding: 3px;
+      padding: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(249, 195, 31, 0.5);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
       flex-shrink: 0;
     }
 
@@ -91,15 +97,15 @@
     .brand-text h1 {
       font-family: 'Cinzel', serif;
       font-size: 0.95rem;
-      font-weight: 700;
-      color: #ffffff;
+      font-weight: 800;
+      color: var(--text);
       line-height: 1.1;
     }
 
     .brand-text span {
       font-size: 0.72rem;
-      color: var(--gold);
-      font-weight: 600;
+      color: var(--primary);
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -111,21 +117,22 @@
     }
 
     .btn-sync {
-      background: rgba(249, 195, 31, 0.12);
-      border: 1px solid var(--border-accent);
-      color: var(--gold);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.76rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       transition: all 0.2s var(--ease);
     }
     .btn-sync:hover {
-      background: rgba(249, 195, 31, 0.2);
+      background: #dbeafe;
+      border-color: #93c5fd;
     }
     .btn-sync.spinning svg {
       animation: spin 0.8s linear infinite;
@@ -135,21 +142,23 @@
     }
 
     .btn-back-hub {
-      background: transparent;
+      background: #f8fafc;
       border: 1px solid var(--border);
       color: var(--text-muted);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.76rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      transition: all 0.2s var(--ease);
     }
     .btn-back-hub:hover {
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-accent);
     }
 
     /* Container Principal */
@@ -157,22 +166,22 @@
       width: 100%;
       max-width: 900px;
       margin: 0 auto;
-      padding: 1rem 1rem 2rem;
+      padding: 1.25rem 1rem 2rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.15rem;
     }
 
     /* Caixa de Busca com Foco Rápido */
     .search-card {
       background: var(--bg-surface);
-      border: 1.5px solid var(--border-accent);
-      border-radius: 16px;
-      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .search-input-wrap {
@@ -184,7 +193,7 @@
     .search-icon {
       position: absolute;
       left: 14px;
-      color: var(--gold);
+      color: var(--primary);
       pointer-events: none;
       display: flex;
       align-items: center;
@@ -192,36 +201,38 @@
 
     .search-field {
       width: 100%;
-      background: var(--bg-surface-raised);
-      border: 1px solid rgba(181, 201, 154, 0.25);
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 14px 44px 14px 44px;
-      color: #ffffff;
+      color: var(--text);
       font-family: inherit;
       font-size: 1.05rem;
-      font-weight: 500;
+      font-weight: 600;
       outline: none;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     }
 
     .search-field:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(249, 195, 31, 0.15);
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
     .search-field::placeholder {
-      color: #a3bea8;
+      color: var(--text-subtle);
       font-size: 0.95rem;
+      font-weight: 400;
     }
 
     .btn-clear-search {
       position: absolute;
       right: 12px;
-      background: rgba(255, 255, 255, 0.1);
+      background: #e2e8f0;
       border: none;
       color: var(--text-muted);
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: none;
       align-items: center;
@@ -230,8 +241,8 @@
       cursor: pointer;
     }
     .btn-clear-search:hover {
-      background: rgba(239, 68, 68, 0.3);
-      color: #ffffff;
+      background: #cbd5e1;
+      color: var(--text);
     }
 
     /* Pílulas de Filtro (Fila do Ônibus) */
@@ -246,7 +257,7 @@
 
     .pill-btn {
       white-space: nowrap;
-      background: #0d1e15;
+      background: #f1f5f9;
       border: 1px solid var(--border);
       color: var(--text-muted);
       border-radius: 20px;
@@ -261,15 +272,15 @@
     }
 
     .pill-btn:hover {
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
+      background: #e2e8f0;
+      color: var(--text);
     }
 
     .pill-btn.active {
-      background: var(--gold);
-      color: #07130d;
-      border-color: var(--gold);
-      box-shadow: 0 2px 8px rgba(249, 195, 31, 0.3);
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-deep);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
     }
 
     /* Barra de Estatísticas */
@@ -278,20 +289,24 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 0.25rem;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
     .stats-bar strong {
-      color: #ffffff;
+      color: var(--text);
     }
 
     .sync-status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
-      color: #8fa799;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 12px;
     }
 
     .sync-dot {
@@ -305,24 +320,25 @@
     .students-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .student-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
+      border-radius: 16px;
+      padding: 1.15rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+      gap: 0.85rem;
+      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
 
     .student-card:hover {
-      border-color: rgba(249, 195, 31, 0.35);
+      border-color: #93c5fd;
       transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
     }
 
     .card-top {
@@ -342,9 +358,9 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: #142e22;
-      border: 1px solid var(--border-accent);
-      color: var(--gold);
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -356,7 +372,7 @@
     .student-name-block h2 {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text);
       line-height: 1.25;
       margin-bottom: 4px;
     }
@@ -369,7 +385,7 @@
     }
 
     .tag {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
@@ -378,20 +394,21 @@
     }
 
     .tag-idade {
-      background: rgba(255, 255, 255, 0.08);
-      color: #d1ded7;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
     }
 
     .tag-turno-manha {
-      background: rgba(249, 195, 31, 0.15);
-      color: #f9c31f;
-      border: 1px solid rgba(249, 195, 31, 0.3);
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
     }
 
     .tag-turno-tarde {
-      background: rgba(59, 130, 246, 0.15);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
     }
 
     /* Linhas de Ônibus com Cores Vibrantes e Distintas */
@@ -399,7 +416,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 8px;
@@ -408,39 +425,39 @@
     }
 
     .bus-linha-04 {
-      background: rgba(234, 88, 12, 0.18);
-      color: #fb923c;
-      border: 1px solid #ea580c;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1.5px solid #fdba74;
     }
     .bus-linha-10 {
-      background: rgba(37, 99, 235, 0.18);
-      color: #60a5fa;
-      border: 1px solid #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
     }
     .bus-linha-24 {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-      border: 1px solid #059669;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1.5px solid #6ee7b7;
     }
     .bus-linha-30 {
-      background: rgba(147, 51, 234, 0.18);
-      color: #c084fc;
-      border: 1px solid #9333ea;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1.5px solid #fda4af;
     }
     .bus-linha-44 {
-      background: rgba(202, 138, 4, 0.18);
-      color: #facc15;
-      border: 1px solid #ca8a04;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1.5px solid #fde68a;
     }
     .bus-linha-03 {
-      background: rgba(13, 148, 136, 0.18);
-      color: #2dd4bf;
-      border: 1px solid #0d9488;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1.5px solid #5eead4;
     }
     .bus-padrao {
-      background: rgba(249, 195, 31, 0.14);
-      color: #f9c31f;
-      border: 1px solid rgba(249, 195, 31, 0.4);
+      background: #f8fafc;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
     }
 
     /* Detalhes Médios */
@@ -448,28 +465,29 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 6px;
-      background: rgba(7, 19, 13, 0.6);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
     }
 
     .detail-row {
       display: flex;
       align-items: baseline;
-      gap: 6px;
-      color: #c6d6ce;
+      gap: 8px;
+      color: var(--text);
     }
     .detail-label {
       color: var(--text-muted);
       font-weight: 600;
       font-size: 0.78rem;
-      min-width: 80px;
+      min-width: 85px;
       flex-shrink: 0;
     }
     .detail-val {
-      font-weight: 500;
-      color: #ffffff;
+      font-weight: 600;
+      color: var(--text);
       word-break: break-word;
     }
 
@@ -488,58 +506,65 @@
       gap: 6px;
       padding: 10px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.15s var(--ease), opacity 0.15s var(--ease);
+      border: 1.5px solid transparent;
+      transition: transform 0.15s var(--ease), background 0.15s var(--ease);
     }
     .btn-action:active {
       transform: scale(0.97);
     }
 
     .btn-call {
-      background: rgba(59, 130, 246, 0.16);
-      border-color: rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
     }
     .btn-call:hover {
-      background: rgba(59, 130, 246, 0.25);
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
     }
 
     .btn-wa {
-      background: rgba(37, 211, 102, 0.16);
-      border-color: rgba(37, 211, 102, 0.4);
-      color: #6ee7b7;
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
     }
     .btn-wa:hover {
-      background: rgba(37, 211, 102, 0.25);
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
     }
 
     .btn-view-more {
       grid-column: span 2;
-      background: transparent;
-      border: 1px dashed var(--border);
+      background: #f8fafc;
+      border: 1px dashed var(--border-accent);
       color: var(--text-muted);
-      font-size: 0.76rem;
-      padding: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px;
       border-radius: 8px;
       text-align: center;
       cursor: pointer;
+      transition: all 0.15s var(--ease);
     }
     .btn-view-more:hover {
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
+      background: #f1f5f9;
+      color: var(--text);
+      border-color: #94a3b8;
     }
 
     /* Modal Completo do Aluno */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 10, 7, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 100;
       display: none;
       align-items: flex-end;
@@ -555,11 +580,11 @@
       width: 100%;
       max-width: 540px;
       max-height: 85vh;
-      background: #0d2217;
-      border: 1px solid var(--border-accent);
+      background: #ffffff;
+      border: 1px solid var(--border);
       border-radius: 24px 24px 0 0;
       padding: 1.5rem;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.2);
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -581,7 +606,7 @@
     }
 
     .btn-close-sheet {
-      background: rgba(255, 255, 255, 0.1);
+      background: #f1f5f9;
       border: none;
       color: var(--text-muted);
       width: 32px;
@@ -592,6 +617,11 @@
       justify-content: center;
       font-size: 16px;
       cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .btn-close-sheet:hover {
+      background: #e2e8f0;
+      color: var(--text);
     }
 
     /* Estado Vazio */
@@ -607,8 +637,8 @@
 
     /* Destaque de Busca */
     mark {
-      background: rgba(249, 195, 31, 0.35);
-      color: #ffffff;
+      background: #fde68a;
+      color: #0f172a;
       border-radius: 2px;
       padding: 0 2px;
     }
@@ -633,7 +663,7 @@
 </head>
 <body>
 
-  <!-- Topbar Fixa -->
+  <!-- Topbar Fixa e Clara -->
   <header class="topbar">
     <div class="brand-area">
       <div class="brand-emblem">
@@ -724,8 +754,8 @@
     <div class="modal-sheet">
       <div class="sheet-header">
         <div>
-          <span style="font-size: 0.72rem; color: var(--gold); font-weight: 700; text-transform: uppercase;">Dossiê de Transporte</span>
-          <h2 id="modalStudentName" style="color: #ffffff; font-size: 1.15rem; font-weight: 800; margin-top: 2px;">Nome do Aluno</h2>
+          <span style="font-size: 0.72rem; color: var(--primary); font-weight: 700; text-transform: uppercase;">Dossiê de Transporte</span>
+          <h2 id="modalStudentName" style="color: var(--text); font-size: 1.15rem; font-weight: 800; margin-top: 2px;">Nome do Aluno</h2>
         </div>
         <button class="btn-close-sheet" id="btnCloseModal">✕</button>
       </div>
@@ -889,7 +919,7 @@
             studentsList.innerHTML = `
               <div class="empty-state">
                 <div class="empty-state-icon">⚠️</div>
-                <p style="font-weight:700; color:#fff;">Não foi possível carregar a planilha online</p>
+                <p style="font-weight:700; color:var(--text);">Não foi possível carregar a planilha online</p>
                 <p style="font-size:0.84rem; margin-top:4px;">Verifique a internet do dispositivo e tente atualizar novamente.</p>
               </div>
             `;
@@ -953,7 +983,7 @@
           studentsList.innerHTML = `
             <div class="empty-state">
               <div class="empty-state-icon">🔍</div>
-              <p style="font-weight:700; color:#fff;">Nenhum estudante encontrado</p>
+              <p style="font-weight:700; color:var(--text);">Nenhum estudante encontrado</p>
               <p style="font-size:0.84rem; margin-top:4px;">Verifique o nome digitado ou limpe os filtros de linha/turno.</p>
             </div>
           `;
@@ -987,7 +1017,7 @@
                     <span class="tag ${isTarde ? 'tag-turno-tarde' : 'tag-turno-manha'}">
                       ${isTarde ? '⛅ Tarde' : '☀️ Manhã'}
                     </span>
-                    ${aluno.observacoes ? `<span class="tag" style="background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.35);">⚠️ Atenção</span>` : ''}
+                    ${aluno.observacoes ? `<span class="tag" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5;">⚠️ Aviso</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -1005,12 +1035,12 @@
               </div>
               <div class="detail-row">
                 <span class="detail-label">Endereço:</span>
-                <span class="detail-val" style="font-size:0.8rem;">${destacarTexto(aluno.endereco, busca) || 'Não informado'}</span>
+                <span class="detail-val" style="font-size:0.82rem;">${destacarTexto(aluno.endereco, busca) || 'Não informado'}</span>
               </div>
               ${aluno.observacoes ? `
-                <div class="detail-row" style="color:#fca5a5;">
-                  <span class="detail-label" style="color:#fca5a5;">Aviso:</span>
-                  <span class="detail-val">${aluno.observacoes}</span>
+                <div class="detail-row" style="color:#b91c1c;">
+                  <span class="detail-label" style="color:#b91c1c;">Aviso:</span>
+                  <span class="detail-val" style="color:#b91c1c;">${aluno.observacoes}</span>
                 </div>
               ` : ''}
             </div>
@@ -1026,7 +1056,7 @@
                   <span>WhatsApp</span>
                 </a>
               ` : `
-                <div style="grid-column: span 2; text-align:center; font-size:0.78rem; color:#8fa799; padding: 6px;">
+                <div style="grid-column: span 2; text-align:center; font-size:0.78rem; color:#64748b; padding: 6px;">
                   Telefone não cadastrado na ficha
                 </div>
               `}
@@ -1060,14 +1090,14 @@
             </span>
           </div>
 
-          <div style="background:rgba(0,0,0,0.3); border-radius:12px; padding:12px; font-size:0.86rem; line-height:1.6;">
-            <div><strong>Nº Matrícula:</strong> ${aluno.matricula || 'Não informada'}</div>
-            <div><strong>Data Nascimento:</strong> ${aluno.dataNascimento || 'Não informada'} (${aluno.idade || '--'} anos)</div>
-            <div><strong>Nome do Responsável:</strong> ${aluno.responsavel || 'Não informado'}</div>
-            <div><strong>Telefone:</strong> ${aluno.telefone || 'Não informado'}</div>
-            <div><strong>Endereço Completo:</strong> ${aluno.endereco || 'Não informado'}</div>
-            <div><strong>Status da Carteirinha:</strong> ${aluno.statusCarteirinha}</div>
-            ${aluno.observacoes ? `<div style="color:#fca5a5; margin-top:6px;"><strong>Observações:</strong> ${aluno.observacoes}</div>` : ''}
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px; font-size:0.88rem; line-height:1.7;">
+            <div><strong style="color:#475569;">Nº Matrícula:</strong> ${aluno.matricula || 'Não informada'}</div>
+            <div><strong style="color:#475569;">Data Nascimento:</strong> ${aluno.dataNascimento || 'Não informada'} (${aluno.idade || '--'} anos)</div>
+            <div><strong style="color:#475569;">Nome do Responsável:</strong> ${aluno.responsavel || 'Não informado'}</div>
+            <div><strong style="color:#475569;">Telefone:</strong> ${aluno.telefone || 'Não informado'}</div>
+            <div><strong style="color:#475569;">Endereço Completo:</strong> ${aluno.endereco || 'Não informado'}</div>
+            <div><strong style="color:#475569;">Status da Carteirinha:</strong> ${aluno.statusCarteirinha}</div>
+            ${aluno.observacoes ? `<div style="color:#b91c1c; margin-top:6px;"><strong>Observações:</strong> ${aluno.observacoes}</div>` : ''}
           </div>
 
           ${aluno.telefoneLimpo ? `
