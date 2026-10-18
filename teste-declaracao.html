@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste · Emissor de Declaração de Comparecimento | Castro Alves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --panel-bg: #ffffff;
+      --border: #e2e8f0;
+      --border-focus: #2563eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --shadow-sheet: 0 12px 36px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra Superior do Teste */
+    .test-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .test-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .test-badge-sandbox {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .test-brand h1 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .btn-print-top {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-print-top:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Layout Dividido: Painel de Edição + Folha A4 */
+    .app-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      max-width: 1540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Painel do Formulário */
+    .editor-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      height: fit-content;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .editor-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .form-input:focus {
+      background: #ffffff;
+      border-color: var(--border-focus);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Seletor de Assinatura */
+    .signature-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .btn-sig-opt {
+      background: transparent;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-sig-opt.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Botões Rápidos de Motivo */
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .btn-preset {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-preset:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    /* Área de Pré-visualização da Folha */
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 2rem;
+    }
+
+    /* FOLHA A4 TIMBRADA OFICIAL (MEDIDAS EXATAS) */
+    .sheet-a4 {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 22mm 24mm 20mm 24mm;
+      box-shadow: var(--shadow-sheet);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #000000;
+      position: relative;
+      box-sizing: border-box;
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* Cabeçalho Oficial com Brasões */
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      gap: 16px;
+    }
+
+    .doc-logo-box {
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .doc-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .doc-header-text {
+      flex: 1;
+      text-align: center;
+      line-height: 1.3;
+      font-family: 'Outfit', sans-serif;
+    }
+    .doc-header-text .h-gov {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1e293b;
+    }
+    .doc-header-text .h-pref {
+      font-size: 11pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #000000;
+    }
+    .doc-header-text .h-sec {
+      font-size: 9pt;
+      font-weight: 600;
+      color: #334155;
+    }
+    .doc-header-text .h-esc {
+      font-size: 12pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #000000;
+      margin-top: 3px;
+    }
+    .doc-header-text .h-inep {
+      font-size: 7.5pt;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    /* Título do Documento */
+    .doc-title {
+      font-family: 'Outfit', sans-serif;
+      text-align: center;
+      font-size: 16pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 30px 0 35px;
+      color: #000000;
+      position: relative;
+    }
+
+    /* Corpo da Declaração */
+    .doc-body {
+      font-size: 12pt;
+      line-height: 2.1;
+      text-align: justify;
+      color: #111827;
+      text-indent: 3rem;
+      margin-bottom: auto;
+    }
+
+    .doc-body strong {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .doc-closing {
+      font-size: 12pt;
+      line-height: 1.8;
+      text-align: justify;
+      text-indent: 3rem;
+      margin-top: 25px;
+    }
+
+    /* Data por Extenso */
+    .doc-date-place {
+      text-align: right;
+      font-size: 12pt;
+      margin: 45px 0 60px;
+      color: #000000;
+    }
+
+    /* Bloco de Assinatura */
+    .doc-signature-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 30px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .signature-line {
+      width: 280px;
+      border-top: 1px solid #000000;
+      margin-bottom: 8px;
+    }
+
+    .sig-role {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #000000;
+    }
+
+    .sig-school {
+      font-size: 8.5pt;
+      color: #475569;
+    }
+
+    /* Rodapé Institucional */
+    .doc-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 8px;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* =======================================================
+       CSS DE IMPRESSÃO PROFISSIONAL (@media print)
+       Remove a barra superior, formulários e imprime APENAS a folha A4 pura
+       ======================================================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .test-topbar,
+      .editor-card {
+        display: none !important;
+      }
+
+      .app-workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+
+      .preview-container {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .sheet-a4 {
+        box-shadow: none !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+        padding: 15mm 20mm !important;
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .app-workspace {
+        grid-template-columns: 1fr;
+      }
+      .sheet-a4 {
+        width: 100%;
+        min-height: auto;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar com aviso de teste -->
+  <header class="test-topbar">
+    <div class="test-brand">
+      <span class="test-badge-sandbox">Ambiente de Teste</span>
+      <h1>Gerador de Declaração de Comparecimento</h1>
+    </div>
+
+    <button class="btn-print-top" id="btnPrintDoc">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Imprimir / Gerar PDF</span>
+    </button>
+  </header>
+
+  <main class="app-workspace">
+
+    <!-- Painel Lateral: Formulário de Preenchimento -->
+    <aside class="editor-card">
+      <h2 class="editor-title">
+        <span>📝</span><span>Preencher Dados da Visita</span>
+      </h2>
+
+      <!-- Quem compareceu -->
+      <div class="form-group">
+        <label class="form-label" for="inputResponsavel">Nome do Responsável (Pai/Mãe/Outro)</label>
+        <input type="text" id="inputResponsavel" class="form-input" placeholder="Ex: Maria das Graças Silva" value="Maria das Graças Silva">
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="inputDocumento">Nº do Documento (RG ou CPF)</label>
+          <input type="text" id="inputDocumento" class="form-input" placeholder="Ex: CPF 000.000.000-00" value="CPF 123.456.789-00">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputData">Data do Comparecimento</label>
+          <input type="date" id="inputData" class="form-input">
+        </div>
+      </div>
+
+      <!-- Aluno e Turma -->
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="inputAluno">Nome da Criança (Aluno)</label>
+          <input type="text" id="inputAluno" class="form-input" placeholder="Ex: Arthur de Souza Silva" value="Arthur de Souza Silva">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputTurma">Turma / Turno</label>
+          <input type="text" id="inputTurma" class="form-input" placeholder="Ex: 1º Ano B · Matutino" value="1º Ano B · Turno Matutino">
+        </div>
+      </div>
+
+      <!-- Horário de Permanência -->
+      <div class="form-group">
+        <label class="form-label" for="inputHorario">Horário de Permanência na Escola</label>
+        <input type="text" id="inputHorario" class="form-input" placeholder="Ex: das 08h00 às 09h30" value="das 08h00 às 09h30">
+      </div>
+
+      <!-- Finalidade / Motivo com Botões Rápidos -->
+      <div class="form-group">
+        <label class="form-label" for="inputMotivo">Finalidade / Motivo do Comparecimento</label>
+        <input type="text" id="inputMotivo" class="form-input" value="participação em reunião de pais e mestres e acompanhamento pedagógico">
+        <div class="presets-row">
+          <button type="button" class="btn-preset" data-motivo="participação em reunião de pais e mestres e acompanhamento pedagógico">Reunião de Pais</button>
+          <button type="button" class="btn-preset" data-motivo="atendimento individual com a equipe de coordenação pedagógica">Atendimento Pedagógico</button>
+          <button type="button" class="btn-preset" data-motivo="tratativas sobre o desenvolvimento e conduta do estudante">Tratativas do Aluno</button>
+          <button type="button" class="btn-preset" data-motivo="atualização de documentação escolar e assinatura de ficha">Documentação / Ficha</button>
+        </div>
+      </div>
+
+      <!-- Quem vai assinar -->
+      <div class="form-group">
+        <label class="form-label">Quem vai assinar a declaração?</label>
+        <div class="signature-toggle-group">
+          <button type="button" class="btn-sig-opt active" id="btnSigSecretaria">Secretaria Geral</button>
+          <button type="button" class="btn-sig-opt" id="btnSigDiretora">Diretora Escolar</button>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:0.78rem; color:var(--text-light); line-height:1.4;">
+        💡 <strong>Dica da Secretaria:</strong> Ao clicar no botão azul acima, o sistema abre a impressão oficial. Escolha a impressora da secretaria ou selecione <em>"Salvar como PDF"</em>.
+      </div>
+    </aside>
+
+    <!-- Área de Visualização da Folha A4 Oficial -->
+    <section class="preview-container">
+      <article class="sheet-a4" id="printableSheet">
+
+        <!-- Topo Timbrado -->
+        <div>
+          <header class="doc-header">
+            <div class="doc-logo-box">
+              <img src="/sistemas/aee/logo_prefeitura.svg" alt="Brasão Prefeitura de Planaltina">
+            </div>
+
+            <div class="doc-header-text">
+              <div class="h-gov">Estado de Goiás</div>
+              <div class="h-pref">Prefeitura Municipal de Planaltina</div>
+              <div class="h-sec">Secretaria Municipal de Educação</div>
+              <div class="h-esc">Escola Municipal Castro Alves</div>
+              <div class="h-inep">INEP: 52033480 · Ensino Fundamental & Educação Infantil · Planaltina - GO</div>
+            </div>
+
+            <div class="doc-logo-box">
+              <img src="/sistemas/aee/logo oficial da escola.png" alt="Brasão Escola Castro Alves" onerror="this.src='/favicon.png'">
+            </div>
+          </header>
+
+          <h2 class="doc-title">Declaração de Comparecimento</h2>
+
+          <!-- Texto Jurídico Oficial com Lacunas Dinâmicas -->
+          <div class="doc-body">
+            Declaramos para os devidos fins que o(a) Sr.(a) <strong id="docResponsavel">Maria das Graças Silva</strong>, portador(a) do documento <strong><span id="docDocumento">CPF 123.456.789-00</span></strong>, compareceu a esta Unidade Escolar na data de <strong><span id="docData">17 de outubro de 2026</span></strong>, no horário <strong><span id="docHorario">das 08h00 às 09h30</span></strong>, com a finalidade de <strong><span id="docMotivo">participação em reunião de pais e mestres e acompanhamento pedagógico</span></strong> referente ao(à) estudante <strong id="docAluno">Arthur de Souza Silva</strong>, matriculado(a) no <strong><span id="docTurma">1º Ano B · Turno Matutino</span></strong> desta instituição de ensino.
+          </div>
+
+          <div class="doc-closing">
+            Por ser a expressão da verdade e a pedido da parte interessada para comprovação de presença junto ao trabalho ou repartição pública, firmamos a presente declaração.
+          </div>
+        </div>
+
+        <!-- Parte Inferior com Data e Assinatura -->
+        <div>
+          <div class="doc-date-place">
+            Planaltina – GO, <span id="docDataExtenso">17 de outubro de 2026</span>.
+          </div>
+
+          <div class="doc-signature-block">
+            <div class="signature-line"></div>
+            <div class="sig-role" id="docSigRole">Secretaria Geral / Escolar</div>
+            <div class="sig-school">Escola Municipal Castro Alves · Planaltina - GO</div>
+          </div>
+
+          <footer class="doc-footer">
+            Escola Municipal Castro Alves · Rua das Flores, Quadra 01, Setor Educacional · Planaltina - GO<br>
+            Contato Oficial da Secretaria: (61) 99282-1474 · Documento emitido para fins de comprovação funcional
+          </footer>
+        </div>
+
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Referências dos Campos de Entrada
+      const inputResponsavel = document.getElementById('inputResponsavel');
+      const inputDocumento = document.getElementById('inputDocumento');
+      const inputData = document.getElementById('inputData');
+      const inputAluno = document.getElementById('inputAluno');
+      const inputTurma = document.getElementById('inputTurma');
+      const inputHorario = document.getElementById('inputHorario');
+      const inputMotivo = document.getElementById('inputMotivo');
+
+      // Referências no Documento A4
+      const docResponsavel = document.getElementById('docResponsavel');
+      const docDocumento = document.getElementById('docDocumento');
+      const docData = document.getElementById('docData');
+      const docHorario = document.getElementById('docHorario');
+      const docMotivo = document.getElementById('docMotivo');
+      const docAluno = document.getElementById('docAluno');
+      const docTurma = document.getElementById('docTurma');
+      const docDataExtenso = document.getElementById('docDataExtenso');
+      const docSigRole = document.getElementById('docSigRole');
+
+      const btnSigSecretaria = document.getElementById('btnSigSecretaria');
+      const btnSigDiretora = document.getElementById('btnSigDiretora');
+      const btnPrintDoc = document.getElementById('btnPrintDoc');
+
+      // Define data padrão de hoje
+      const hoje = new Date();
+      const anoHoje = hoje.getFullYear();
+      const mesHoje = String(hoje.getMonth() + 1).padStart(2, '0');
+      const diaHoje = String(hoje.getDate()).padStart(2, '0');
+      inputData.value = `${anoHoje}-${mesHoje}-${diaHoje}`;
+
+      // Formata data por extenso
+      function formatarDataPorExtenso(dataStr) {
+        if (!dataStr) return '';
+        const partes = dataStr.split('-');
+        if (partes.length !== 3) return dataStr;
+        const dia = parseInt(partes[2], 10);
+        const mesIndex = parseInt(partes[1], 10) - 1;
+        const ano = partes[0];
+
+        const meses = [
+          'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+          'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+        ];
+
+        return `${dia} de ${meses[mesIndex] || ''} de ${ano}`;
+      }
+
+      // Atualiza texto em tempo real
+      function sincronizarTexto() {
+        docResponsavel.textContent = inputResponsavel.value || '[Nome do Responsável]';
+        docDocumento.textContent = inputDocumento.value || '[Documento]';
+        docAluno.textContent = inputAluno.value || '[Nome do Aluno]';
+        docTurma.textContent = inputTurma.value || '[Turma]';
+        docHorario.textContent = inputHorario.value || '[Horário]';
+        docMotivo.textContent = inputMotivo.value || '[Finalidade]';
+
+        const dataExt = formatarDataPorExtenso(inputData.value);
+        docData.textContent = dataExt;
+        docDataExtenso.textContent = dataExt;
+      }
+
+      // Eventos de digitação
+      [inputResponsavel, inputDocumento, inputAluno, inputTurma, inputHorario, inputMotivo].forEach(el => {
+        el.addEventListener('input', sincronizarTexto);
+      });
+      inputData.addEventListener('change', sincronizarTexto);
+
+      // Botões rápidos de motivo
+      document.querySelectorAll('.btn-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          inputMotivo.value = btn.dataset.motivo;
+          sincronizarTexto();
+        });
+      });
+
+      // Alternância de Assinatura
+      btnSigSecretaria.addEventListener('click', () => {
+        btnSigSecretaria.classList.add('active');
+        btnSigDiretora.classList.remove('active');
+        docSigRole.textContent = 'Secretaria Geral / Escolar';
+      });
+
+      btnSigDiretora.addEventListener('click', () => {
+        btnSigDiretora.classList.add('active');
+        btnSigSecretaria.classList.remove('active');
+        docSigRole.textContent = 'Direção Escolar';
+      });
+
+      // Disparo da Impressão Nativa (A4)
+      btnPrintDoc.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Executa inicialização
+      sincronizarTexto();
+    })();
+  </script>
+
+</body>
+</html>
