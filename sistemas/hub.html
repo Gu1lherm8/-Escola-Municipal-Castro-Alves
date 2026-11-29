@@ -737,38 +737,6 @@
         </a>
       </article>
 
-      <!-- Módulo Emissor Oficial de Declarações -->
-      <article class="module-card card-declaracoes" id="cardDeclaracoes">
-        <div>
-          <div class="module-badge">
-            <span class="badge-indicator badge-indicator-blue"></span>
-            <span>Exclusivo Secretaria · Drive Automático</span>
-          </div>
-          <h2 class="module-title">Emissor de Declarações</h2>
-          <p class="module-summary">Emissão instantânea de declarações de comparecimento, frequência, escolaridade e transferência com arquivamento automático no Google Drive.</p>
-
-          <ul class="module-capabilities">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Modelos oficiais sem risco de desformatar</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Salva o PDF direto na pasta certa do Drive</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Protocolo único e trava de segurança por perfil</span>
-            </li>
-          </ul>
-        </div>
-
-        <a href="/sistemas/declaracoes/index.html" class="btn-module-open" id="btnLinkDeclaracoes">
-          <span>Acessar Declarações</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-      </article>
-
     </div>
 
     <!-- Botão de Gerenciamento de Usuários (só aparece para secretaria) -->
@@ -802,7 +770,6 @@
     const cardPortaria = document.getElementById('cardPortaria');
     const cardQuadroPessoal = document.getElementById('cardQuadroPessoal');
     const cardEstudio3x4 = document.getElementById('cardEstudio3x4');
-    const cardDeclaracoes = document.getElementById('cardDeclaracoes');
 
     // 1. Aplicação instantânea do perfil salvo na sessão (zero flicker)
     const perfilSalvoStr = sessionStorage.getItem('castro_alves_user');
@@ -853,7 +820,6 @@
         permissionText.innerHTML = 'Você está conectado como <strong>Secretaria Geral</strong>. Todos os módulos estão liberados para consulta e emissão.';
         if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'flex';
         if (cardEstudio3x4) cardEstudio3x4.style.display = 'flex';
-        if (cardDeclaracoes) cardDeclaracoes.style.display = 'flex';
         cardPortaria.style.display = 'flex';
         cardTransporte.style.display = 'flex';
         cardAEE.style.display = 'flex';
@@ -868,7 +834,6 @@
         permissionText.innerHTML = 'Você está conectado como <strong>Portaria & Pátio</strong>. Acesso prioritário para a Consulta Rápida de Alunos e Ônibus.';
         if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
         if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        if (cardDeclaracoes) cardDeclaracoes.style.display = 'none';
         cardPortaria.style.display = 'flex';
         cardTransporte.style.display = 'none';
         cardAEE.style.display = 'none';
@@ -880,7 +845,6 @@
         permissionText.innerHTML = 'Você está conectado como <strong>Coordenação de Voluntários</strong>. Apenas o módulo de frequência e faltas está ativo para seu perfil.';
         if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
         if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        if (cardDeclaracoes) cardDeclaracoes.style.display = 'none';
         cardPortaria.style.display = 'none';
         cardTransporte.style.display = 'none';
         cardAEE.style.display = 'none';
@@ -892,7 +856,6 @@
         permissionText.innerHTML = 'Você está conectado como <strong>Sala de Recursos (AEE)</strong>. Apenas as carteirinhas de AEE estão liberadas.';
         if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
         if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        if (cardDeclaracoes) cardDeclaracoes.style.display = 'none';
         cardPortaria.style.display = 'none';
         cardTransporte.style.display = 'none';
         cardAEE.style.display = 'flex';
@@ -904,7 +867,6 @@
         permissionText.innerHTML = 'Você está conectado como <strong>Transporte Escolar</strong>. Acesso liberado para carteirinhas e consulta de pátio.';
         if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
         if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        if (cardDeclaracoes) cardDeclaracoes.style.display = 'none';
         cardPortaria.style.display = 'flex';
         cardTransporte.style.display = 'flex';
         cardAEE.style.display = 'none';
