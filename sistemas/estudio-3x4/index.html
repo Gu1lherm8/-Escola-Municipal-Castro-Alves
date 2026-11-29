@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estúdio Foto 3×4 Escolar · Escola Municipal João Edson Pereira de Carvalho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --emerald-dark: #091710;
+      --emerald-panel: #0f241a;
+      --emerald: #00a878;
+      --emerald-hover: #059669;
+      --gold: #f9c31f;
+      --gold-deep: #c9980e;
+      --blue: #2563eb;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --danger: #dc2626;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra Superior Institucional */
+    .topbar {
+      background: var(--emerald-panel);
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(249, 195, 31, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(249, 195, 31, 0.6);
+      flex-shrink: 0;
+    }
+
+    .topbar-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .topbar-title h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .topbar-title p {
+      font-size: 0.76rem;
+      color: #9bb7a7;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Container Principal */
+    .studio-wrapper {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--emerald-panel);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .spec-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Zona de Upload / Câmera */
+    .upload-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      padding: 1.4rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      margin-bottom: 1rem;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--emerald);
+      background: #ecfdf5;
+    }
+
+    .upload-zone p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .upload-zone strong {
+      color: var(--text);
+    }
+
+    .source-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s var(--ease), background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--emerald-panel);
+      color: var(--gold);
+      border-color: #143626;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #143626;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--emerald-hover);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #091710;
+      border-color: var(--gold-deep);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #ffd038;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    .btn-danger-ghost {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    /* Área do Editor Interativo 3x4 */
+    .editor-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #e2e8f0;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      border-radius: 14px;
+      padding: 1.25rem;
+      border: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .crop-frame {
+      position: relative;
+      width: 240px;
+      height: 320px; /* Exata proporção 3:4 */
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      border: 2px solid #0f172a;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .crop-frame:active {
+      cursor: grabbing;
+    }
+
+    #editorCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Gabarito Anatômico Translúcido (estilo foto3x4.com) */
+    .guide-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .guide-overlay.hidden {
+      opacity: 0;
+    }
+
+    .editor-hint {
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: #334155;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Controles de Ajuste */
+    .controls-grid {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald-panel);
+      cursor: pointer;
+    }
+
+    .slider-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+
+    .quick-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 0.35rem;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .toggle-check input {
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Painel Direito: Folha de Impressão e Fila */
+    .student-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .input-field,
+    .select-field {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .input-field:focus,
+    .select-field:focus {
+      outline: 2px solid rgba(0, 168, 120, 0.25);
+      border-color: var(--emerald);
+    }
+
+    .sheet-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+
+    .sheet-preview-box {
+      background: #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 1rem;
+    }
+
+    #sheetPreviewImg {
+      max-width: 100%;
+      max-height: 310px;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+      border-radius: 2px;
+    }
+
+    .sheet-meta {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Fila da Folha (Modo Lote para vários alunos) */
+    .queue-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .queue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .queue-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .queue-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .queue-chip img {
+      width: 18px;
+      height: 24px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .queue-chip button {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 3px;
+      font-size: 0.9rem;
+    }
+
+    .action-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-stack .btn-full {
+      grid-column: 1 / -1;
+    }
+
+    /* Modal da Câmera */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 23, 16, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .camera-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .camera-view {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 420px;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0.85rem 0;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    /* Área exclusiva de Impressão em Tamanho Real (100% em milímetros) */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .topbar,
+      .studio-wrapper,
+      .modal-backdrop {
+        display: none !important;
+      }
+      #printArea {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 3mm;
+        padding: 10mm;
+        width: 100%;
+        background: #ffffff;
+      }
+      .print-photo-slot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .print-photo-slot img {
+        width: 30mm;
+        height: 40mm;
+        object-fit: cover;
+        display: block;
+      }
+      .print-photo-slot.with-cut-border img {
+        border: 0.2mm solid #94a3b8;
+      }
+      .print-student-caption {
+        font-family: Arial, sans-serif;
+        font-size: 6.5pt;
+        color: #475569;
+        margin-top: 0.8mm;
+        max-width: 30mm;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .studio-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topbar-actions {
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-emblem">
+        <img src="/logo.png" alt="Logo da Escola" onerror="this.style.display='none'">
+      </div>
+      <div class="topbar-title">
+        <h1>Estúdio Foto 3×4 Escolar</h1>
+        <p>Escola Municipal João Edson Pereira de Carvalho · Recorte exato 30×40 mm sem usar o Word</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="/sistemas/hub.html" class="btn-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Voltar para Central de Gestão</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Área de Trabalho -->
+  <main class="studio-wrapper">
+
+    <!-- COLUNA 1: ENTRADA E ENQUADRAMENTO -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="step-badge">1</span>
+          <span>Enviar Foto e Enquadrar (3×4 cm)</span>
+        </div>
+        <span class="spec-pill">30 × 40 mm · 600 DPI</span>
+      </div>
+
+      <input type="file" id="fileInput" accept="image/*" hidden>
+
+      <div class="upload-zone" id="dropZone">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f241a" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <p><strong>Arraste a foto do aluno aqui</strong> ou clique para escolher do computador</p>
+      </div>
+
+      <div class="source-buttons">
+        <button type="button" class="btn btn-primary" id="btnPickFile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>Escolher Foto</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="btnOpenCamera">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Tirar Foto na Hora</span>
+        </button>
+      </div>
+
+      <!-- Palco de Recorte Travado na Proporção 3:4 -->
+      <div class="editor-stage-wrap">
+        <div class="crop-frame" id="cropFrame">
+          <canvas id="editorCanvas" width="709" height="945"></canvas>
+
+          <!-- Gabarito Anatômico (Topo 2.5mm + Silhueta Cabeça/Ombros) -->
+          <svg class="guide-overlay" id="guideOverlay" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="25" x2="300" y2="25" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.8"/>
+            <text x="8" y="19" fill="#2563eb" font-size="10" font-family="Arial, sans-serif" font-weight="bold">Topo do cabelo (2,5 mm)</text>
+
+            <ellipse cx="150" cy="165" rx="68" ry="92" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.75"/>
+            <path d="M 35 400 C 40 315, 95 292, 150 292 C 205 292, 260 315, 265 400" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.65"/>
+
+            <line x1="150" y1="30" x2="150" y2="395" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 5" opacity="0.4"/>
+          </svg>
+        </div>
+        <span class="editor-hint">Arraste a foto para centralizar o rosto · Use o zoom abaixo</span>
+      </div>
+
+      <!-- Controles de Enquadramento e Luz -->
+      <div class="controls-grid">
+        <div class="slider-row">
+          <span>Zoom</span>
+          <input type="range" id="zoomSlider" min="0.4" max="3" step="0.02" value="1">
+          <span class="slider-val" id="zoomVal">100%</span>
+        </div>
+
+        <div class="slider-row">
+          <span>Brilho</span>
+          <input type="range" id="brightnessSlider" min="70" max="145" step="1" value="100">
+          <span class="slider-val" id="brightnessVal">100%</span>
+        </div>
+
+        <div class="slider-row">
+          <span>Contraste</span>
+          <input type="range" id="contrastSlider" min="75" max="140" step="1" value="100">
+          <span class="slider-val" id="contrastVal">100%</span>
+        </div>
+
+        <div class="quick-tools">
+          <button type="button" class="btn btn-outline btn-sm" id="btnRotate">↻ Girar 90°</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCenter">⌖ Centralizar</button>
+          <label class="toggle-check">
+            <input type="checkbox" id="toggleGuide" checked>
+            <span>Mostrar gabarito 3×4</span>
+          </label>
+          <label class="toggle-check" title="Ajuda a clarear paredes claras atrás do aluno">
+            <input type="checkbox" id="toggleBrightBg">
+            <span>Clarear fundo claro</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUNA 2: FOLHA DE IMPRESSÃO E EXPORTAÇÃO -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="step-badge">2</span>
+          <span>Montar Folha e Imprimir</span>
+        </div>
+        <span class="spec-pill">Pronto para Secretaria</span>
+      </div>
+
+      <!-- Identificação opcional e adicionar à fila -->
+      <div class="student-row">
+        <input type="text" class="input-field" id="studentNameInput" placeholder="Nome do aluno (opcional, para identificar na folha)">
+        <button type="button" class="btn btn-emerald" id="btnAddToQueue" disabled>
+          + Adicionar à Folha
+        </button>
+      </div>
+
+      <!-- Configurações da Folha -->
+      <div class="sheet-settings">
+        <div>
+          <label class="field-label" for="paperSizeSelect">Tamanho do Papel</label>
+          <select class="select-field" id="paperSizeSelect">
+            <option value="a4" selected>Folha A4 (21 × 29,7 cm)</option>
+            <option value="10x15">Papel Fotográfico 10 × 15 cm</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="copiesSelect">Cópias por Aluno</label>
+          <select class="select-field" id="copiesSelect">
+            <option value="2" selected>2 cópias (Padrão Secretaria)</option>
+            <option value="4">4 cópias</option>
+            <option value="6">6 cópias</option>
+            <option value="8">8 cópias</option>
+            <option value="fill">Preencher folha inteira</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label class="toggle-check" style="width: 100%; justify-content: space-between;">
+          <span>Desenhar linha guia fininha para corte na tesoura</span>
+          <input type="checkbox" id="toggleCutBorder" checked>
+        </label>
+      </div>
+
+      <!-- Fila do Lote (permite colocar vários alunos na mesma folha A4) -->
+      <div class="queue-box">
+        <div class="queue-header">
+          <span>📋 Fotos na Folha (<span id="queueCount">0</span>)</span>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearQueue" style="display:none;">Limpar folha</button>
+        </div>
+        <div class="queue-list" id="queueList">
+          <span style="font-size: 0.78rem; color: var(--text-subtle);">
+            Envie uma foto ao lado: ela já aparece automaticamente na prévia abaixo, ou clique em <strong>"+ Adicionar à Folha"</strong> para juntar vários alunos na mesma impressão.
+          </span>
+        </div>
+      </div>
+
+      <!-- Prévia da Folha Final -->
+      <div class="sheet-preview-box">
+        <img id="sheetPreviewImg" alt="Prévia da folha de impressão">
+        <div class="sheet-meta" id="sheetMetaText">Aguardando foto para montar a folha…</div>
+      </div>
+
+      <!-- Botões de Impressão e Download -->
+      <div class="action-stack">
+        <button type="button" class="btn btn-gold btn-full" id="btnPrintSheet" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Imprimir Folha (Tamanho Exato 3×4 cm)</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="btnDownloadSheet" disabled>
+          <span>⬇️ Baixar Folha (PNG 300 DPI)</span>
+        </button>
+
+        <button type="button" class="btn btn-outline" id="btnDownloadSingle" disabled>
+          <span>⬇️ Baixar Foto 3×4 Individual</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal da Câmera -->
+  <div class="modal-backdrop" id="cameraModal">
+    <div class="camera-card">
+      <h2 style="font-size: 1.05rem; font-weight: 700;">Câmera da Secretaria</h2>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Posicione o rosto do aluno dentro da marcação e clique em capturar.</p>
+      <div class="camera-view">
+        <video id="cameraVideo" autoplay playsinline></video>
+        <svg viewBox="0 0 300 400" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+          <ellipse cx="150" cy="165" rx="68" ry="92" fill="none" stroke="#f9c31f" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <path d="M 35 400 C 40 315, 95 292, 150 292 C 205 292, 260 315, 265 400" fill="none" stroke="#f9c31f" stroke-width="2" stroke-dasharray="6 4"/>
+        </svg>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="btn btn-outline" id="btnCloseCamera">Cancelar</button>
+        <button type="button" class="btn btn-gold" id="btnCapturePhoto">📸 Capturar Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Área invisível na tela usada apenas na hora da impressão -->
+  <div id="printArea"></div>
+
+  <script>
+    (() => {
+      // Dimensões oficiais 3x4 (30mm x 40mm a 600 DPI = 709 x 945 px)
+      const OUT_W = 709;
+      const OUT_H = 945;
+
+      const editorCanvas = document.getElementById('editorCanvas');
+      const ctx = editorCanvas.getContext('2d');
+      const cropFrame = document.getElementById('cropFrame');
+      const guideOverlay = document.getElementById('guideOverlay');
+
+      const fileInput = document.getElementById('fileInput');
+      const dropZone = document.getElementById('dropZone');
+      const btnPickFile = document.getElementById('btnPickFile');
+      const btnOpenCamera = document.getElementById('btnOpenCamera');
+
+      const zoomSlider = document.getElementById('zoomSlider');
+      const brightnessSlider = document.getElementById('brightnessSlider');
+      const contrastSlider = document.getElementById('contrastSlider');
+      const zoomVal = document.getElementById('zoomVal');
+      const brightnessVal = document.getElementById('brightnessVal');
+      const contrastVal = document.getElementById('contrastVal');
+
+      const btnRotate = document.getElementById('btnRotate');
+      const btnCenter = document.getElementById('btnCenter');
+      const toggleGuide = document.getElementById('toggleGuide');
+      const toggleBrightBg = document.getElementById('toggleBrightBg');
+
+      const studentNameInput = document.getElementById('studentNameInput');
+      const btnAddToQueue = document.getElementById('btnAddToQueue');
+      const paperSizeSelect = document.getElementById('paperSizeSelect');
+      const copiesSelect = document.getElementById('copiesSelect');
+      const toggleCutBorder = document.getElementById('toggleCutBorder');
+
+      const queueList = document.getElementById('queueList');
+      const queueCount = document.getElementById('queueCount');
+      const btnClearQueue = document.getElementById('btnClearQueue');
+
+      const sheetPreviewImg = document.getElementById('sheetPreviewImg');
+      const sheetMetaText = document.getElementById('sheetMetaText');
+      const btnPrintSheet = document.getElementById('btnPrintSheet');
+      const btnDownloadSheet = document.getElementById('btnDownloadSheet');
+      const btnDownloadSingle = document.getElementById('btnDownloadSingle');
+      const printArea = document.getElementById('printArea');
+
+      const cameraModal = document.getElementById('cameraModal');
+      const cameraVideo = document.getElementById('cameraVideo');
+      const btnCloseCamera = document.getElementById('btnCloseCamera');
+      const btnCapturePhoto = document.getElementById('btnCapturePhoto');
+
+      // Estado do editor
+      let loadedImage = null;
+      let imgX = 0;
+      let imgY = 0;
+      let baseScale = 1;
+      let zoom = 1;
+      let rotation = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let activeStream = null;
+
+      // Fila de alunos na folha (cada item: { dataUrl, name, copies })
+      let printQueue = [];
+
+      function drawPlaceholder() {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, OUT_W, OUT_H);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 28px Outfit, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Envie ou tire uma foto', OUT_W / 2, OUT_H / 2 - 12);
+        ctx.font = '22px Outfit, Arial, sans-serif';
+        ctx.fillText('Proporção exata 3 × 4 cm', OUT_W / 2, OUT_H / 2 + 28);
+      }
+
+      function resetTransformForImage(img) {
+        const isRotated = rotation % 180 !== 0;
+        const iw = isRotated ? img.height : img.width;
+        const ih = isRotated ? img.width : img.height;
+        baseScale = Math.max(OUT_W / iw, OUT_H / ih);
+        zoom = 1;
+        imgX = 0;
+        imgY = 0;
+        zoomSlider.value = '1';
+        zoomVal.textContent = '100%';
+      }
+
+      function renderEditor() {
+        if (!loadedImage) {
+          drawPlaceholder();
+          return;
+        }
+
+        ctx.save();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, OUT_W, OUT_H);
+
+        const brightness = brightnessSlider.value;
+        const contrast = contrastSlider.value;
+        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%)`;
+
+        ctx.translate(OUT_W / 2 + imgX, OUT_H / 2 + imgY);
+        ctx.rotate((rotation * Math.PI) / 180);
+
+        const scale = baseScale * zoom;
+        ctx.scale(scale, scale);
+        ctx.drawImage(loadedImage, -loadedImage.width / 2, -loadedImage.height / 2);
+        ctx.restore();
+
+        if (toggleBrightBg.checked) {
+          const imgData = ctx.getImageData(0, 0, OUT_W, OUT_H);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            const min = Math.min(r, g, b);
+            const max = Math.max(r, g, b);
+            if (min > 195 && (max - min) < 28) {
+              d[i] = 255;
+              d[i + 1] = 255;
+              d[i + 2] = 255;
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+
+        updateSheetPreview();
+      }
+
+      function loadImageFromSrc(src) {
+        const img = new Image();
+        img.onload = () => {
+          loadedImage = img;
+          rotation = 0;
+          brightnessSlider.value = '100';
+          contrastSlider.value = '100';
+          brightnessVal.textContent = '100%';
+          contrastVal.textContent = '100%';
+          resetTransformForImage(img);
+          enableControls(true);
+          renderEditor();
+        };
+        img.src = src;
+      }
+
+      function enableControls(enabled) {
+        btnAddToQueue.disabled = !enabled;
+        btnPrintSheet.disabled = !enabled && printQueue.length === 0;
+        btnDownloadSheet.disabled = !enabled && printQueue.length === 0;
+        btnDownloadSingle.disabled = !enabled;
+      }
+
+      function handleFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => loadImageFromSrc(e.target.result);
+        reader.readAsDataURL(file);
+      }
+
+      btnPickFile.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+
+      cropFrame.addEventListener('pointerdown', (e) => {
+        if (!loadedImage) return;
+        isDragging = true;
+        cropFrame.setPointerCapture(e.pointerId);
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      });
+
+      cropFrame.addEventListener('pointermove', (e) => {
+        if (!isDragging || !loadedImage) return;
+        const ratio = OUT_W / cropFrame.clientWidth;
+        imgX += (e.clientX - dragStartX) * ratio;
+        imgY += (e.clientY - dragStartY) * ratio;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        renderEditor();
+      });
+
+      cropFrame.addEventListener('pointerup', () => { isDragging = false; });
+      cropFrame.addEventListener('pointercancel', () => { isDragging = false; });
+
+      cropFrame.addEventListener('wheel', (e) => {
+        if (!loadedImage) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.06 : -0.06;
+        zoom = Math.min(3, Math.max(0.4, zoom + delta));
+        zoomSlider.value = zoom.toFixed(2);
+        zoomVal.textContent = Math.round(zoom * 100) + '%';
+        renderEditor();
+      }, { passive: false });
+
+      zoomSlider.addEventListener('input', () => {
+        zoom = parseFloat(zoomSlider.value);
+        zoomVal.textContent = Math.round(zoom * 100) + '%';
+        renderEditor();
+      });
+
+      brightnessSlider.addEventListener('input', () => {
+        brightnessVal.textContent = brightnessSlider.value + '%';
+        renderEditor();
+      });
+
+      contrastSlider.addEventListener('input', () => {
+        contrastVal.textContent = contrastSlider.value + '%';
+        renderEditor();
+      });
+
+      btnRotate.addEventListener('click', () => {
+        if (!loadedImage) return;
+        rotation = (rotation + 90) % 360;
+        resetTransformForImage(loadedImage);
+        renderEditor();
+      });
+
+      btnCenter.addEventListener('click', () => {
+        if (!loadedImage) return;
+        resetTransformForImage(loadedImage);
+        renderEditor();
+      });
+
+      toggleGuide.addEventListener('change', () => {
+        guideOverlay.classList.toggle('hidden', !toggleGuide.checked);
+      });
+
+      toggleBrightBg.addEventListener('change', renderEditor);
+
+      btnOpenCamera.addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          alert('Seu navegador não permite acesso à câmera neste endereço.');
+          return;
+        }
+        try {
+          activeStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1600 } }
+          });
+          cameraVideo.srcObject = activeStream;
+          cameraModal.classList.add('open');
+        } catch (err) {
+          alert('Não foi possível acessar a câmera. Verifique as permissões do navegador.');
+        }
+      });
+
+      function closeCamera() {
+        if (activeStream) {
+          activeStream.getTracks().forEach(t => t.stop());
+          activeStream = null;
+        }
+        cameraModal.classList.remove('open');
+      }
+
+      btnCloseCamera.addEventListener('click', closeCamera);
+
+      btnCapturePhoto.addEventListener('click', () => {
+        const cap = document.createElement('canvas');
+        cap.width = cameraVideo.videoWidth;
+        cap.height = cameraVideo.videoHeight;
+        const cctx = cap.getContext('2d');
+        cctx.translate(cap.width, 0);
+        cctx.scale(-1, 1);
+        cctx.drawImage(cameraVideo, 0, 0);
+        closeCamera();
+        loadImageFromSrc(cap.toDataURL('image/png'));
+      });
+
+      function getPaperDimensions300Dpi() {
+        if (paperSizeSelect.value === '10x15') {
+          return { width: 1772, height: 1181, label: '10×15 cm (1772×1181 px · 300 DPI)' };
+        }
+        return { width: 2480, height: 3508, label: 'A4 (2480×3508 px · 300 DPI)' };
+      }
+
+      function getCurrentPhotoDataUrl() {
+        return editorCanvas.toDataURL('image/png');
+      }
+
+      function buildFlatPhotoList(paper) {
+        const photoW = 354;
+        const photoH = 472;
+        const gap = 36;
+        const margin = 95;
+        const cols = Math.floor((paper.width - margin * 2 + gap) / (photoW + gap));
+        const rows = Math.floor((paper.height - margin * 2 + gap) / (photoH + gap));
+        const maxSlots = cols * rows;
+
+        const list = [];
+        if (printQueue.length > 0) {
+          printQueue.forEach(item => {
+            const count = item.copies === 'fill' ? maxSlots : parseInt(item.copies, 10);
+            for (let i = 0; i < count && list.length < maxSlots; i++) {
+              list.push({ dataUrl: item.dataUrl, name: item.name });
+            }
+          });
+        } else if (loadedImage) {
+          const val = copiesSelect.value;
+          const count = val === 'fill' ? maxSlots : parseInt(val, 10);
+          const currentUrl = getCurrentPhotoDataUrl();
+          const currentName = studentNameInput.value.trim();
+          for (let i = 0; i < count && list.length < maxSlots; i++) {
+            list.push({ dataUrl: currentUrl, name: currentName });
+          }
+        }
+        return { list, cols, photoW, photoH, gap, margin, maxSlots };
+      }
+
+      async function generateSheetCanvas() {
+        const paper = getPaperDimensions300Dpi();
+        const layout = buildFlatPhotoList(paper);
+
+        const sheetCanvas = document.createElement('canvas');
+        sheetCanvas.width = paper.width;
+        sheetCanvas.height = paper.height;
+        const sctx = sheetCanvas.getContext('2d');
+
+        sctx.fillStyle = '#ffffff';
+        sctx.fillRect(0, 0, paper.width, paper.height);
+
+        const loadedTiles = {};
+        const uniqueUrls = [...new Set(layout.list.map(i => i.dataUrl))];
+
+        await Promise.all(uniqueUrls.map(url => new Promise(resolve => {
+          const im = new Image();
+          im.onload = () => { loadedTiles[url] = im; resolve(); };
+          im.src = url;
+        })));
+
+        layout.list.forEach((item, idx) => {
+          const col = idx % layout.cols;
+          const row = Math.floor(idx / layout.cols);
+          const x = layout.margin + col * (layout.photoW + layout.gap);
+          const y = layout.margin + row * (layout.photoH + layout.gap);
+
+          const tileImg = loadedTiles[item.dataUrl];
+          if (tileImg) {
+            sctx.drawImage(tileImg, x, y, layout.photoW, layout.photoH);
+          }
+
+          if (toggleCutBorder.checked) {
+            sctx.strokeStyle = '#94a3b8';
+            sctx.lineWidth = 2;
+            sctx.strokeRect(x, y, layout.photoW, layout.photoH);
+          }
+
+          if (item.name) {
+            sctx.fillStyle = '#475569';
+            sctx.font = '20px Arial, sans-serif';
+            sctx.textAlign = 'center';
+            sctx.fillText(item.name.slice(0, 26), x + layout.photoW / 2, y + layout.photoH + 22);
+          }
+        });
+
+        return { sheetCanvas, paper, count: layout.list.length, maxSlots: layout.maxSlots };
+      }
+
+      async function updateSheetPreview() {
+        if (!loadedImage && printQueue.length === 0) {
+          sheetPreviewImg.removeAttribute('src');
+          sheetMetaText.textContent = 'Aguardando foto para montar a folha…';
+          btnPrintSheet.disabled = true;
+          btnDownloadSheet.disabled = true;
+          return;
+        }
+
+        const { sheetCanvas, paper, count, maxSlots } = await generateSheetCanvas();
+        sheetPreviewImg.src = sheetCanvas.toDataURL('image/png');
+        sheetMetaText.textContent = `${paper.label} · ${count} de ${maxSlots} espaços usados`;
+        btnPrintSheet.disabled = count === 0;
+        btnDownloadSheet.disabled = count === 0;
+      }
+
+      function renderQueue() {
+        queueCount.textContent = printQueue.length;
+        btnClearQueue.style.display = printQueue.length > 0 ? 'inline-flex' : 'none';
+
+        if (printQueue.length === 0) {
+          queueList.innerHTML = `<span style="font-size: 0.78rem; color: var(--text-subtle);">Envie uma foto ao lado: ela já aparece automaticamente na prévia abaixo, ou clique em <strong>"+ Adicionar à Folha"</strong> para juntar vários alunos na mesma impressão.</span>`;
+        } else {
+          queueList.innerHTML = '';
+          printQueue.forEach((item, index) => {
+            const chip = document.createElement('div');
+            chip.className = 'queue-chip';
+            chip.innerHTML = `
+              <img src="${item.dataUrl}" alt="Miniatura">
+              <span>${item.name || 'Aluno ' + (index + 1)} (${item.copies === 'fill' ? 'Folha' : item.copies + '×'})</span>
+              <button type="button" title="Remover">&times;</button>
+            `;
+            chip.querySelector('button').addEventListener('click', () => {
+              printQueue.splice(index, 1);
+              renderQueue();
+              updateSheetPreview();
+            });
+            queueList.appendChild(chip);
+          });
+        }
+      }
+
+      btnAddToQueue.addEventListener('click', () => {
+        if (!loadedImage) return;
+        printQueue.push({
+          dataUrl: getCurrentPhotoDataUrl(),
+          name: studentNameInput.value.trim(),
+          copies: copiesSelect.value
+        });
+        studentNameInput.value = '';
+        renderQueue();
+        updateSheetPreview();
+      });
+
+      btnClearQueue.addEventListener('click', () => {
+        printQueue = [];
+        renderQueue();
+        updateSheetPreview();
+      });
+
+      paperSizeSelect.addEventListener('change', updateSheetPreview);
+      copiesSelect.addEventListener('change', updateSheetPreview);
+      toggleCutBorder.addEventListener('change', updateSheetPreview);
+      studentNameInput.addEventListener('input', () => {
+        if (printQueue.length === 0 && loadedImage) updateSheetPreview();
+      });
+
+      btnPrintSheet.addEventListener('click', () => {
+        const paper = getPaperDimensions300Dpi();
+        const layout = buildFlatPhotoList(paper);
+        if (layout.list.length === 0) return;
+
+        printArea.innerHTML = '';
+        layout.list.forEach(item => {
+          const slot = document.createElement('div');
+          slot.className = 'print-photo-slot' + (toggleCutBorder.checked ? ' with-cut-border' : '');
+          const img = document.createElement('img');
+          img.src = item.dataUrl;
+          slot.appendChild(img);
+
+          if (item.name) {
+            const cap = document.createElement('div');
+            cap.className = 'print-student-caption';
+            cap.textContent = item.name;
+            slot.appendChild(cap);
+          }
+          printArea.appendChild(slot);
+        });
+
+        setTimeout(() => window.print(), 120);
+      });
+
+      btnDownloadSheet.addEventListener('click', async () => {
+        const { sheetCanvas } = await generateSheetCanvas();
+        const link = document.createElement('a');
+        link.download = `folha-3x4-${paperSizeSelect.value}.png`;
+        link.href = sheetCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      btnDownloadSingle.addEventListener('click', () => {
+        if (!loadedImage) return;
+        const safeName = (studentNameInput.value.trim() || 'aluno').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const link = document.createElement('a');
+        link.download = `foto-3x4-${safeName}.png`;
+        link.href = getCurrentPhotoDataUrl();
+        link.click();
+      });
+
+      drawPlaceholder();
+    })();
+  </script>
+
+  <!-- Guia Operacional Permanente dos Sistemas -->
+  <script src="/sistemas/guia-sistemas.js"></script>
+</body>
+</html>

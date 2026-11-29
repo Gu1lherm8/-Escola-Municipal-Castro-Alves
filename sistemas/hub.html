@@ -408,6 +408,30 @@
       transform: translateY(-1px);
     }
 
+    .card-pessoal .btn-module-open {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #f9c31f;
+      border: 1px solid #10b981;
+    }
+
+    .card-pessoal .btn-module-open:hover {
+      background: linear-gradient(135deg, #047857 0%, #059669 100%);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .card-estudio .btn-module-open {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: var(--gold);
+      border: 1px solid rgba(249, 195, 31, 0.45);
+    }
+
+    .card-estudio .btn-module-open:hover {
+      background: linear-gradient(135deg, #0f172a 0%, #091710 100%);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
     /* Estado de Carregamento Inicial */
     #loadingOverlay {
       position: fixed;
@@ -508,6 +532,38 @@
     </div>
 
     <div class="modules-grid">
+
+      <!-- Módulo Gestão do Quadro de Pessoal & RH -->
+      <article class="module-card card-pessoal" id="cardQuadroPessoal">
+        <div>
+          <div class="module-badge">
+            <span class="badge-indicator badge-indicator-gold"></span>
+            <span>Secretaria Geral · Base de 86 Servidores</span>
+          </div>
+          <h2 class="module-title">Quadro de Pessoal & RH</h2>
+          <p class="module-summary">Gestão completa de docentes, voluntários sociais e apoio. Filtros por sexo, turno, cargo e emissão de listas oficiais em PDF.</p>
+          
+          <ul class="module-capabilities">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Filtros avançados: Cargo, Sexo, Turno e Ano</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Gerador de PDF Editorial (A4 Retrato & Paisagem)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Cadastro de novos servidores e controle de saída</span>
+            </li>
+          </ul>
+        </div>
+
+        <a href="/sistemas/quadro-pessoal/index.html" class="btn-module-open" id="btnLinkQuadroPessoal">
+          <span>Acessar Quadro de Pessoal</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </article>
 
       <!-- Módulo Transporte Escolar -->
       <article class="module-card card-transporte" id="cardTransporte">
@@ -637,6 +693,48 @@
         </a>
       </article>
 
+      <!-- Módulo Estúdio Foto 3×4 Escolar -->
+      <article class="module-card card-estudio" id="cardEstudio3x4">
+        <div>
+          <div class="module-badge">
+            <span class="badge-indicator badge-indicator-gold"></span>
+            <span>Secretaria · Medidas Exatas 30×40 mm</span>
+          </div>
+          <h2 class="module-title">Estúdio Foto 3×4</h2>
+          <p class="module-summary">Recorte automático na proporção oficial 3×4 cm, captura pela câmera na hora e montagem de folha A4 ou 10×15 pronta para imprimir sem usar o Word.</p>
+
+          <ul class="module-capabilities">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Gabarito 3×4 com zoom, rotação e luz</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Fila em lote: vários alunos na mesma folha A4</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Impressão em tamanho real (3×4 cm) + PNG 300 DPI</span>
+            </li>
+          </ul>
+        </div>
+
+        <a href="/sistemas/estudio-3x4/index.html" class="btn-module-open" id="btnLinkEstudio3x4">
+          <span>Acessar Estúdio 3×4</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </article>
+
+    </div>
+
+    <!-- Botão de Gerenciamento de Usuários (só aparece para secretaria) -->
+    <div id="linkAdminUsuarios" style="display:none; text-align:center; padding: 1rem 2rem 2rem;">
+      <a href="/sistemas/admin-usuarios.html"
+         style="display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; color:#1d4ed8;
+                border:1px solid #bfdbfe; border-radius:10px; padding:0.65rem 1.25rem;
+                font-weight:600; font-size:0.9rem; text-decoration:none; transition:background 0.15s;">
+        👥 Gerenciar Usuários e Perfis de Acesso
+      </a>
     </div>
   </main>
 
@@ -658,6 +756,8 @@
     const cardAEE = document.getElementById('cardAEE');
     const cardVoluntarios = document.getElementById('cardVoluntarios');
     const cardPortaria = document.getElementById('cardPortaria');
+    const cardQuadroPessoal = document.getElementById('cardQuadroPessoal');
+    const cardEstudio3x4 = document.getElementById('cardEstudio3x4');
 
     // 1. Aplicação instantânea do perfil salvo na sessão (zero flicker)
     const perfilSalvoStr = sessionStorage.getItem('castro_alves_user');
@@ -706,15 +806,22 @@
         userRoleBadge.classList.add('role-secretaria');
         userRoleBadge.textContent = 'SECRETARIA · TUDO';
         permissionText.innerHTML = 'Você está conectado como <strong>Secretaria Geral</strong>. Todos os módulos estão liberados para consulta e emissão.';
+        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'flex';
+        if (cardEstudio3x4) cardEstudio3x4.style.display = 'flex';
         cardPortaria.style.display = 'flex';
         cardTransporte.style.display = 'flex';
         cardAEE.style.display = 'flex';
         cardVoluntarios.style.display = 'flex';
+        // Mostra botão de gerenciar usuários somente para a secretaria
+        const linkAdmin = document.getElementById('linkAdminUsuarios');
+        if (linkAdmin) linkAdmin.style.display = 'block';
       } 
       else if (role === 'portaria' || role === 'patio') {
         userRoleBadge.classList.add('role-portaria');
         userRoleBadge.textContent = 'PORTARIA & PÁTIO';
         permissionText.innerHTML = 'Você está conectado como <strong>Portaria & Pátio</strong>. Acesso prioritário para a Consulta Rápida de Alunos e Ônibus.';
+        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
+        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
         cardPortaria.style.display = 'flex';
         cardTransporte.style.display = 'none';
         cardAEE.style.display = 'none';
@@ -724,6 +831,8 @@
         userRoleBadge.classList.add('role-voluntarios');
         userRoleBadge.textContent = 'VOLUNTÁRIOS';
         permissionText.innerHTML = 'Você está conectado como <strong>Coordenação de Voluntários</strong>. Apenas o módulo de frequência e faltas está ativo para seu perfil.';
+        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
+        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
         cardPortaria.style.display = 'none';
         cardTransporte.style.display = 'none';
         cardAEE.style.display = 'none';
@@ -733,6 +842,8 @@
         userRoleBadge.classList.add('role-aee');
         userRoleBadge.textContent = 'AEE / SALA DE RECURSOS';
         permissionText.innerHTML = 'Você está conectado como <strong>Sala de Recursos (AEE)</strong>. Apenas as carteirinhas de AEE estão liberadas.';
+        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
+        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
         cardPortaria.style.display = 'none';
         cardTransporte.style.display = 'none';
         cardAEE.style.display = 'flex';
@@ -742,6 +853,8 @@
         userRoleBadge.classList.add('role-transporte');
         userRoleBadge.textContent = 'TRANSPORTE';
         permissionText.innerHTML = 'Você está conectado como <strong>Transporte Escolar</strong>. Acesso liberado para carteirinhas e consulta de pátio.';
+        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
+        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
         cardPortaria.style.display = 'flex';
         cardTransporte.style.display = 'flex';
         cardAEE.style.display = 'none';
