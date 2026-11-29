@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f241a">
+  <title>Emissor Oficial de Declarações · Escola Municipal João Edson Pereira de Carvalho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --emerald-panel: #0f241a;
+      --emerald: #00a878;
+      --emerald-hover: #059669;
+      --gold: #f9c31f;
+      --gold-deep: #c9980e;
+      --blue: #2563eb;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --danger: #dc2626;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 30px -8px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Bloqueio de segurança enquanto valida Firebase Auth */
+    #authGate {
+      position: fixed;
+      inset: 0;
+      background: #091710;
+      color: #f0f6f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 200;
+    }
+    #authGate.hidden { display: none; }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid rgba(249, 195, 31, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Topbar */
+    .topbar {
+      background: var(--emerald-panel);
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(249, 195, 31, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .topbar-emblem {
+      width: 40px; height: 40px; border-radius: 10px; background: #fff;
+      padding: 4px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(249, 195, 31, 0.6); flex-shrink: 0;
+    }
+    .topbar-emblem img { width: 100%; height: 100%; object-fit: contain; }
+    .topbar-title h1 { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: #fff; line-height: 1.15; }
+    .topbar-title p { font-size: 0.76rem; color: #9bb7a7; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .user-badge {
+      background: rgba(249, 195, 31, 0.14);
+      border: 1px solid rgba(249, 195, 31, 0.35);
+      color: var(--gold);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-back:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    /* Layout Principal */
+    .workspace {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title { font-size: 1rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .security-pill {
+      font-size: 0.7rem; font-weight: 700;
+      background: #dcfce7; color: #166534;
+      padding: 3px 9px; border-radius: 999px;
+    }
+
+    .field-group { margin-bottom: 0.85rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0.85rem; }
+    .field-label {
+      display: block; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-subtle); margin-bottom: 4px;
+    }
+    .input-field, .select-field, .textarea-field {
+      width: 100%; padding: 0.58rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px; font-family: inherit; font-size: 0.88rem;
+      color: var(--text); background: #fff;
+    }
+    .textarea-field { resize: vertical; min-height: 78px; }
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      outline: 2px solid rgba(0, 168, 120, 0.25);
+      border-color: var(--emerald);
+    }
+
+    /* Chips de motivos rápidos */
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip-btn {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 4px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .chip-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0.72rem 1rem; border-radius: 10px; font-family: inherit;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      border: 1px solid transparent; touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: #091710; border-color: var(--gold-deep); width: 100%; }
+    .btn-gold:hover:not(:disabled) { background: #ffd038; }
+    .btn-emerald { background: var(--emerald); color: #fff; width: 100%; }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-hover); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .actions-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 1rem; }
+
+    .drive-status {
+      margin-top: 0.75rem; padding: 0.7rem 0.9rem; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 600; display: none; line-height: 1.4;
+    }
+    .drive-status.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .drive-status.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .drive-status.info { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    /* Prévia A4 Fiel ao Documento Oficial */
+    .preview-stage {
+      background: #cbd5e1;
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 20mm 22mm;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+      display: flex;
+      flex-direction: column;
+      font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif;
+      color: #111111;
+      position: relative;
+    }
+
+    /* Cabeçalho Oficial em 3 Colunas */
+    .doc-header {
+      display: grid;
+      grid-template-columns: 78px 1fr 78px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18mm;
+    }
+    .doc-logo-left, .doc-logo-right {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+    }
+    .doc-header-center {
+      text-align: center;
+      font-size: 9pt;
+      line-height: 1.32;
+      color: #111111;
+    }
+    .doc-header-center strong {
+      font-weight: 700;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 12mm;
+      text-transform: uppercase;
+    }
+
+    .doc-body {
+      font-size: 11.5pt;
+      line-height: 1.65;
+      text-align: justify;
+      outline: none;
+    }
+    .doc-body p {
+      text-indent: 15mm;
+      margin-bottom: 5mm;
+    }
+
+    .doc-date {
+      text-align: right;
+      font-size: 11.5pt;
+      margin-top: 12mm;
+      margin-bottom: 28mm;
+    }
+
+    .doc-signature {
+      text-align: center;
+      font-size: 11pt;
+      line-height: 1.35;
+      margin-top: auto;
+      padding-bottom: 18mm;
+    }
+    .doc-signature-line {
+      width: 72mm;
+      border-top: 1px solid #333;
+      margin: 0 auto 2mm;
+    }
+    .doc-signature strong {
+      display: block;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .doc-protocol-footer {
+      position: absolute;
+      bottom: 10mm;
+      left: 22mm;
+      right: 22mm;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 2.5mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+
+    /* Modal de Configuração do Apps Script */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(9, 23, 16, 0.78);
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 150; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 16px; max-width: 520px; width: 100%;
+      padding: 1.4rem; box-shadow: var(--shadow-md);
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      body > *:not(.workspace),
+      #authGate, .topbar, .form-panel, .modal-backdrop, #guiaSistemasContainer {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      .preview-stage {
+        background: none !important;
+        border: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar { padding: 0.7rem 1rem; }
+      .topbar-title p, .user-badge { display: none; }
+      .workspace { padding: 0.75rem; }
+      .field-row { grid-template-columns: 1fr; }
+      .input-field, .select-field, .textarea-field { font-size: 16px; }
+      .preview-stage { padding: 0.5rem; }
+      .a4-sheet { transform-origin: top left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Trava de Segurança Obrigatória -->
+  <div id="authGate">
+    <div class="spinner"></div>
+    <p style="font-size:0.9rem; color:#9bb7a7;">Validando credenciais da Secretaria…</p>
+  </div>
+
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-emblem">
+        <img src="/logo.png" alt="Logo da Escola" onerror="this.style.display='none'">
+      </div>
+      <div class="topbar-title">
+        <h1>Emissor Oficial de Declarações</h1>
+        <p>Escola Municipal João Edson Pereira de Carvalho · Arquivamento Automático no Drive</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="user-badge" id="userBadge">SECRETARIA</span>
+      <button type="button" class="btn-back" id="btnConfigDrive" style="cursor:pointer;">⚙️ Conectar Drive</button>
+      <a href="/sistemas/hub.html" class="btn-back">← Central</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- PAINEL ESQUERDO: FORMULÁRIO -->
+    <section class="panel form-panel">
+      <div class="panel-header">
+        <div class="panel-title">📝 Dados da Declaração</div>
+        <span class="security-pill">🔒 Uso Exclusivo Secretaria</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="docType">Pasta / Tipo de Declaração</label>
+        <select class="select-field" id="docType">
+          <option value="COMPARECIMENTO_PAIS">Declaração de Comparecimento — Pais / Responsáveis</option>
+          <option value="COMPARECIMENTO_FUNC">Declaração de Comparecimento — Funcionário / Servidor</option>
+          <option value="FREQUENCIA">Declaração de Frequência / Escolaridade</option>
+          <option value="TEMPO_ESCOLARIDADE">Declaração de Tempo de Escolaridade</option>
+          <option value="TRANSFERENCIA">Declaração de Transferência</option>
+          <option value="JUSTIFICATIVA">Declaração de Justificativa</option>
+        </select>
+      </div>
+
+      <!-- Campos Dinâmicos -->
+      <div id="dynamicFields"></div>
+
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="docDate">Data do Documento</label>
+          <input type="date" class="input-field" id="docDate">
+        </div>
+        <div>
+          <label class="field-label" for="signerSelect">Quem Assina</label>
+          <select class="select-field" id="signerSelect">
+            <option value="luciana">Luciana Teixeira da Costa (Secretária)</option>
+            <option value="luziene">Luziene Lopes Gomes (Gestora)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <button type="button" class="btn btn-emerald" id="btnArchiveAndPrint">
+          ☁️ Emitir, Arquivar no Drive e Imprimir
+        </button>
+        <button type="button" class="btn btn-gold" id="btnPrintOnly">
+          🖨️ Apenas Imprimir / Salvar PDF Local
+        </button>
+      </div>
+
+      <div id="driveStatus" class="drive-status"></div>
+    </section>
+
+    <!-- PAINEL DIREITO: PRÉVIA A4 OFICIAL -->
+    <section class="preview-stage">
+      <article class="a4-sheet" id="a4Sheet">
+        <header class="doc-header">
+          <img class="doc-logo-left" src="/sistemas/aee/logo_prefeitura.svg" alt="Brasão Prefeitura">
+          <div class="doc-header-center">
+            <div>ESTADO DE GOIÁS</div>
+            <div>MUNICÍPIO DE PLANALTINA</div>
+            <div>SECRETARIA MUNICIPAL DE EDUCAÇÃO</div>
+            <div><strong>ESCOLA MUNICIPAL JOÃO EDSON PEREIRA DE CARVALHO</strong></div>
+            <div>QUADRA 04 ÁREA ESPECIAL SETOR SUL</div>
+            <div>CÓDIGO DA ESCOLA (INEP): 52050858</div>
+            <div>E-MAIL: em.castro.alves.sul@gmail.com</div>
+            <div>TELEFONE: (61) 99282-1474</div>
+          </div>
+          <img class="doc-logo-right" src="/sistemas/aee/logo_escola.svg" alt="Secretaria de Educação">
+        </header>
+
+        <h2 class="doc-title" id="previewTitle">DECLARAÇÃO DE COMPARECIMENTO</h2>
+
+        <!-- Texto editável caso a secretária queira ajustar alguma palavra antes de imprimir -->
+        <div class="doc-body" id="previewBody" contenteditable="true" spellcheck="true"></div>
+
+        <div class="doc-date" id="previewDate"></div>
+
+        <div class="doc-signature" id="previewSignature"></div>
+
+        <footer class="doc-protocol-footer">
+          <span id="previewProtocol">Protocolo: —</span>
+          <span id="previewIssuer">Emitido via Secretaria Digital</span>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Modal de Conexão com Google Apps Script -->
+  <div class="modal-backdrop" id="configModal">
+    <div class="modal-card">
+      <h2 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">☁️ Conectar ao Google Drive da Secretaria</h2>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px; line-height:1.45;">
+        Cole abaixo o endereço do seu <strong>Google Apps Script (App da Web)</strong> para que toda declaração emitida caia automaticamente na pasta certa do Google Drive.
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="gasUrlInput">URL do Apps Script</label>
+        <input type="url" class="input-field" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="gasTokenInput">Chave Secreta de Segurança</label>
+        <input type="password" class="input-field" id="gasTokenInput" placeholder="Ex: JOAO_EDSON_2026_SEGURO">
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn btn-outline" id="btnCloseConfig">Cancelar</button>
+        <button type="button" class="btn btn-emerald" style="width:auto;" id="btnSaveConfig">Salvar Conexão</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth, onAuthStateChanged, obterPerfilUsuario } from "/sistemas/firebase-config.js?v=2";
+
+    const authGate = document.getElementById('authGate');
+    const userBadge = document.getElementById('userBadge');
+    let currentUserEmail = '';
+
+    // 1. Trava rigorosa de segurança: SOMENTE perfil 'secretaria'
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        sessionStorage.clear();
+        window.location.replace('/sistemas/index.html');
+        return;
+      }
+      const perfil = await obterPerfilUsuario(user);
+      if (!perfil || perfil.perfil !== 'secretaria') {
+        alert('Acesso restrito: este módulo é exclusivo da Secretaria Geral.');
+        window.location.replace('/sistemas/hub.html');
+        return;
+      }
+      currentUserEmail = perfil.email;
+      userBadge.textContent = perfil.email;
+      document.getElementById('previewIssuer').textContent = `Emitido por: ${perfil.email}`;
+      authGate.classList.add('hidden');
+    });
+
+    // Elementos do formulário
+    const docType = document.getElementById('docType');
+    const dynamicFields = document.getElementById('dynamicFields');
+    const docDate = document.getElementById('docDate');
+    const signerSelect = document.getElementById('signerSelect');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewBody = document.getElementById('previewBody');
+    const previewDate = document.getElementById('previewDate');
+    const previewSignature = document.getElementById('previewSignature');
+    const previewProtocol = document.getElementById('previewProtocol');
+    const driveStatus = document.getElementById('driveStatus');
+    const btnArchiveAndPrint = document.getElementById('btnArchiveAndPrint');
+    const btnPrintOnly = document.getElementById('btnPrintOnly');
+
+    // Modal config
+    const configModal = document.getElementById('configModal');
+    const gasUrlInput = document.getElementById('gasUrlInput');
+    const gasTokenInput = document.getElementById('gasTokenInput');
+    document.getElementById('btnConfigDrive').addEventListener('click', () => {
+      gasUrlInput.value = localStorage.getItem('escola_decl_gas_url') || '';
+      gasTokenInput.value = localStorage.getItem('escola_decl_gas_token') || '';
+      configModal.classList.add('open');
+    });
+    document.getElementById('btnCloseConfig').addEventListener('click', () => configModal.classList.remove('open'));
+    document.getElementById('btnSaveConfig').addEventListener('click', () => {
+      localStorage.setItem('escola_decl_gas_url', gasUrlInput.value.trim());
+      localStorage.setItem('escola_decl_gas_token', gasTokenInput.value.trim());
+      configModal.classList.remove('open');
+      showStatus('ok', 'Conexão com o Google Drive salva neste navegador!');
+    });
+
+    const SIGNERS = {
+      luciana: { nome: 'LUCIANA TEIXEIRA DA COSTA', cargo: 'Secretário(a) Escolar - Portaria nº: 046/2022' },
+      luziene: { nome: 'LUZIENE LOPES GOMES', cargo: 'Gestor(a) Escolar - Portaria nº: 010/2026' }
+    };
+
+    // Mapeamento exato para as pastas do Google Drive da escola
+    const FOLDER_MAP = {
+      COMPARECIMENTO_PAIS: 'DECLARAÇÃO COMPARECIMENTO PAIS',
+      COMPARECIMENTO_FUNC: 'DECLARAÇÃO COMPARECIMENTO FUNCIONÁRIO',
+      FREQUENCIA: 'DECLARAÇÃO DE FREQUÊNCIA',
+      TEMPO_ESCOLARIDADE: 'DECLARAÇÃO DE TEMPO DE ESCOLARIDADE',
+      TRANSFERENCIA: 'DECLARAÇÃO DE TRANSFERÊNCIA',
+      JUSTIFICATIVA: 'DECLARAÇÃO DE JUSTIFICATIVA'
+    };
+
+    const TITLES = {
+      COMPARECIMENTO_PAIS: 'DECLARAÇÃO DE COMPARECIMENTO',
+      COMPARECIMENTO_FUNC: 'DECLARAÇÃO DE COMPARECIMENTO',
+      FREQUENCIA: 'DECLARAÇÃO DE FREQUÊNCIA ESCOLAR',
+      TEMPO_ESCOLARIDADE: 'DECLARAÇÃO DE TEMPO DE ESCOLARIDADE',
+      TRANSFERENCIA: 'DECLARAÇÃO DE TRANSFERÊNCIA',
+      JUSTIFICATIVA: 'DECLARAÇÃO DE JUSTIFICATIVA'
+    };
+
+    // Data padrão = hoje
+    const today = new Date();
+    docDate.value = today.toISOString().split('T')[0];
+
+    function formatarDataExtenso(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dias = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+      const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+      const diaStr = String(d).padStart(2, '0');
+      return `Planaltina - Goiás, ${dias[dt.getDay()]}, ${diaStr} de ${meses[m - 1]} de ${y}.`;
+    }
+
+    function gerarProtocolo() {
+      const now = new Date();
+      const ano = now.getFullYear();
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const hora = String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
+      return `DECL-${ano}-${hora}-${rand}`;
+    }
+
+    let currentProtocol = gerarProtocolo();
+    previewProtocol.textContent = `Protocolo: ${currentProtocol}`;
+
+    function renderFormFields() {
+      const type = docType.value;
+      let html = '';
+
+      if (type === 'COMPARECIMENTO_PAIS') {
+        html = `
+          <div class="field-row">
+            <div>
+              <label class="field-label">Tratamento</label>
+              <select class="select-field f-input" id="fTratamento">
+                <option value="a Senhora">a Senhora</option>
+                <option value="o Senhor">o Senhor</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Vínculo</label>
+              <select class="select-field f-input" id="fVinculo">
+                <option value="mãe da criança">mãe da criança</option>
+                <option value="pai da criança">pai da criança</option>
+                <option value="responsável legal pela criança">responsável legal</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Nome Completo do Pai / Mãe / Responsável</label>
+            <input type="text" class="input-field f-input" id="fResponsavel" placeholder="Ex: Amanda Albertina Rabelo Aguiar">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Nome Completo do(a) Aluno(a)</label>
+            <input type="text" class="input-field f-input" id="fAluno" placeholder="Ex: Carolina Eloá Rodrigues Rabelo">
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label">Turma</label>
+              <input type="text" class="input-field f-input" id="fTurma" placeholder="Ex: G5 ''B'' ou 4º Ano ''A''">
+            </div>
+            <div>
+              <label class="field-label">Etapa</label>
+              <select class="select-field f-input" id="fEtapa">
+                <option value="Educação Infantil">Educação Infantil</option>
+                <option value="Ensino Fundamental">Ensino Fundamental</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label">Turno</label>
+              <select class="select-field f-input" id="fTurno">
+                <option value="Matutino">Matutino</option>
+                <option value="Vespertino">Vespertino</option>
+                <option value="Integral">Integral</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Horário</label>
+              <input type="text" class="input-field f-input" id="fHorario" placeholder="Ex: das 9h ou das 14h às 15h" value="das 9h">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Finalidade / Motivo</label>
+            <input type="text" class="input-field f-input" id="fMotivo" placeholder="Ex: reunião com a direção" value="reunião com a direção">
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" data-motivo="realizar a Renovação de Matrícula">Renovação de Matrícula</button>
+              <button type="button" class="chip-btn" data-motivo="reunião com a direção">Reunião com a Direção</button>
+              <button type="button" class="chip-btn" data-motivo="votar na Eleição do Conselho Escolar">Conselho Escolar</button>
+              <button type="button" class="chip-btn" data-motivo="tratar de assuntos pedagógicos">Assuntos Pedagógicos</button>
+            </div>
+          </div>
+        `;
+      } else if (type === 'COMPARECIMENTO_FUNC') {
+        html = `
+          <div class="field-row">
+            <div>
+              <label class="field-label">Tratamento</label>
+              <select class="select-field f-input" id="fTratamento">
+                <option value="a Senhora">a Senhora</option>
+                <option value="o Senhor">o Senhor</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Cargo / Função</label>
+              <input type="text" class="input-field f-input" id="fCargo" placeholder="Ex: Professor(a), ASO">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Nome Completo do(a) Servidor(a)</label>
+            <input type="text" class="input-field f-input" id="fNome" placeholder="Nome completo">
+          </div>
+          <div class="field-group">
+            <label class="field-label">CPF ou Matrícula (opcional)</label>
+            <input type="text" class="input-field f-input" id="fDoc" placeholder="Ex: 000.000.000-00">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Finalidade / Atividade</label>
+            <input type="text" class="input-field f-input" id="fMotivo" value="exercer suas atividades laborais / reunião administrativa">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Horário</label>
+            <input type="text" class="input-field f-input" id="fHorario" value="das 07h30 às 11h30">
+          </div>
+        `;
+      } else if (type === 'FREQUENCIA' || type === 'TRANSFERENCIA' || type === 'TEMPO_ESCOLARIDADE') {
+        html = `
+          <div class="field-group">
+            <label class="field-label">Nome Completo do(a) Aluno(a)</label>
+            <input type="text" class="input-field f-input" id="fAluno" placeholder="Nome completo do estudante">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Filiação (Mãe e/ou Pai)</label>
+            <input type="text" class="input-field f-input" id="fFiliacao" placeholder="Ex: Maria da Silva e João da Silva">
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label">Turma / Ano</label>
+              <input type="text" class="input-field f-input" id="fTurma" placeholder="Ex: 4º Ano ''A''">
+            </div>
+            <div>
+              <label class="field-label">Turno</label>
+              <select class="select-field f-input" id="fTurno">
+                <option value="Matutino">Matutino</option>
+                <option value="Vespertino">Vespertino</option>
+                <option value="Integral">Integral</option>
+              </select>
+            </div>
+          </div>
+          ${type === 'TEMPO_ESCOLARIDADE' ? `
+          <div class="field-group">
+            <label class="field-label">Período / Anos Cursados</label>
+            <input type="text" class="input-field f-input" id="fPeriodo" placeholder="Ex: 1º ao 5º Ano (2022 a 2026)">
+          </div>` : ''}
+        `;
+      } else {
+        html = `
+          <div class="field-group">
+            <label class="field-label">Nome do Destinatário (Pessoa / Servidor / Aluno)</label>
+            <input type="text" class="input-field f-input" id="fNome" placeholder="Nome completo">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Texto da Declaração</label>
+            <textarea class="textarea-field f-input" id="fTextoLivre" placeholder="Escreva o texto completo da justificativa ou declaração...">Declaro para os devidos fins que ...</textarea>
+          </div>
+        `;
+      }
+
+      dynamicFields.innerHTML = html;
+
+      // Liga eventos
+      dynamicFields.querySelectorAll('.f-input').forEach(el => {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+      dynamicFields.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = document.getElementById('fMotivo');
+          if (m) { m.value = btn.dataset.motivo; updatePreview(); }
+        });
+      });
+
+      updatePreview();
+    }
+
+    function val(id, fallback = '____________________') {
+      const el = document.getElementById(id);
+      return (el && el.value.trim()) ? el.value.trim() : fallback;
+    }
+
+    function updatePreview() {
+      const type = docType.value;
+      previewTitle.textContent = TITLES[type];
+      previewDate.textContent = formatarDataExtenso(docDate.value);
+
+      const s = SIGNERS[signerSelect.value];
+      previewSignature.innerHTML = `
+        <div class="doc-signature-line"></div>
+        <strong>${s.nome}</strong>
+        <span>${s.cargo}</span>
+      `;
+
+      let bodyHtml = '';
+      if (type === 'COMPARECIMENTO_PAIS') {
+        bodyHtml = `
+          <p>Declaro para os devidos fins que, ${val('fTratamento', 'a Senhora')} <strong>${val('fResponsavel')}</strong>, ${val('fVinculo', 'responsável')} <strong>${val('fAluno')}</strong>, regularmente matriculada na turma do ${val('fTurma')}, da ${val('fEtapa', 'Educação Infantil')}, no turno ${val('fTurno', 'Matutino')}, compareceu à esta Unidade de Ensino nesta data, para ${val('fMotivo')}, no horário ${val('fHorario')}.</p>
+          <p>Por ser verdade assino a presente declaração.</p>
+        `;
+      } else if (type === 'COMPARECIMENTO_FUNC') {
+        const docInfo = document.getElementById('fDoc')?.value.trim() ? `, inscrito(a) no CPF/Matrícula sob nº ${document.getElementById('fDoc').value.trim()}` : '';
+        bodyHtml = `
+          <p>Declaro para os devidos fins que, ${val('fTratamento', 'a Senhora')} <strong>${val('fNome')}</strong>${docInfo}, ocupante do cargo/função de ${val('fCargo', 'Servidor(a)')}, compareceu à esta Unidade de Ensino nesta data, para ${val('fMotivo')}, no horário ${val('fHorario')}.</p>
+          <p>Por ser verdade assino a presente declaração.</p>
+        `;
+      } else if (type === 'FREQUENCIA') {
+        bodyHtml = `
+          <p>Declaramos para os devidos fins que o(a) estudante <strong>${val('fAluno')}</strong>, filho(a) de ${val('fFiliacao')}, está regularmente matriculado(a) e frequentando assiduamente as aulas na turma ${val('fTurma')}, turno ${val('fTurno', 'Matutino')}, nesta Unidade de Ensino no corrente ano letivo.</p>
+          <p>Por ser verdade assino a presente declaração.</p>
+        `;
+      } else if (type === 'TRANSFERENCIA') {
+        bodyHtml = `
+          <p>Declaramos para os devidos fins que o(a) estudante <strong>${val('fAluno')}</strong>, filho(a) de ${val('fFiliacao')}, solicitou transferência desta Unidade de Ensino, tendo cursado até a presente data a turma ${val('fTurma')}, turno ${val('fTurno', 'Matutino')}.</p>
+          <p>Esta declaração é válida por 30 (trinta) dias, findo os quais será substituída pelo respectivo Histórico Escolar.</p>
+          <p>Por ser verdade assino a presente declaração.</p>
+        `;
+      } else if (type === 'TEMPO_ESCOLARIDADE') {
+        bodyHtml = `
+          <p>Declaramos para os devidos fins que o(a) estudante <strong>${val('fAluno')}</strong>, filho(a) de ${val('fFiliacao')}, cursou nesta Unidade de Ensino o período escolar correspondente a ${val('fPeriodo')}, no turno ${val('fTurno', 'Matutino')}.</p>
+          <p>Por ser verdade assino a presente declaração.</p>
+        `;
+      } else {
+        bodyHtml = `<p>${val('fTextoLivre', '')}</p><p>Por ser verdade assino a presente declaração.</p>`;
+      }
+
+      previewBody.innerHTML = bodyHtml;
+    }
+
+    function showStatus(tipo, msg) {
+      driveStatus.className = `drive-status ${tipo}`;
+      driveStatus.innerHTML = msg;
+    }
+
+    function getMainPersonName() {
+      return document.getElementById('fResponsavel')?.value.trim()
+        || document.getElementById('fNome')?.value.trim()
+        || document.getElementById('fAluno')?.value.trim()
+        || 'Sem Nome';
+    }
+
+    btnPrintOnly.addEventListener('click', () => window.print());
+
+    btnArchiveAndPrint.addEventListener('click', async () => {
+      const gasUrl = localStorage.getItem('escola_decl_gas_url');
+      const gasToken = localStorage.getItem('escola_decl_gas_token');
+
+      if (!gasUrl) {
+        showStatus('err', '⚠️ Primeiro clique em <strong>⚙️ Conectar Drive</strong> no topo para informar a URL do seu Apps Script.');
+        return;
+      }
+
+      currentProtocol = gerarProtocolo();
+      previewProtocol.textContent = `Protocolo: ${currentProtocol}`;
+
+      const paragrafos = Array.from(previewBody.querySelectorAll('p')).map(p => p.innerText.trim()).filter(Boolean);
+      const s = SIGNERS[signerSelect.value];
+
+      const payload = {
+        token: gasToken,
+        protocolo: currentProtocol,
+        pastaDestino: FOLDER_MAP[docType.value],
+        ano: (docDate.value || '').split('-')[0] || String(new Date().getFullYear()),
+        titulo: previewTitle.textContent,
+        nomePessoa: getMainPersonName(),
+        paragrafos: paragrafos,
+        dataExtenso: previewDate.textContent,
+        assinanteNome: s.nome,
+        assinanteCargo: s.cargo,
+        emitidoPor: currentUserEmail
+      };
+
+      btnArchiveAndPrint.disabled = true;
+      showStatus('info', '⏳ Gerando PDF e arquivando na pasta correta do Google Drive…');
+
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showStatus('ok', `✅ Salvo na pasta <strong>${FOLDER_MAP[docType.value]} / ${payload.ano}</strong>! <a href="${data.url}" target="_blank" style="color:#166534;text-decoration:underline;">Abrir PDF no Drive ↗</a>`);
+          setTimeout(() => window.print(), 250);
+        } else {
+          showStatus('err', `❌ Erro ao arquivar: ${data.erro || 'Verifique a chave secreta.'}`);
+        }
+      } catch (err) {
+        showStatus('err', '❌ Não foi possível conectar ao Apps Script. Verifique a URL ou permissões de publicação.');
+      } finally {
+        btnArchiveAndPrint.disabled = false;
+      }
+    });
+
+    docType.addEventListener('change', renderFormFields);
+    docDate.addEventListener('change', updatePreview);
+    signerSelect.addEventListener('change', updatePreview);
+
+    renderFormFields();
+  </script>
+</body>
+</html>
