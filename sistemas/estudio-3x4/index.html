@@ -623,9 +623,8 @@
         margin: 0 !important;
         padding: 0 !important;
       }
-      .topbar,
-      .studio-wrapper,
-      .modal-backdrop {
+      body > *:not(#printArea),
+      #guiaSistemasContainer {
         display: none !important;
       }
       #printArea {
@@ -771,15 +770,12 @@
         </div>
 
         <div class="quick-tools">
+          <button type="button" class="btn btn-emerald btn-sm" id="btnRemoveBg" disabled>🪄 Fundo Branco (IA)</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnRotate">↻ Girar 90°</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnCenter">⌖ Centralizar</button>
           <label class="toggle-check">
             <input type="checkbox" id="toggleGuide" checked>
             <span>Mostrar gabarito 3×4</span>
-          </label>
-          <label class="toggle-check" title="Ajuda a clarear paredes claras atrás do aluno">
-            <input type="checkbox" id="toggleBrightBg">
-            <span>Clarear fundo claro</span>
           </label>
         </div>
       </div>
@@ -891,6 +887,9 @@
   <!-- Área invisível na tela usada apenas na hora da impressão -->
   <div id="printArea"></div>
 
+  <!-- IA de Segmentação de Retrato no Navegador (Fundo Branco Automático) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+
   <script>
     (() => {
       // Dimensões oficiais 3x4 (30mm x 40mm a 600 DPI = 709 x 945 px)
@@ -914,10 +913,10 @@
       const brightnessVal = document.getElementById('brightnessVal');
       const contrastVal = document.getElementById('contrastVal');
 
+      const btnRemoveBg = document.getElementById('btnRemoveBg');
       const btnRotate = document.getElementById('btnRotate');
       const btnCenter = document.getElementById('btnCenter');
       const toggleGuide = document.getElementById('toggleGuide');
-      const toggleBrightBg = document.getElementById('toggleBrightBg');
 
       const studentNameInput = document.getElementById('studentNameInput');
       const btnAddToQueue = document.getElementById('btnAddToQueue');
@@ -943,6 +942,10 @@
 
       // Estado do editor
       let loadedImage = null;
+      let originalImage = null;
+      let bgRemovedImage = null;
+      let isBgRemoved = false;
+      let selfieSegmenter = null;
       let imgX = 0;
       let imgY = 0;
       let baseScale = 1;
@@ -1001,29 +1004,17 @@
         ctx.drawImage(loadedImage, -loadedImage.width / 2, -loadedImage.height / 2);
         ctx.restore();
 
-        if (toggleBrightBg.checked) {
-          const imgData = ctx.getImageData(0, 0, OUT_W, OUT_H);
-          const d = imgData.data;
-          for (let i = 0; i < d.length; i += 4) {
-            const r = d[i], g = d[i + 1], b = d[i + 2];
-            const min = Math.min(r, g, b);
-            const max = Math.max(r, g, b);
-            if (min > 195 && (max - min) < 28) {
-              d[i] = 255;
-              d[i + 1] = 255;
-              d[i + 2] = 255;
-            }
-          }
-          ctx.putImageData(imgData, 0, 0);
-        }
-
         updateSheetPreview();
       }
 
       function loadImageFromSrc(src) {
         const img = new Image();
         img.onload = () => {
+          originalImage = img;
+          bgRemovedImage = null;
+          isBgRemoved = false;
           loadedImage = img;
+          btnRemoveBg.textContent = '🪄 Fundo Branco (IA)';
           rotation = 0;
           brightnessSlider.value = '100';
           contrastSlider.value = '100';
@@ -1037,6 +1028,7 @@
       }
 
       function enableControls(enabled) {
+        btnRemoveBg.disabled = !enabled;
         btnAddToQueue.disabled = !enabled;
         btnPrintSheet.disabled = !enabled && printQueue.length === 0;
         btnDownloadSheet.disabled = !enabled && printQueue.length === 0;
@@ -1131,7 +1123,95 @@
         guideOverlay.classList.toggle('hidden', !toggleGuide.checked);
       });
 
-      toggleBrightBg.addEventListener('change', renderEditor);
+      // Remoção automática de fundo com IA (MediaPipe Selfie Segmentation no navegador)
+      async function getSelfieSegmenter() {
+        if (selfieSegmenter) return selfieSegmenter;
+        if (typeof SelfieSegmentation === 'undefined') {
+          throw new Error('Biblioteca de IA indisponível no momento.');
+        }
+        selfieSegmenter = new SelfieSegmentation({
+          locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+        });
+        selfieSegmenter.setOptions({ modelSelection: 1 });
+        return selfieSegmenter;
+      }
+
+      btnRemoveBg.addEventListener('click', async () => {
+        if (!originalImage) return;
+
+        // Alterna rápido se já processou esta foto antes
+        if (isBgRemoved) {
+          isBgRemoved = false;
+          loadedImage = originalImage;
+          btnRemoveBg.textContent = '🪄 Fundo Branco (IA)';
+          renderEditor();
+          return;
+        }
+
+        if (bgRemovedImage) {
+          isBgRemoved = true;
+          loadedImage = bgRemovedImage;
+          btnRemoveBg.textContent = '↩️ Foto Original';
+          renderEditor();
+          return;
+        }
+
+        btnRemoveBg.disabled = true;
+        btnRemoveBg.textContent = '⏳ Removendo fundo…';
+
+        try {
+          const segmenter = await getSelfieSegmenter();
+          const resultDataUrl = await new Promise((resolve, reject) => {
+            segmenter.onResults((results) => {
+              try {
+                const w = originalImage.width;
+                const h = originalImage.height;
+
+                const maskCanvas = document.createElement('canvas');
+                maskCanvas.width = w;
+                maskCanvas.height = h;
+                const mctx = maskCanvas.getContext('2d');
+                mctx.filter = 'blur(1.5px)';
+                mctx.drawImage(results.segmentationMask, 0, 0, w, h);
+
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = w;
+                outCanvas.height = h;
+                const octx = outCanvas.getContext('2d');
+
+                // Mantém apenas a pessoa recortada pela máscara e preenche o fundo de branco puro
+                octx.drawImage(maskCanvas, 0, 0);
+                octx.globalCompositeOperation = 'source-in';
+                octx.drawImage(originalImage, 0, 0, w, h);
+                octx.globalCompositeOperation = 'destination-over';
+                octx.fillStyle = '#ffffff';
+                octx.fillRect(0, 0, w, h);
+
+                resolve(outCanvas.toDataURL('image/png'));
+              } catch (err) {
+                reject(err);
+              }
+            });
+            segmenter.send({ image: originalImage }).catch(reject);
+          });
+
+          const processedImg = new Image();
+          processedImg.onload = () => {
+            bgRemovedImage = processedImg;
+            isBgRemoved = true;
+            loadedImage = processedImg;
+            btnRemoveBg.disabled = false;
+            btnRemoveBg.textContent = '↩️ Foto Original';
+            renderEditor();
+          };
+          processedImg.src = resultDataUrl;
+        } catch (err) {
+          console.error('Erro ao remover fundo:', err);
+          alert('Não foi possível carregar o removedor de fundo. Verifique sua conexão com a internet e tente novamente.');
+          btnRemoveBg.disabled = false;
+          btnRemoveBg.textContent = '🪄 Fundo Branco (IA)';
+        }
+      });
 
       btnOpenCamera.addEventListener('click', async () => {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
