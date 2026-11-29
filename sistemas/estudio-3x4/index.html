@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f241a">
   <title>Estúdio Foto 3×4 Escolar · Escola Municipal João Edson Pereira de Carvalho</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,11 +38,16 @@
       padding: 0;
     }
 
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
@@ -235,6 +241,9 @@
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.12s var(--ease), background 0.18s ease, border-color 0.18s ease;
     }
 
@@ -675,6 +684,92 @@
         justify-content: flex-end;
       }
     }
+
+    /* Ajustes exclusivos para celular (estilo App nativo, sem alterar o PC) */
+    @media (max-width: 768px) {
+      .topbar {
+        padding: calc(0.65rem + env(safe-area-inset-top)) 1rem 0.65rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+      }
+      .topbar-emblem {
+        width: 34px;
+        height: 34px;
+      }
+      .topbar-title h1 {
+        font-size: 0.92rem;
+      }
+      .topbar-title p {
+        display: none;
+      }
+      .btn-back {
+        padding: 0.45rem 0.7rem;
+        font-size: 0.78rem;
+      }
+      .btn-back span {
+        display: none;
+      }
+      .btn-back::after {
+        content: 'Voltar';
+      }
+      .studio-wrapper {
+        padding: 0.75rem;
+        padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+        gap: 1rem;
+      }
+      .panel {
+        padding: 1rem;
+        border-radius: 14px;
+      }
+      .panel-header {
+        margin-bottom: 0.85rem;
+        padding-bottom: 0.65rem;
+      }
+      .panel-title {
+        font-size: 0.96rem;
+      }
+      .upload-zone {
+        padding: 1rem 0.75rem;
+      }
+      .btn {
+        min-height: 44px;
+      }
+      .btn-sm {
+        min-height: 38px;
+      }
+      .toggle-check {
+        min-height: 38px;
+        touch-action: manipulation;
+        user-select: none;
+      }
+      .input-field,
+      .select-field {
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .slider-row {
+        grid-template-columns: 74px 1fr 44px;
+      }
+      .slider-row input[type="range"] {
+        height: 28px;
+      }
+      .student-row,
+      .sheet-settings,
+      .action-stack {
+        grid-template-columns: 1fr;
+      }
+      .camera-card {
+        padding: 1rem;
+        max-height: 92dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      .camera-view {
+        max-height: 56dvh;
+      }
+    }
   </style>
 </head>
 <body>
@@ -868,10 +963,15 @@
   <!-- Modal da Câmera -->
   <div class="modal-backdrop" id="cameraModal">
     <div class="camera-card">
-      <h2 style="font-size: 1.05rem; font-weight: 700;">Câmera da Secretaria</h2>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Posicione o rosto do aluno dentro da marcação e clique em capturar.</p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="text-align:left;">
+          <h2 style="font-size: 1.05rem; font-weight: 700;">Câmera da Secretaria</h2>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">Enquadre o rosto na marcação.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnSwitchCamera" title="Alternar câmera frontal/traseira">🔄 Virar</button>
+      </div>
       <div class="camera-view">
-        <video id="cameraVideo" autoplay playsinline></video>
+        <video id="cameraVideo" autoplay playsinline muted></video>
         <svg viewBox="0 0 300 400" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
           <ellipse cx="150" cy="165" rx="68" ry="92" fill="none" stroke="#f9c31f" stroke-width="2.2" stroke-dasharray="6 4"/>
           <path d="M 35 400 C 40 315, 95 292, 150 292 C 205 292, 260 315, 265 400" fill="none" stroke="#f9c31f" stroke-width="2" stroke-dasharray="6 4"/>
@@ -879,7 +979,7 @@
       </div>
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
         <button type="button" class="btn btn-outline" id="btnCloseCamera">Cancelar</button>
-        <button type="button" class="btn btn-gold" id="btnCapturePhoto">📸 Capturar Foto</button>
+        <button type="button" class="btn btn-gold" id="btnCapturePhoto">📸 Capturar</button>
       </div>
     </div>
   </div>
@@ -939,6 +1039,7 @@
       const cameraVideo = document.getElementById('cameraVideo');
       const btnCloseCamera = document.getElementById('btnCloseCamera');
       const btnCapturePhoto = document.getElementById('btnCapturePhoto');
+      const btnSwitchCamera = document.getElementById('btnSwitchCamera');
 
       // Estado do editor
       let loadedImage = null;
@@ -955,6 +1056,8 @@
       let dragStartX = 0;
       let dragStartY = 0;
       let activeStream = null;
+      let cameraFacing = 'user';
+      let sheetPreviewTimer = null;
 
       // Fila de alunos na folha (cada item: { dataUrl, name, copies })
       let printQueue = [];
@@ -1004,25 +1107,55 @@
         ctx.drawImage(loadedImage, -loadedImage.width / 2, -loadedImage.height / 2);
         ctx.restore();
 
-        updateSheetPreview();
+        scheduleSheetPreview();
+      }
+
+      function scheduleSheetPreview() {
+        if (sheetPreviewTimer) clearTimeout(sheetPreviewTimer);
+        sheetPreviewTimer = setTimeout(() => {
+          updateSheetPreview();
+        }, 180);
+      }
+
+      function normalizeImageSize(img) {
+        const MAX_DIM = 1400;
+        const maxSide = Math.max(img.width, img.height);
+        if (maxSide <= MAX_DIM) return img;
+        const ratio = MAX_DIM / maxSide;
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * ratio);
+        c.height = Math.round(img.height * ratio);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const scaled = new Image();
+        scaled.src = c.toDataURL('image/jpeg', 0.94);
+        return scaled;
       }
 
       function loadImageFromSrc(src) {
         const img = new Image();
         img.onload = () => {
-          originalImage = img;
-          bgRemovedImage = null;
-          isBgRemoved = false;
-          loadedImage = img;
-          btnRemoveBg.textContent = '🪄 Fundo Branco (IA)';
-          rotation = 0;
-          brightnessSlider.value = '100';
-          contrastSlider.value = '100';
-          brightnessVal.textContent = '100%';
-          contrastVal.textContent = '100%';
-          resetTransformForImage(img);
-          enableControls(true);
-          renderEditor();
+          const normalized = normalizeImageSize(img);
+          const applyImg = (readyImg) => {
+            originalImage = readyImg;
+            bgRemovedImage = null;
+            isBgRemoved = false;
+            loadedImage = readyImg;
+            btnRemoveBg.textContent = '🪄 Fundo Branco (IA)';
+            rotation = 0;
+            brightnessSlider.value = '100';
+            contrastSlider.value = '100';
+            brightnessVal.textContent = '100%';
+            contrastVal.textContent = '100%';
+            resetTransformForImage(readyImg);
+            enableControls(true);
+            renderEditor();
+            updateSheetPreview();
+          };
+          if (normalized === img || normalized.complete) {
+            applyImg(normalized);
+          } else {
+            normalized.onload = () => applyImg(normalized);
+          }
         };
         img.src = src;
       }
@@ -1213,20 +1346,44 @@
         }
       });
 
-      btnOpenCamera.addEventListener('click', async () => {
+      async function startCameraStream() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           alert('Seu navegador não permite acesso à câmera neste endereço.');
           return;
         }
+        if (activeStream) {
+          activeStream.getTracks().forEach(t => t.stop());
+          activeStream = null;
+        }
+        const origLabel = btnOpenCamera.innerHTML;
+        btnOpenCamera.disabled = true;
+        btnOpenCamera.textContent = '⏳ Abrindo câmera…';
         try {
           activeStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1600 } }
+            video: {
+              facingMode: cameraFacing,
+              width: { ideal: 720 },
+              height: { ideal: 960 },
+              frameRate: { ideal: 30 }
+            },
+            audio: false
           });
           cameraVideo.srcObject = activeStream;
+          cameraVideo.style.transform = cameraFacing === 'user' ? 'scaleX(-1)' : 'none';
           cameraModal.classList.add('open');
         } catch (err) {
           alert('Não foi possível acessar a câmera. Verifique as permissões do navegador.');
+        } finally {
+          btnOpenCamera.disabled = false;
+          btnOpenCamera.innerHTML = origLabel;
         }
+      }
+
+      btnOpenCamera.addEventListener('click', startCameraStream);
+
+      btnSwitchCamera.addEventListener('click', () => {
+        cameraFacing = cameraFacing === 'user' ? 'environment' : 'user';
+        startCameraStream();
       });
 
       function closeCamera() {
@@ -1240,15 +1397,18 @@
       btnCloseCamera.addEventListener('click', closeCamera);
 
       btnCapturePhoto.addEventListener('click', () => {
+        if (!cameraVideo.videoWidth || !cameraVideo.videoHeight) return;
         const cap = document.createElement('canvas');
         cap.width = cameraVideo.videoWidth;
         cap.height = cameraVideo.videoHeight;
         const cctx = cap.getContext('2d');
-        cctx.translate(cap.width, 0);
-        cctx.scale(-1, 1);
+        if (cameraFacing === 'user') {
+          cctx.translate(cap.width, 0);
+          cctx.scale(-1, 1);
+        }
         cctx.drawImage(cameraVideo, 0, 0);
         closeCamera();
-        loadImageFromSrc(cap.toDataURL('image/png'));
+        loadImageFromSrc(cap.toDataURL('image/jpeg', 0.95));
       });
 
       function getPaperDimensions300Dpi() {
