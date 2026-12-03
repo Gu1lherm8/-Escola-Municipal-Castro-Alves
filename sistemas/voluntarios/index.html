@@ -932,6 +932,106 @@
       .absence-actions { width: 100%; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; }
       .filter-controls-row { flex-direction: column; }
     }
+
+    /* Saudação, Auditoria e Aba de Recados */
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .audit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .audit-tag-confirm {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .recado-destaque-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(251, 192, 45, 0.16), rgba(17, 40, 71, 0.96));
+      border: 1.5px solid rgba(251, 192, 45, 0.55);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .recado-destaque-banner.show { display: flex; }
+    .recado-destaque-banner.urgente {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(17, 40, 71, 0.96));
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+
+    .tab-badge-alert {
+      background: var(--gold);
+      color: #060f1e;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .vol-recado-composer {
+      background: var(--surface-raised);
+      border: 1px solid rgba(251, 192, 45, 0.35);
+      border-radius: 14px;
+      padding: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .vol-recado-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 720px) { .vol-recado-grid { grid-template-columns: 1fr; } }
+
+    .recado-item-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .recado-item-card.prio-urgente {
+      border-left-color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .recado-item-card.prio-normal {
+      border-left-color: #10b981;
+    }
   </style>
 </head>
 <body>
@@ -961,6 +1061,7 @@
   <main class="container">
     <div class="page-header">
       <div class="header-info">
+        <div class="welcome-pill" id="welcomeGreeting">👋 Bem-vindo(a)!</div>
         <h2>Registro de Ausências</h2>
         <p>Acompanhamento de faltas, justificativas, reposições e sinalização de corte em folha.</p>
       </div>
@@ -975,6 +1076,19 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>Lançar Falta</span>
         </button>
+      </div>
+    </div>
+
+    <!-- Banner de Recado em Destaque no Topo -->
+    <div id="recadoDestaqueBanner" class="recado-destaque-banner">
+      <div style="flex:1; min-width:240px;">
+        <div style="font-size:0.78rem; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.4px;" id="recadoBannerLabel">📢 Recado da Secretaria</div>
+        <div style="font-size:1rem; font-weight:700; color:#fff; margin:2px 0;" id="recadoBannerTitulo"></div>
+        <div style="font-size:0.86rem; color:#e2ede7;" id="recadoBannerTexto"></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-action-small btn-resolve" id="btnBannerCiente" style="display:none;">✓ Ciente</button>
+        <button type="button" class="btn-secondary" style="padding:0.45rem 0.9rem; font-size:0.82rem;" onclick="window.abrirAbaRecados()">Ver Todos os Recados</button>
       </div>
     </div>
 
@@ -1053,6 +1167,13 @@
             <option value="todos">Todos os Voluntários</option>
           </select>
         </div>
+
+        <div class="filter-item">
+          <label for="selectFiltroAutor">Lançado por</label>
+          <select id="selectFiltroAutor" class="filter-select">
+            <option value="todos">Todos (Equipe)</option>
+          </select>
+        </div>
       </div>
 
       <div class="filter-chips-row">
@@ -1109,6 +1230,11 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
         <span>Lista da Equipe (<span id="tabCountVoluntarios">0</span>)</span>
       </button>
+
+      <button class="tab-btn" data-tab="tabRecados" id="btnTabRecados">
+        <span>📢 Recados</span>
+        <span class="tab-badge-alert" id="tabCountRecados">0</span>
+      </button>
     </nav>
 
     <!-- Aba 1: Painel de Faltas -->
@@ -1131,6 +1257,37 @@
           <div class="empty-state">
             <h3>Nenhum voluntário cadastrado</h3>
             <p>Adicione os membros da equipe clicando em "Cadastrar Voluntário".</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aba 3: Recados da Secretaria -->
+    <section id="tabRecados" class="tab-content">
+      <div class="feed-panel">
+        <div id="volRecadoComposerBox" class="vol-recado-composer" style="display:none;">
+          <h3 style="font-size:1rem; color:var(--gold); margin-bottom:0.4rem;">📢 Lançar Recado no Sistema Voluntários Sociais</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.8rem;">Todo recado publicado aqui fica bem visível para quem acessar este sistema (Angela, Juliana e equipe).</p>
+          <form id="formVolRecado">
+            <div style="display:grid; grid-template-columns: 1.6fr 1fr; gap:10px; margin-bottom:10px;">
+              <input type="text" id="volRecadoTitulo" class="form-input" placeholder="Título do recado (ex: Conferir reposições da semana)" required>
+              <select id="volRecadoPrio" class="form-select">
+                <option value="importante">⚠️ Importante</option>
+                <option value="urgente">🚨 Urgente</option>
+                <option value="normal">✅ Informativo</option>
+              </select>
+            </div>
+            <textarea id="volRecadoMsg" class="form-textarea" rows="2" placeholder="Escreva aqui o aviso para o sistema de Voluntários Sociais..." required></textarea>
+            <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+              <button type="submit" class="btn-primary" id="btnSalvarVolRecado">Publicar Recado neste Sistema</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="recadosVolList" class="absence-list">
+          <div class="empty-state">
+            <h3>Nenhum recado no momento</h3>
+            <p>Quando a secretaria postar um recado, ele aparecerá aqui com destaque.</p>
           </div>
         </div>
       </div>
@@ -1313,8 +1470,16 @@
     import { 
       auth, 
       db, 
-      onAuthStateChanged 
-    } from "../firebase-config.js?v=2";
+      onAuthStateChanged,
+      obterPerfilUsuario,
+      formatarNomePorEmail,
+      saudacaoPorHorario,
+      listarRecados,
+      publicarRecado,
+      marcarRecadoCiente,
+      excluirRecado,
+      recadoEhParaUsuario
+    } from "../firebase-config.js?v=6";
     import { 
       collection, 
       addDoc, 
@@ -1326,16 +1491,19 @@
 
     // Elementos da Interface
     const userConnectedText = document.getElementById('userConnectedText');
+    const welcomeGreeting = document.getElementById('welcomeGreeting');
     const metricFaltas = document.getElementById('metricFaltas');
     const metricFaltasSub = document.getElementById('metricFaltasSub');
     const metricPendentes = document.getElementById('metricPendentes');
     const metricOverdue = document.getElementById('metricOverdue');
     const metricCumpridas = document.getElementById('metricCumpridas');
     const tabCountVoluntarios = document.getElementById('tabCountVoluntarios');
+    const tabCountRecados = document.getElementById('tabCountRecados');
 
     const selectFiltroAno = document.getElementById('selectFiltroAno');
     const selectFiltroMes = document.getElementById('selectFiltroMes');
     const selectFiltroVoluntario = document.getElementById('selectFiltroVoluntario');
+    const selectFiltroAutor = document.getElementById('selectFiltroAutor');
 
     const volunteerDossier = document.getElementById('volunteerDossier');
     const dossierNome = document.getElementById('dossierNome');
@@ -1375,9 +1543,28 @@
     const btnExportarExcel = document.getElementById('btnExportarExcel');
 
     let currentUser = null;
+    let currentPerfil = null;
     let listaVoluntarios = [];
     let listaFaltas = [];
     let filtroStatus = 'todos';
+
+    function escHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s == null ? '' : String(s);
+      return d.innerHTML;
+    }
+
+    function nomeResponsavelAtual() {
+      if (currentPerfil?.nome) return currentPerfil.nome;
+      if (currentUser?.email) return formatarNomePorEmail(currentUser.email);
+      return 'Secretaria';
+    }
+
+    window.abrirAbaRecados = () => {
+      const btn = document.getElementById('btnTabRecados');
+      if (btn) btn.click();
+      btn?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
 
     // Gerar Anos Dinamicamente de 2026 até 2035 para durar décadas!
     function preencherAnosDinamicos() {
@@ -1396,15 +1583,34 @@
     }
     preencherAnosDinamicos();
 
-    // 1. Verificação de Autenticação
+    // 1. Verificação de Autenticação & Personalização por Nome
     onAuthStateChanged(auth, async (user) => {
       if (!user && !sessionStorage.getItem('castro_alves_auth')) {
         window.location.replace('/sistemas/index.html');
         return;
       }
       currentUser = user;
-      userConnectedText.textContent = user ? user.email.split('@')[0] : 'Usuário Autenticado';
+      if (user) {
+        currentPerfil = await obterPerfilUsuario(user);
+        sessionStorage.setItem('castro_alves_user', JSON.stringify(currentPerfil));
+      } else {
+        try {
+          currentPerfil = JSON.parse(sessionStorage.getItem('castro_alves_user') || 'null');
+        } catch {}
+      }
+
+      const nomePessoa = nomeResponsavelAtual();
+      userConnectedText.textContent = nomePessoa;
+      if (welcomeGreeting) {
+        welcomeGreeting.textContent = `👋 ${saudacaoPorHorario(nomePessoa)}`;
+      }
+
+      const isSec = (currentPerfil?.perfil || '').toLowerCase() === 'secretaria';
+      const composerBox = document.getElementById('volRecadoComposerBox');
+      if (composerBox) composerBox.style.display = isSec ? 'block' : 'none';
+
       carregarDados();
+      carregarRecadosVoluntarios();
     });
 
     // 2. Alternador de Abas
@@ -1420,6 +1626,7 @@
     // 3. Ouvintes de Filtros
     selectFiltroAno.addEventListener('change', aplicarFiltros);
     selectFiltroMes.addEventListener('change', aplicarFiltros);
+    selectFiltroAutor.addEventListener('change', aplicarFiltros);
     selectFiltroVoluntario.addEventListener('change', () => {
       atualizarDossier();
       aplicarFiltros();
@@ -1492,6 +1699,7 @@
 
         listaFaltas.sort((a, b) => new Date(b.dataFalta) - new Date(a.dataFalta));
         popularSelectVoluntarios();
+        popularSelectAutores();
         aplicarFiltros();
         renderizarVoluntarios();
 
@@ -1500,10 +1708,153 @@
         listaVoluntarios = JSON.parse(localStorage.getItem('castro_voluntarios') || '[]');
         listaFaltas = JSON.parse(localStorage.getItem('castro_faltas') || '[]');
         popularSelectVoluntarios();
+        popularSelectAutores();
         aplicarFiltros();
         renderizarVoluntarios();
       }
     }
+
+    function popularSelectAutores() {
+      if (!selectFiltroAutor) return;
+      const atual = selectFiltroAutor.value;
+      const autores = new Set(['Angela Maria', 'Juliana Soares', 'Secretaria']);
+      listaFaltas.forEach(f => {
+        const nome = formatarNomePorEmail(f.registradoPor || f.registradoPorEmail);
+        if (nome) autores.add(nome);
+      });
+      selectFiltroAutor.innerHTML = '<option value="todos">Todos (Equipe)</option>';
+      Array.from(autores).sort().forEach(a => {
+        const opt = document.createElement('option');
+        opt.value = a;
+        opt.textContent = a;
+        selectFiltroAutor.appendChild(opt);
+      });
+      if (atual && Array.from(autores).includes(atual)) selectFiltroAutor.value = atual;
+    }
+
+    async function carregarRecadosVoluntarios() {
+      const listEl = document.getElementById('recadosVolList');
+      const banner = document.getElementById('recadoDestaqueBanner');
+      const bannerLabel = document.getElementById('recadoBannerLabel');
+      const bannerTitulo = document.getElementById('recadoBannerTitulo');
+      const bannerTexto = document.getElementById('recadoBannerTexto');
+      const btnBannerCiente = document.getElementById('btnBannerCiente');
+
+      const todos = await listarRecados();
+      const visiveis = todos.filter(r => recadoEhParaUsuario(r, currentPerfil, 'voluntarios'));
+      if (tabCountRecados) tabCountRecados.textContent = visiveis.length;
+
+      const isSec = (currentPerfil?.perfil || '').toLowerCase() === 'secretaria';
+      const nomeAtual = nomeResponsavelAtual();
+
+      // Mostra no banner do topo o recado mais recente que ainda não foi marcado ciente (ou o último importante/urgente)
+      const naoLido = visiveis.find(r => !(r.cientes || []).includes(nomeAtual)) || visiveis[0];
+      if (banner && naoLido && !isSec) {
+        banner.className = `recado-destaque-banner show ${naoLido.prioridade === 'urgente' ? 'urgente' : ''}`;
+        bannerLabel.textContent = naoLido.prioridade === 'urgente' ? '🚨 RECADO URGENTE DA SECRETARIA' : '📢 RECADO DA SECRETARIA';
+        bannerTitulo.textContent = naoLido.titulo;
+        bannerTexto.textContent = naoLido.mensagem;
+        const jaViu = (naoLido.cientes || []).includes(nomeAtual);
+        if (btnBannerCiente) {
+          btnBannerCiente.style.display = jaViu ? 'none' : 'inline-flex';
+          btnBannerCiente.onclick = () => window.confirmarCienteVol(naoLido.id);
+        }
+      } else if (banner) {
+        banner.classList.remove('show');
+      }
+
+      if (!listEl) return;
+      if (visiveis.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum recado no momento</h3>
+            <p>Quando a secretaria lançar um recado para o sistema de Voluntários Sociais, ele aparecerá aqui com destaque.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = visiveis.map(r => {
+        const prio = r.prioridade || 'importante';
+        const prioTxt = prio === 'urgente' ? '🚨 URGENTE' : (prio === 'normal' ? '✅ INFORMATIVO' : '⚠️ IMPORTANTE');
+        const dt = r.criadoEm ? new Date(r.criadoEm).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+        const cientes = Array.isArray(r.cientes) ? r.cientes : [];
+        const jaViu = cientes.includes(nomeAtual);
+
+        return `
+          <article class="recado-item-card prio-${escHtml(prio)}">
+            <div style="flex:1; min-width:220px;">
+              <div class="absence-meta" style="margin-bottom:6px;">
+                <span class="absence-badge ${prio === 'urgente' ? 'badge-overdue' : (prio === 'normal' ? 'badge-done' : 'badge-pending')}">${prioTxt}</span>
+                <span>📌 Sistema: <strong>Voluntários Sociais</strong></span>
+                <span>• Por <strong>${escHtml(r.autorNome || 'Secretaria')}</strong></span>
+                ${dt ? `<span>• ${escHtml(dt)}</span>` : ''}
+              </div>
+              <h3 style="font-size:1.05rem; color:#fff; margin-bottom:4px;">${escHtml(r.titulo)}</h3>
+              <p style="font-size:0.9rem; color:#dbeafe; line-height:1.45; white-space:pre-line;">${escHtml(r.mensagem)}</p>
+              ${cientes.length > 0 ? `<div style="margin-top:6px; font-size:0.78rem; color:#6ee7b7;">✓ Visto por: ${escHtml(cientes.join(', '))}</div>` : ''}
+            </div>
+            <div class="absence-actions">
+              ${!isSec ? `
+                <button type="button" class="btn-action-small btn-resolve" onclick="window.confirmarCienteVol('${escHtml(r.id)}')" ${jaViu ? 'disabled style="opacity:0.6"' : ''}>
+                  ${jaViu ? '✓ Ciente' : '✓ Marcar como Ciente'}
+                </button>
+              ` : `
+                <button type="button" class="btn-delete" onclick="window.removerRecadoVol('${escHtml(r.id)}')" title="Apagar recado">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    const formVolRecado = document.getElementById('formVolRecado');
+    if (formVolRecado) {
+      formVolRecado.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSalvarVolRecado');
+        btn.disabled = true;
+        btn.textContent = 'Publicando...';
+        try {
+          await publicarRecado({
+            titulo: document.getElementById('volRecadoTitulo').value,
+            mensagem: document.getElementById('volRecadoMsg').value,
+            modulo: 'voluntarios',
+            prioridade: document.getElementById('volRecadoPrio').value,
+            autorNome: nomeResponsavelAtual(),
+            autorEmail: currentUser?.email || ''
+          });
+          formVolRecado.reset();
+          await carregarRecadosVoluntarios();
+        } catch (err) {
+          alert('Erro ao publicar recado: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Publicar Recado neste Sistema';
+        }
+      });
+    }
+
+    window.confirmarCienteVol = async (id) => {
+      try {
+        await marcarRecadoCiente(id, nomeResponsavelAtual());
+        await carregarRecadosVoluntarios();
+      } catch (err) {
+        alert('Erro ao marcar ciente: ' + err.message);
+      }
+    };
+
+    window.removerRecadoVol = async (id) => {
+      if (!confirm('Apagar este recado?')) return;
+      try {
+        await excluirRecado(id);
+        await carregarRecadosVoluntarios();
+      } catch (err) {
+        alert('Erro ao apagar: ' + err.message);
+      }
+    };
 
     function popularSelectVoluntarios() {
       selectVoluntario.innerHTML = '<option value="">Selecione o voluntário...</option>';
@@ -1541,12 +1892,16 @@
       const anoSel = selectFiltroAno.value;
       const mesSel = selectFiltroMes.value;
       const volSel = selectFiltroVoluntario.value;
+      const autSel = selectFiltroAutor ? selectFiltroAutor.value : 'todos';
 
       const filtradas = listaFaltas.filter(f => {
         const [ano, mes] = (f.dataFalta || '').split('-');
         if (anoSel !== 'todos' && ano !== anoSel) return false;
         if (mesSel !== 'todos' && mes !== mesSel) return false;
         if (volSel !== 'todos' && f.voluntarioNome !== volSel) return false;
+
+        const autorFalta = formatarNomePorEmail(f.registradoPor || f.registradoPorEmail);
+        if (autSel !== 'todos' && autorFalta !== autSel) return false;
 
         const diasPassados = calcularDiasPassados(f.dataFalta);
         const ehOverdue15 = (f.status === 'pendente' && diasPassados >= 15);
@@ -1653,6 +2008,11 @@
 
         const inicial = (f.voluntarioNome || 'V')[0].toUpperCase();
         const linkAgenda = gerarLinkGoogleCalendar(f);
+        const autorNome = formatarNomePorEmail(f.registradoPor || f.registradoPorEmail);
+        const dataRegistroTxt = f.criadoEm
+          ? new Date(f.criadoEm).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })
+          : '';
+        const confirmadorNome = f.confirmadoPor ? formatarNomePorEmail(f.confirmadoPor) : '';
 
         card.innerHTML = `
           <div class="absence-main">
@@ -1663,6 +2023,10 @@
                 <span>📅 Falta: <strong>${formatarData(f.dataFalta)}</strong></span>
                 <span>• Motivo: ${f.motivo}</span>
                 ${badgesHtml}
+              </div>
+              <div class="absence-meta" style="margin-top:6px;">
+                <span class="audit-tag">✍️ Lançado por: <strong>${escHtml(autorNome)}</strong>${dataRegistroTxt ? ` · ${escHtml(dataRegistroTxt)}` : ''}</span>
+                ${confirmadorNome ? `<span class="audit-tag audit-tag-confirm">✓ Confirmado por: <strong>${escHtml(confirmadorNome)}</strong></span>` : ''}
               </div>
               ${f.descricao ? `<p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">💬 "${f.descricao}"</p>` : ''}
             </div>
@@ -1786,6 +2150,7 @@
             enviarFrequencia,
             mesFrequencia,
             status: iraRepor ? (listaFaltas[index].status === 'cumprido' ? 'cumprido' : 'pendente') : 'sem_reposicao',
+            atualizadoPor: nomeResponsavelAtual(),
             atualizadoEm: new Date().toISOString()
           };
           listaFaltas[index] = faltaAtualizada;
@@ -1794,7 +2159,7 @@
           } catch (err) {}
         }
       } else {
-        // Novo Registro
+        // Novo Registro com carimbo automático de quem lançou
         const novaFalta = {
           voluntarioNome,
           dataFalta,
@@ -1806,7 +2171,8 @@
           enviarFrequencia,
           mesFrequencia,
           status: iraRepor ? 'pendente' : 'sem_reposicao',
-          registradoPor: currentUser ? currentUser.email : 'secretaria',
+          registradoPor: nomeResponsavelAtual(),
+          registradoPorEmail: currentUser ? currentUser.email : '',
           criadoEm: new Date().toISOString()
         };
 
@@ -1820,6 +2186,7 @@
       }
 
       localStorage.setItem('castro_faltas', JSON.stringify(listaFaltas));
+      popularSelectAutores();
       aplicarFiltros();
       modalFalta.classList.remove('active');
       formFalta.reset();
@@ -1960,8 +2327,9 @@
       if (confirm(`Confirmar que ${falta.voluntarioNome} compareceu e cumpriu o dia de reposição?`)) {
         falta.status = 'cumprido';
         falta.cumpridoEm = new Date().toISOString();
+        falta.confirmadoPor = nomeResponsavelAtual();
         try {
-          await updateDoc(doc(db, "faltas", id), { status: 'cumprido', cumpridoEm: falta.cumpridoEm });
+          await updateDoc(doc(db, "faltas", id), { status: 'cumprido', cumpridoEm: falta.cumpridoEm, confirmadoPor: falta.confirmadoPor });
         } catch (e) {}
         localStorage.setItem('castro_faltas', JSON.stringify(listaFaltas));
         aplicarFiltros();
@@ -1978,8 +2346,9 @@
       if (mesConfirmado) {
         falta.enviarFrequencia = true;
         falta.mesFrequencia = mesConfirmado;
+        falta.enviadoFrequenciaPor = nomeResponsavelAtual();
         try {
-          await updateDoc(doc(db, "faltas", id), { enviarFrequencia: true, mesFrequencia: mesConfirmado });
+          await updateDoc(doc(db, "faltas", id), { enviarFrequencia: true, mesFrequencia: mesConfirmado, enviadoFrequenciaPor: falta.enviadoFrequenciaPor });
         } catch (e) {}
         localStorage.setItem('castro_faltas', JSON.stringify(listaFaltas));
         aplicarFiltros();
@@ -2040,9 +2409,9 @@
         </head>
         <body>
           <table>
-            <tr><td colspan="9" class="header-title">ESCOLA MUNICIPAL CASTRO ALVES - RELATÓRIO DE AUSÊNCIAS DE VOLUNTÁRIOS SOCIAIS</td></tr>
-            <tr><td colspan="9">Emitido em: ${dataHoje} | Filtro: Ano ${anoSel} / Mês ${mesSel}</td></tr>
-            <tr><td colspan="9"></td></tr>
+            <tr><td colspan="11" class="header-title">ESCOLA MUNICIPAL CASTRO ALVES - RELATÓRIO DE AUSÊNCIAS DE VOLUNTÁRIOS SOCIAIS</td></tr>
+            <tr><td colspan="11">Emitido em: ${dataHoje} | Por: ${nomeResponsavelAtual()} | Filtro: Ano ${anoSel} / Mês ${mesSel}</td></tr>
+            <tr><td colspan="11"></td></tr>
             <tr>
               <th>Voluntário Social</th>
               <th>Turma / Série</th>
@@ -2053,6 +2422,8 @@
               <th>Data Combinada Reposição</th>
               <th>Status da Reposição</th>
               <th>Folha de Frequência (Secretaria)</th>
+              <th>Lançado Por</th>
+              <th>Reposição Confirmada Por</th>
             </tr>
       `;
 
@@ -2061,6 +2432,8 @@
         const turma = vol?.turma || '--';
         const statusTexto = f.status === 'cumprido' ? 'REPOSIÇÃO CUMPRIDA' : (f.status === 'pendente' ? 'AGUARDANDO REPOSIÇÃO' : 'SEM REPOSIÇÃO');
         const freqTexto = f.enviarFrequencia ? `ENVIADO PARA DESCONTO (${f.mesFrequencia || 'Frequência'})` : 'NÃO ENVIADO';
+        const lancadoPor = formatarNomePorEmail(f.registradoPor || f.registradoPorEmail);
+        const confirmadoPor = f.confirmadoPor ? formatarNomePorEmail(f.confirmadoPor) : '--';
 
         tabelaHtml += `
           <tr>
@@ -2073,6 +2446,8 @@
             <td>${f.dataRepor ? formatarData(f.dataRepor) : (f.iraRepor ? 'A COMBINAR' : '--')}</td>
             <td>${statusTexto}</td>
             <td>${freqTexto}</td>
+            <td>${lancadoPor}</td>
+            <td>${confirmadoPor}</td>
           </tr>
         `;
       });

@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadro de Pessoal · Castro Alves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   TOKENS — PALETA DO BRASÃO (bordô · dourado · cobre)
+═══════════════════════════════════════════════════════════ */
+:root {
+  /* Brand — extracções do brasão */
+  --brand-dark:   #5C2308; /* bordô/mogno */
+  --brand:        #7A2E0E; /* variante principal */
+  --brand-mid:    #C07030; /* cobre */
+  --brand-gold:   #F5C030; /* dourado estrela */
+  --brand-gold-lt:#FEF3C7;
+
+  /* Modo Claro */
+  --bg:           #FAFAF8;
+  --bg-alt:       #FFFFFF;
+  --surface:      #FFFFFF;
+  --surface-alt:  #F5F4F0;
+  --border:       #E8E3DC;
+  --border-soft:  #F0EDE8;
+
+  --text:         #1A0F0A;
+  --text-2:       #4A3728;
+  --text-3:       #8B6E5A;
+  --text-4:       #B59A8A;
+
+  /* Cargos — paleta completa */
+  --c-prof-bg:    #EFF6FF; --c-prof:    #1D4ED8; --c-prof-bd: #BFDBFE;
+  --c-vol-bg:     #F0FDF4; --c-vol:     #15803D; --c-vol-bd:  #BBF7D0;
+  --c-asg-bg:     #FFF7ED; --c-asg:     #C2410C; --c-asg-bd:  #FED7AA;
+  --c-port-bg:    #F0F9FF; --c-port:    #0369A1; --c-port-bd: #BAE6FD;
+  --c-est-bg:     #FAF5FF; --c-est:     #7C3AED; --c-est-bd:  #DDD6FE;
+  --c-dir-bg:     #FFFBEB; --c-dir:     #92400E; --c-dir-bd:  #FDE68A;
+  --c-sec-bg:     #FDF4FF; --c-sec:     #7E22CE; --c-sec-bd:  #E9D5FF;
+  --c-other-bg:   #F8FAFC; --c-other:   #475569; --c-other-bd:#CBD5E1;
+
+  /* Turno */
+  --t-mat:  #F59E0B; --t-vesp: #6366F1; --t-not: #1E293B; --t-int: #10B981;
+
+  /* Acções */
+  --primary:      #7A2E0E;
+  --primary-lt:   #FEF0E7;
+  --primary-hover:#5C2308;
+  --danger:       #DC2626;
+  --danger-lt:    #FEF2F2;
+  --success:      #16A34A;
+  --success-lt:   #F0FDF4;
+
+  --shadow-sm: 0 1px 3px rgba(90,35,8,.07), 0 1px 2px rgba(90,35,8,.04);
+  --shadow:    0 4px 16px rgba(90,35,8,.10), 0 1px 4px rgba(90,35,8,.05);
+  --shadow-lg: 0 16px 48px rgba(90,35,8,.14);
+  --radius-sm: 8px; --radius: 12px; --radius-lg: 18px; --radius-xl: 24px;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --transition: .18s var(--ease);
+}
+
+[data-theme="dark"] {
+  --bg:          #0F0906;
+  --bg-alt:      #1A0F0A;
+  --surface:     #1E1209;
+  --surface-alt: #261609;
+  --border:      #3D2410;
+  --border-soft: #2E1A0C;
+
+  --text:    #F5EDE6;
+  --text-2:  #D4B8A8;
+  --text-3:  #9A7560;
+  --text-4:  #6A5040;
+
+  --c-prof-bg: #0D1B38; --c-prof: #93C5FD; --c-prof-bd: #1E3A6E;
+  --c-vol-bg:  #052E16; --c-vol:  #86EFAC; --c-vol-bd:  #166534;
+  --c-asg-bg:  #431407; --c-asg:  #FDBA74; --c-asg-bd:  #7C2D12;
+  --c-port-bg: #082F49; --c-port: #7DD3FC; --c-port-bd: #0C4A6E;
+  --c-est-bg:  #2E1065; --c-est:  #C4B5FD; --c-est-bd:  #4C1D95;
+  --c-dir-bg:  #451A03; --c-dir:  #FCD34D; --c-dir-bd:  #78350F;
+  --c-sec-bg:  #3B0764; --c-sec:  #E9D5FF; --c-sec-bd:  #6B21A8;
+  --c-other-bg:#1E293B; --c-other:#94A3B8; --c-other-bd:#334155;
+
+  --primary:      #C07030;
+  --primary-lt:   #3D1F08;
+  --primary-hover:#E8882A;
+  --danger-lt:    #450A0A;
+  --success-lt:   #052E16;
+  --brand-gold-lt:#451A03;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  --shadow:    0 4px 20px rgba(0,0,0,.5);
+  --shadow-lg: 0 16px 60px rgba(0,0,0,.65);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;background:var(--bg);color:var(--text);
+  min-height:100vh;transition:background var(--transition),color var(--transition);
+}
+
+/* ── SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+
+/* ── TOPBAR ────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(20px) saturate(1.6);
+  border-bottom:1px solid var(--border);
+  padding:0 20px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  transition:background var(--transition);
+}
+[data-theme="dark"] .topbar{background:rgba(26,15,10,.9)}
+
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-logo{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--surface-alt);border:1px solid var(--border);
+  padding:3px;flex-shrink:0;overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand-name{font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--text-3)}
+
+.topbar-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+
+/* ── BOTÕES ────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:0 14px;height:36px;border-radius:var(--radius-sm);
+  font-family:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:all var(--transition);
+  border:none;text-decoration:none;white-space:nowrap;
+}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(122,46,14,.30)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);box-shadow:0 5px 16px rgba(122,46,14,.40)}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--surface-alt)}
+.btn-soft{background:var(--primary-lt);color:var(--primary);border:1px solid var(--border)}
+.btn-soft:hover{background:var(--border)}
+.btn-danger-soft{background:var(--danger-lt);color:var(--danger);border:1px solid #FECACA}
+.btn-danger-soft:hover{background:#FEE2E2}
+.btn-gold{background:var(--brand-gold);color:var(--brand-dark);font-weight:700}
+.btn-gold:hover{background:#FBBF24;transform:translateY(-1px)}
+.btn-sm{height:30px;padding:0 10px;font-size:11.5px;border-radius:7px}
+.btn-icon{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}
+
+/* ── THEME TOGGLE ──────────────────────────── */
+.theme-btn{
+  width:36px;height:36px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all var(--transition);
+}
+.theme-btn:hover{background:var(--surface-alt)}
+
+/* ── LAYOUT ────────────────────────────────── */
+.page{max-width:1440px;margin:0 auto;padding:20px 20px 60px}
+@media(max-width:640px){.page{padding:12px 12px 48px}}
+
+/* ── PAGE HEADER ───────────────────────────── */
+.page-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  gap:12px;margin-bottom:20px;flex-wrap:wrap;
+}
+.page-header h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(20px,3vw,28px);color:var(--text);line-height:1.15;font-weight:400;
+}
+.page-header h1 em{font-style:italic;color:var(--brand-mid)}
+.page-header p{font-size:13px;color:var(--text-3);margin-top:3px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ── KPI GRID ──────────────────────────────── */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px;margin-bottom:18px;
+}
+@media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px) {.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+
+.kpi{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius-lg);padding:16px 16px 13px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  cursor:pointer;transition:all var(--transition);
+}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--brand-mid)}
+.kpi.active-filter{border-color:var(--primary)!important;box-shadow:0 0 0 3px rgba(122,46,14,.15)!important}
+.kpi-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.kpi-icon{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;margin-bottom:8px;
+}
+.kpi-val{font-size:28px;font-weight:800;line-height:1;color:var(--text)}
+.kpi-lbl{font-size:11px;color:var(--text-3);font-weight:500;margin-top:3px}
+
+/* ── CHARTS ────────────────────────────────── */
+.charts-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:900px){.charts-row{grid-template-columns:1fr}}
+
+.chart-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm);
+}
+.chart-title{
+  font-size:12px;font-weight:700;color:var(--text-3);
+  text-transform:uppercase;letter-spacing:.5px;
+  margin-bottom:14px;display:flex;align-items:center;gap:7px;
+}
+
+/* Donut SVG */
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut-svg{flex-shrink:0}
+.donut-legend{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.donut-item{
+  display:flex;align-items:center;gap:7px;
+  font-size:12px;cursor:pointer;border-radius:6px;padding:3px 4px;
+  transition:background var(--transition);
+}
+.donut-item:hover{background:var(--surface-alt)}
+.donut-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.donut-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2);font-weight:500}
+.donut-n{font-weight:700;color:var(--text);font-size:11px}
+
+/* Bar */
+.bar-list{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;flex-direction:column;gap:3px}
+.bar-meta{display:flex;justify-content:space-between;font-size:11.5px}
+.bar-meta span:first-child{color:var(--text-2);font-weight:500}
+.bar-meta span:last-child{color:var(--text);font-weight:700}
+.bar-track{height:7px;background:var(--border-soft);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:10px;transition:width .9s var(--ease)}
+
+/* Sex chart */
+.sex-item{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.sex-head{display:flex;align-items:baseline;gap:6px}
+.sex-icon{font-size:18px}
+.sex-val{font-size:26px;font-weight:800;color:var(--text);line-height:1}
+.sex-pct{font-size:12px;color:var(--text-3);font-weight:500}
+.sex-lbl{font-size:12px;color:var(--text-2);font-weight:500;margin-bottom:2px}
+.sex-bar-track{height:10px;background:var(--border-soft);border-radius:10px;overflow:hidden}
+.sex-bar-fill{height:100%;border-radius:10px;transition:width 1s var(--ease)}
+
+/* ── FILTROS ───────────────────────────────── */
+.filter-bar{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:16px;
+  margin-bottom:14px;box-shadow:var(--shadow-sm);
+}
+.filter-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;
+  gap:10px;align-items:end;
+}
+@media(max-width:1100px){.filter-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:640px) {.filter-grid{grid-template-columns:1fr}}
+
+.fg label{
+  display:block;font-size:10.5px;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;
+  margin-bottom:5px;
+}
+.fi,.fsel{
+  width:100%;background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);padding:0 11px;height:36px;
+  font-family:inherit;font-size:13px;color:var(--text);
+  outline:none;transition:border var(--transition),box-shadow var(--transition);
+  appearance:none;
+}
+.fsel{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B6E5A' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+  padding-right:28px;cursor:pointer;
+}
+.fi:focus,.fsel:focus{
+  border-color:var(--primary);background:var(--surface);
+  box-shadow:0 0 0 3px rgba(122,46,14,.10);
+}
+.filter-foot{
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--border-soft);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--text-3);flex-wrap:wrap;gap:6px;
+}
+.filter-foot a{color:var(--primary);font-weight:600;cursor:pointer;text-decoration:none}
+.filter-foot a:hover{text-decoration:underline}
+
+/* ── TABELA ────────────────────────────────── */
+.table-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.table-scroll{overflow-x:auto;max-height:64vh}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  position:sticky;top:0;z-index:10;
+  background:var(--surface-alt);
+  padding:10px 14px;text-align:left;white-space:nowrap;
+  font-size:10.5px;font-weight:700;color:var(--text-3);
+  text-transform:uppercase;letter-spacing:.5px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;user-select:none;transition:background var(--transition);
+}
+thead th:hover{background:var(--border-soft);color:var(--text-2)}
+thead th svg{display:inline;vertical-align:middle;margin-left:3px;opacity:.5}
+thead th.sorted svg{opacity:1;color:var(--primary)}
+
+tbody tr{border-bottom:1px solid var(--border-soft);transition:background .1s}
+tbody tr:hover{background:var(--surface-alt)}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:11px 14px;vertical-align:middle}
+
+/* Chips de Cargo */
+.cargo-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:20px;
+  font-size:11.5px;font-weight:600;white-space:nowrap;
+  border:1px solid;
+}
+
+/* Avatar */
+.person{display:flex;align-items:center;gap:10px}
+.avatar{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;color:#fff;flex-shrink:0;
+}
+.person-name{
+  font-weight:600;color:var(--text);font-size:13px;
+  cursor:pointer;text-decoration:none;
+}
+.person-name:hover{color:var(--primary);text-decoration:underline}
+.person-sub{font-size:11px;color:var(--text-3);margin-top:1px}
+
+/* ID chip */
+.id-chip{
+  font-family:'SF Mono','Fira Code',monospace;font-size:10.5px;font-weight:700;
+  color:var(--brand-mid);background:var(--brand-gold-lt);
+  border:1px solid #FDE68A;padding:2px 7px;border-radius:6px;
+}
+
+/* Turno */
+.turno-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--surface-alt);border:1px solid var(--border);
+  border-radius:20px;padding:3px 9px;font-size:11px;font-weight:500;color:var(--text-2);
+}
+
+/* Status */
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600}
+.st-dot{width:7px;height:7px;border-radius:50%}
+.st-ativo  .st-dot{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+.st-inativo .st-dot{background:var(--danger)}
+.st-ativo{color:#15803D} .st-licenca{color:#B45309} .st-inativo{color:#B91C1C} .st-licenca .st-dot{background:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+
+/* Row actions */
+.row-act{display:flex;gap:4px;justify-content:flex-end}
+
+/* Sexo */
+.sf{font-size:12px;font-weight:600;color:#DB2777}
+.sm{font-size:12px;font-weight:600;color:#2563EB}
+
+/* ── MODAL BASE ────────────────────────────── */
+.overlay{
+  position:fixed;inset:0;background:rgba(15,9,6,.6);
+  backdrop-filter:blur(7px);
+  display:none;align-items:center;justify-content:center;
+  z-index:100;padding:16px;
+}
+.overlay.open{display:flex;animation:oFadeIn .22s var(--ease)}
+@keyframes oFadeIn{from{opacity:0}to{opacity:1}}
+
+.modal{
+  background:var(--surface);border-radius:var(--radius-xl);
+  width:100%;max-width:700px;max-height:94vh;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-lg);
+  animation:mSlide .26s var(--ease);
+  border:1px solid var(--border);overflow:hidden;
+}
+@keyframes mSlide{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.modal-sm{max-width:440px}
+.modal-lg{max-width:900px}
+
+.mhead{
+  padding:22px 24px 0;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-shrink:0;
+}
+.mhead h2{font-size:19px;font-weight:800;color:var(--text)}
+.mhead p{font-size:12.5px;color:var(--text-3);margin-top:2px}
+
+.mclose{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface);cursor:pointer;color:var(--text-3);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  transition:all var(--transition);
+}
+.mclose:hover{background:var(--danger-lt);color:var(--danger);border-color:#FCA5A5}
+
+.mbody{padding:18px 24px;overflow-y:auto;flex:1}
+.mfoot{
+  padding:14px 24px;border-top:1px solid var(--border);
+  display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;
+  background:var(--surface-alt);
+}
+
+/* ── FORMULÁRIO ────────────────────────────── */
+.fsec{
+  display:flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--text-3);
+  border-bottom:1px solid var(--border);
+  margin:18px 0 12px;padding-bottom:7px;
+}
+.fsec:first-child{margin-top:0}
+.fsec-num{
+  width:18px;height:18px;border-radius:5px;
+  background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;flex-shrink:0;
+}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ffull{grid-column:1/-1}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+.field label{
+  display:block;font-size:11.5px;font-weight:600;color:var(--text-2);margin-bottom:5px;
+}
+.req{color:var(--danger);margin-left:2px}
+
+.finp,.fsel2,.fta{
+  width:100%;background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);padding:0 11px;height:38px;
+  font-family:inherit;font-size:13px;color:var(--text);
+  outline:none;transition:border var(--transition),box-shadow var(--transition);
+  appearance:none;
+}
+.fsel2{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B6E5A' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+  padding-right:28px;cursor:pointer;
+}
+.fta{height:auto;padding:9px 11px;resize:vertical}
+.finp:focus,.fsel2:focus,.fta:focus{
+  border-color:var(--primary);background:var(--surface);
+  box-shadow:0 0 0 3px rgba(122,46,14,.10);
+}
+
+/* Chips de Turno */
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip-r{position:relative}
+.chip-r input{position:absolute;opacity:0;width:0;height:0}
+.chip-lbl{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:0 13px;height:34px;border-radius:20px;
+  border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--text-3);
+  transition:all var(--transition);user-select:none;
+}
+.chip-r input:checked + .chip-lbl{
+  background:var(--primary-lt);border-color:var(--primary);
+  color:var(--primary);box-shadow:0 0 0 2px rgba(122,46,14,.12);
+}
+.chip-lbl:hover{border-color:var(--brand-mid);color:var(--brand-mid)}
+
+/* Toggle status */
+.tog-g{display:flex;gap:7px}
+.tog-o{position:relative}
+.tog-o input{position:absolute;opacity:0;width:0;height:0}
+.tog-lbl{
+  display:flex;align-items:center;gap:6px;
+  padding:0 14px;height:36px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);background:var(--bg);
+  cursor:pointer;font-size:13px;font-weight:600;color:var(--text-3);
+  transition:all var(--transition);
+}
+.tog-o input:checked ~ .tl-ativo  {background:var(--success-lt);border-color:#16A34A;color:#15803D}
+.tog-o input:checked ~ .tl-inativo{background:var(--danger-lt);border-color:var(--danger);color:var(--danger)}
+.tog-lbl:hover{border-color:var(--border);background:var(--surface-alt)}
+
+/* Campos Saída */
+.saida-box{
+  display:none;grid-column:1/-1;
+  background:var(--danger-lt);border:1px solid #FECACA;
+  border-radius:var(--radius);padding:14px;margin-top:2px;
+}
+.saida-box.vis{display:block}
+.saida-box h4{font-size:12px;font-weight:700;color:var(--danger);margin-bottom:10px}
+.saida-inner{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.saida-inner{grid-template-columns:1fr}}
+
+/* ── MODAL DE PERFIL ───────────────────────── */
+.profile-grid{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+@media(max-width:540px){.profile-grid{grid-template-columns:1fr}}
+.profile-avatar{
+  width:80px;height:80px;border-radius:var(--radius-lg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:800;color:#fff;
+  box-shadow:var(--shadow);flex-shrink:0;
+}
+.profile-name{font-size:20px;font-weight:800;color:var(--text);line-height:1.2}
+.profile-sub {font-size:13px;color:var(--text-3);margin-top:3px}
+.profile-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px}
+@media(max-width:520px){.info-grid{grid-template-columns:1fr}}
+.info-item{padding:11px 14px;border:1px solid var(--border);margin:-1px 0 0 -1px}
+.info-item:first-child{border-radius:var(--radius-sm) 0 0 0}
+.info-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-3)}
+.info-val{font-size:13px;font-weight:600;color:var(--text);margin-top:3px}
+
+/* ── MODAL CONFIRMAR ───────────────────────── */
+.confirm-icon{
+  width:52px;height:52px;border-radius:var(--radius-lg);
+  background:var(--danger-lt);color:var(--danger);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin:0 auto 14px;
+}
+.confirm-body{text-align:center;padding:4px 0 8px}
+.confirm-body h3{font-size:17px;font-weight:800;color:var(--text);margin-bottom:6px}
+.confirm-body p{font-size:13px;color:var(--text-3);line-height:1.5}
+
+/* ── PDF MODAL ─────────────────────────────── */
+.pdf-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.pdf-full{grid-column:1/-1}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.chk-row{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:var(--text-2);cursor:pointer}
+.chk-row input{accent-color:var(--primary);width:15px;height:15px;cursor:pointer}
+.info-box{
+  background:var(--primary-lt);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:10px 13px;
+  font-size:12px;color:var(--primary);
+  display:flex;align-items:flex-start;gap:8px;margin-top:4px;
+}
+
+/* ── TOAST ─────────────────────────────────── */
+.toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translateX(-50%) translateY(60px);
+  background:var(--text);color:var(--bg);
+  border-radius:var(--radius-sm);padding:9px 18px;
+  font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;
+  box-shadow:var(--shadow-lg);z-index:300;
+  transition:transform .35s var(--ease),opacity .35s;opacity:0;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ── EMPTY ──────────────────────────────────── */
+.empty{text-align:center;padding:52px 20px;color:var(--text-3)}
+.empty svg{opacity:.25;margin-bottom:12px}
+.empty h3{font-size:15px;color:var(--text-2);font-weight:600}
+.empty p{font-size:12.5px;margin-top:4px}
+
+/* ── PRINT ULTRA-PROFISSIONAL ────────────────────── */
+#printArea{display:none}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 10mm 10mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;
+    font-size: 8pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Oculta tudo que não for o documento de impressão */
+  body > *:not(#printArea) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  #printArea {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  #printArea * {
+    visibility: visible !important;
+  }
+
+  /* Cabeçalho Institucional do Documento */
+  .ph-header-box {
+    border-bottom: 2.5px solid #5C2308;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ph-table-head {
+    width: 100%;
+    border-collapse: collapse;
+    border: none !important;
+    margin-bottom: 4px;
+  }
+
+  .ph-table-head td {
+    border: none !important;
+    padding: 0;
+    vertical-align: middle;
+  }
+
+  .ph-logo-cell {
+    width: 65px;
+    text-align: center;
+  }
+
+  .ph-logo-img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: inline-block;
+  }
+
+  .ph-center-cell {
+    text-align: center;
+    padding: 0 10px !important;
+  }
+
+  .ph-entidade {
+    font-size: 8pt;
+    font-weight: 700;
+    color: #5C2308;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .ph-orgao {
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #444;
+    text-transform: uppercase;
+    margin: 2px 0 3px 0;
+    line-height: 1.2;
+  }
+
+  .ph-escola {
+    font-size: 11pt;
+    font-weight: 900;
+    color: #111;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .ph-inep {
+    font-size: 6.8pt;
+    font-weight: 500;
+    color: #666;
+    margin-top: 3px;
+  }
+
+  /* Faixa de Título */
+  .doc-title-bar {
+    background: #5C2308 !important;
+    color: #ffffff !important;
+    text-align: center;
+    font-size: 9.5pt;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    margin: 8px 0 6px 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Metadados / Régua de Informações */
+  .doc-meta-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F8F5F2 !important;
+    border: 1px solid #D1C2B5;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 7.2pt;
+    color: #444;
+    margin-bottom: 8px;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .doc-meta-strip strong {
+    color: #111;
+  }
+
+  /* Tabela Profissional com Repetição de Cabeçalho Perfeita */
+  table.pt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.5pt;
+    page-break-inside: auto;
+    border: 1px solid #BBB;
+  }
+
+  table.pt-table thead {
+    display: table-header-group !important; /* REPETE EM TODAS AS PÁGINAS SEM CORTAR */
+  }
+
+  table.pt-table thead tr th {
+    background: #5C2308 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 5px 6px;
+    border: 1px solid #5C2308;
+    text-align: left;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  table.pt-table tbody {
+    display: table-row-group;
+  }
+
+  table.pt-table tbody tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: auto;
+  }
+
+  table.pt-table tbody tr:nth-child(even) td {
+    background: #FAF8F6 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  table.pt-table tbody td {
+    padding: 4px 6px;
+    border: 1px solid #D5C9BF;
+    color: #1A1A1A;
+    vertical-align: middle;
+    line-height: 1.25;
+  }
+
+  /* Linhas de Agrupamento */
+  table.pt-table tr.pt-group-header td {
+    background: #EFE7E0 !important;
+    color: #5C2308 !important;
+    font-weight: 800;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 6px 8px;
+    border-top: 1.5px solid #5C2308;
+    border-bottom: 1px solid #5C2308;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  table.pt-table tr.pt-group-subtotal td {
+    background: #FDF9F6 !important;
+    color: #6B3E26 !important;
+    font-weight: 600;
+    font-size: 7.2pt;
+    padding: 3.5px 8px;
+    border-bottom: 1px solid #D5C9BF;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Badges Discretos para Impressão */
+  .pt-badge-role {
+    font-weight: 600;
+    color: #222;
+  }
+
+  .pt-rubrica-line {
+    border-bottom: 1px solid #777;
+    height: 22px;
+    display: block;
+    width: 100%;
+  }
+
+  /* Rodapé do Relatório */
+  .pt-doc-footer {
+    border-top: 1px solid #C8B8AB;
+    margin-top: 10px;
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6.8pt;
+    color: #666;
+    page-break-inside: avoid !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ────────────────────── TOPBAR ──────────────────────── -->
+<header class="topbar">
+  <a href="/sistemas/hub.html" class="brand">
+    <div class="brand-logo"><img src="/logo.png" alt="Escola" onerror="this.style.display='none'"></div>
+    <div>
+      <div class="brand-name">Quadro de Pessoal & RH</div>
+      <div class="brand-sub">E.M. Castro Alves · Planaltina-GO</div>
+    </div>
+  </a>
+  <div class="topbar-right">
+    <button class="theme-btn" onclick="toggleTheme()" title="Alternar modo claro/escuro" id="themeBtn">🌙</button>
+    <a href="/sistemas/hub.html" class="btn btn-ghost"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar</a>
+    <button class="btn btn-soft" onclick="openPdfModal()"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg> PDF</button>
+    <button class="btn btn-primary" onclick="openModal()"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Novo Servidor</button>
+  </div>
+</header>
+
+<!-- ────────────────────── MAIN ──────────────────────── -->
+<main class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Gestão de <em>Servidores</em> & Colaboradores</h1>
+      <p>Clique nos cards para filtrar · Clique no nome para ver o perfil · Clique na coluna para ordenar</p>
+    </div>
+    <div class="header-actions">
+      <span id="totalBadge" style="display:inline-flex;align-items:center;gap:6px;background:var(--success-lt);border:1px solid #86EFAC;border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:700;color:#15803D">
+        <span style="width:7px;height:7px;border-radius:50%;background:#16A34A;display:inline-block;box-shadow:0 0 0 3px rgba(22,163,74,.2)"></span>
+        <span id="totalTxt">86 ativos</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- KPIs clicáveis -->
+  <div class="kpi-grid" id="kpiGrid">
+    <div class="kpi" data-kpi="todos" onclick="kpiFilter('todos',this)">
+      <div class="kpi-accent" style="background:linear-gradient(90deg,var(--brand-dark),var(--brand-mid))"></div>
+      <div class="kpi-icon" style="background:var(--primary-lt)">👥</div>
+      <div class="kpi-val" id="kTotal">86</div>
+      <div class="kpi-lbl">Total Geral</div>
+    </div>
+    <div class="kpi" data-kpi="professor" onclick="kpiFilter('professor',this)">
+      <div class="kpi-accent" style="background:linear-gradient(90deg,#1D4ED8,#60A5FA)"></div>
+      <div class="kpi-icon" style="background:var(--c-prof-bg)">📚</div>
+      <div class="kpi-val" id="kProf">0</div>
+      <div class="kpi-lbl">Professores</div>
+    </div>
+    <div class="kpi" data-kpi="voluntario" onclick="kpiFilter('voluntario',this)">
+      <div class="kpi-accent" style="background:linear-gradient(90deg,#15803D,#34D399)"></div>
+      <div class="kpi-icon" style="background:var(--c-vol-bg)">🤝</div>
+      <div class="kpi-val" id="kVol">0</div>
+      <div class="kpi-lbl">Voluntários</div>
+    </div>
+    <div class="kpi" data-kpi="asg" onclick="kpiFilter('asg',this)">
+      <div class="kpi-accent" style="background:linear-gradient(90deg,#C2410C,#FB923C)"></div>
+      <div class="kpi-icon" style="background:var(--c-asg-bg)">🧹</div>
+      <div class="kpi-val" id="kAsg">0</div>
+      <div class="kpi-lbl">ASO & Apoio</div>
+    </div>
+    <div class="kpi" data-kpi="estagiario" onclick="kpiFilter('estagiario',this)">
+      <div class="kpi-accent" style="background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div>
+      <div class="kpi-icon" style="background:var(--c-est-bg)">🎓</div>
+      <div class="kpi-val" id="kEst">0</div>
+      <div class="kpi-lbl">Estagiários</div>
+    </div>
+    <div class="kpi" data-kpi="gestao" onclick="kpiFilter('gestao',this)">
+      <div class="kpi-accent" style="background:linear-gradient(90deg,var(--brand-gold),#FBBF24)"></div>
+      <div class="kpi-icon" style="background:var(--brand-gold-lt)">⭐</div>
+      <div class="kpi-val" id="kGest">0</div>
+      <div class="kpi-lbl">Gestão & Secretaria</div>
+    </div>
+  </div>
+
+  <!-- Gráficos -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <div class="chart-title">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+        Por Função (Cargo)
+      </div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" width="96" height="96" viewBox="0 0 96 96" id="donutSvg"></svg>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        Por Turno de Trabalho
+      </div>
+      <div class="bar-list" id="barTurno"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Composição por Gênero
+      </div>
+      <div id="sexChart"></div>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filter-bar">
+    <div class="filter-grid">
+      <div class="fg"><label>Busca</label><input type="text" id="fBusca" class="fi" placeholder="Nome, ID ou cargo..."></div>
+      <div class="fg"><label>Função / Cargo</label><select id="fFuncao" class="fsel"><option value="">Todos os cargos</option><option value="professor">Professores</option><option value="voluntario">Voluntários Sociais</option><option value="asg">ASO (Apoio Operacional)</option><option value="portaria">Agente de Portaria</option><option value="estagiario">Estagiários</option><option value="gestao">Direção & Secretaria</option></select></div>
+      <div class="fg"><label>Segmento</label><select id="fSeg" class="fsel"><option value="">Todos</option><option value="Docente">Docente</option><option value="Voluntário Social">Voluntário Social</option><option value="Administrativo">Administrativo</option><option value="Estagiário">Estagiário</option></select></div>
+      <div class="fg"><label>Gênero</label><select id="fSexo" class="fsel"><option value="">Todos</option><option value="F">♀ Feminino</option><option value="M">♂ Masculino</option></select></div>
+      <div class="fg"><label>Turno</label><select id="fTurno" class="fsel"><option value="">Todos</option><option value="Matutino">☀️ Matutino</option><option value="Vespertino">⛅ Vespertino</option><option value="Noturno">🌙 Noturno</option><option value="Integral">🔄 Integral</option></select></div>
+      <div class="fg"><label>Ano de Lotação</label><select id="fAno" class="fsel"><option value="">Todos os Anos</option><option value="2030">2030</option><option value="2029">2029</option><option value="2028">2028</option><option value="2027">2027</option><option value="2026" selected>2026 (Vigente)</option><option value="2025">2025</option><option value="2024">2024</option></select></div>
+      
+      <div class="fg"><label>Situação</label><select id="fStatus" class="fsel"><option value="">Todas</option><option value="ativo" selected>🟢 Ativos</option><option value="licenca">🟡 Em Licença</option><option value="inativo">🔴 Inativos</option></select></div>
+    </div>
+    <div class="filter-foot">
+      <span id="filtroInfo">Exibindo todos os servidores</span>
+      <a onclick="resetFiltros()">✕ Limpar filtros</a>
+    </div>
+  </div>
+
+  <!-- Tabela -->
+  <div class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortBy('id')" style="width:85px">ID <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2v20M4 16l8 4 8-4M4 8l8-4 8 4"/></svg></th>
+            <th onclick="sortBy('nome')">Servidor <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2v20M4 16l8 4 8-4M4 8l8-4 8 4"/></svg></th>
+            <th onclick="sortBy('cargo')">Cargo / Função <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2v20M4 16l8 4 8-4M4 8l8-4 8 4"/></svg></th>
+            <th onclick="sortBy('sexo')">Gênero <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2v20M4 16l8 4 8-4M4 8l8-4 8 4"/></svg></th>
+            <th onclick="sortBy('turno')">Turno <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2v20M4 16l8 4 8-4M4 8l8-4 8 4"/></svg></th>
+            <th onclick="sortBy('anoLotacao')" style="width:115px">Ano / Período <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2v20M4 16l8 4 8-4M4 8l8-4 8 4"/></svg></th>
+            
+            <th onclick="sortBy('status')">Situação <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2v20M4 16l8 4 8-4M4 8l8-4 8 4"/></svg></th>
+            <th style="text-align:right;width:90px">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════
+     MODAL: CADASTRO / EDIÇÃO
+═══════════════════════════════════════════ -->
+<div class="overlay" id="ovForm">
+  <div class="modal">
+    <div class="mhead">
+      <div><h2 id="mTitle">Novo Servidor</h2><p id="mSub">Preencha as informações para cadastrar</p></div>
+      <button class="mclose" onclick="closeModal('ovForm')">✕</button>
+    </div>
+    <div class="mbody">
+      <form id="fForm" onsubmit="saveServidor(event)" novalidate>
+        <input type="hidden" id="fIdOrig">
+        <div class="fsec"><span class="fsec-num">1</span> Identificação</div>
+        <div class="fgrid">
+          <div class="field"><label>Código / ID <span class="req">*</span></label><input type="text" id="fId" class="finp" placeholder="SERV-087" required></div>
+          <div class="field"><label>Gênero <span class="req">*</span></label>
+            <select id="fSexoF" class="fsel2" required>
+              <option value="Feminino">♀ Feminino</option>
+              <option value="Masculino">♂ Masculino</option>
+            </select>
+          </div>
+          <div class="field ffull"><label>Nome Completo <span class="req">*</span></label><input type="text" id="fNome" class="finp" placeholder="Nome completo em maiúsculas" required></div>
+        </div>
+        <div class="fsec"><span class="fsec-num">2</span> Função & Lotação</div>
+        <div class="fgrid">
+          <div class="field"><label>Segmento <span class="req">*</span></label>
+            <select id="fSeg2" class="fsel2" required>
+              <option value="">Selecione...</option>
+              <option value="Docente">📚 Docente / Professor(a)</option>
+              <option value="Voluntário Social">🤝 Voluntário(a) Social</option>
+              <option value="Administrativo">🏛️ Administrativo / ASO</option>
+              <option value="Estagiário">🎓 Estagiário(a)</option>
+            </select>
+          </div>
+          <div class="field"><label>Cargo / Função Exercida <span class="req">*</span></label>
+            <select id="fCargo" class="fsel2" required>
+              <option value="">Selecione o cargo...</option>
+              <option value="PROFESSOR(A)">📚 Professor(a)</option>
+              <option value="SOCIAL VOLUNTÁRIO(A)">🤝 Social Voluntário(a)</option>
+              <option value="ASO">🧹 ASO (Agente de Serviços Operacionais)</option>
+              <option value="AGENTE DE PORTARIA">🚪 Agente de Portaria</option>
+              <option value="ESTAGIÁRIO(A)">🎓 Estagiário(a)</option>
+              <option value="DIRETOR(A)">⭐ Diretor(a)</option>
+              <option value="VICE DIRRETOR(A)">⭐ Vice-Diretor(a)</option>
+              <option value="SECRETÁRIA(O)">📋 Secretário(a)</option>
+              <option value="COONDENADOR(A) PEDAGOGICA">📌 Coordenador(a) Pedagógico(a)</option>
+              <option value="APOIO ITINERANTE">🔄 Apoio Itinerante</option>
+              <option value="MONITOR">👁️ Monitor(a)</option>
+            </select>
+          </div>
+          
+          <div class="field"><label>Ano de Lotação <span class="req">*</span></label>
+            <select id="fAnoL" class="fsel2" required>
+              <option value="2030">2030</option>
+              <option value="2029">2029</option>
+              <option value="2028">2028</option>
+              <option value="2027">2027</option>
+              <option value="2026" selected>2026 (Ano Vigente)</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+          <div class="field"><label>Período: Data de Início</label><input type="text" id="fEntrada" class="finp" placeholder="05/02/2026"></div>
+          <div class="field"><label>Período: Término Previsto / Efetivo</label><input type="text" id="fTerminoPrevisto" class="finp" placeholder="18/12/2026"></div>
+        </div>
+        <div class="fsec"><span class="fsec-num">3</span> Turno de Trabalho</div>
+        <div class="chips">
+          <label class="chip-r"><input type="radio" name="turno" value="Matutino" checked><span class="chip-lbl">☀️ Matutino</span></label>
+          <label class="chip-r"><input type="radio" name="turno" value="Vespertino"><span class="chip-lbl">⛅ Vespertino</span></label>
+          <label class="chip-r"><input type="radio" name="turno" value="Noturno"><span class="chip-lbl">🌙 Noturno</span></label>
+          <label class="chip-r"><input type="radio" name="turno" value="Integral"><span class="chip-lbl">🔄 Integral</span></label>
+        </div>
+        <div class="fsec" style="margin-top:16px"><span class="fsec-num">4</span> Situação Funcional</div>
+        <div class="fgrid">
+          <div class="field">
+            <label>Status atual</label>
+            <div class="tog-g">
+              <label class="tog-o"><input type="radio" name="status" value="Ativo" checked onchange="toggleSaida()"><span class="tog-lbl tl-ativo">🟢 Ativo</span></label>
+              <label class="tog-o"><input type="radio" name="status" value="Licença" onchange="toggleSaida()"><span class="tog-lbl tl-licenca" style="border-color:#FCD34D;background:#FEF3C7;color:#92400E">🟡 Em Licença</span></label>
+              <label class="tog-o"><input type="radio" name="status" value="Inativo" onchange="toggleSaida()"><span class="tog-lbl tl-inativo">🔴 Inativo</span></label>
+            </div>
+          </div>
+          <div class="saida-box ffull" id="saidaBox">
+            <h4>🔴 Dados de Desligamento</h4>
+            <div class="saida-inner">
+              <div class="field"><label>Data de Saída</label><input type="text" id="fSaida" class="finp" placeholder="20/12/2026"></div>
+              <div class="field"><label>Motivo do Desligamento</label><input type="text" id="fMotivo" class="finp" placeholder="Término de Contrato"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fsec"><span class="fsec-num">5</span> Contato & Observações</div>
+        <div class="fgrid">
+          <div class="field"><label>Telefone / WhatsApp</label><input type="text" id="fTel" class="finp" placeholder="(61) 9...."></div>
+          <div class="field"><label>E-mail</label><input type="email" id="fEmail" class="finp" placeholder="servidor@email.com"></div>
+          <div class="field ffull"><label>Observações</label><textarea id="fObs" class="fta" rows="2" placeholder="Documentos pendentes, informações relevantes..."></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('ovForm')">Cancelar</button>
+      <button class="btn btn-primary" onclick="document.getElementById('fForm').requestSubmit()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Salvar Servidor
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL: PERFIL DO SERVIDOR
+═══════════════════════════════════════════ -->
+<div class="overlay" id="ovPerfil">
+  <div class="modal modal-lg">
+    <div class="mhead">
+      <div><h2 id="pNome">Perfil do Servidor</h2><p id="pSub">Detalhes completos do cadastro</p></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-soft btn-sm" id="pEditBtn">✏️ Editar</button>
+        <button class="mclose" onclick="closeModal('ovPerfil')">✕</button>
+      </div>
+    </div>
+    <div class="mbody" id="perfilBody"></div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('ovPerfil')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL: CONFIRMAR EXCLUSÃO
+═══════════════════════════════════════════ -->
+<div class="overlay" id="ovConfirm">
+  <div class="modal modal-sm">
+    <div class="mhead">
+      <div></div>
+      <button class="mclose" onclick="closeModal('ovConfirm')">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="confirm-icon">🗑️</div>
+      <div class="confirm-body">
+        <h3>Remover Servidor?</h3>
+        <p id="confirmMsg">Esta ação não pode ser desfeita.</p>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('ovConfirm')">Cancelar</button>
+      <button class="btn btn-danger-soft" id="confirmBtn">Sim, remover</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL: EMITIR PDF
+═══════════════════════════════════════════ -->
+<div class="overlay" id="ovPdf">
+  <div class="modal">
+    <div class="mhead">
+      <div><h2>Imprimir Lista Personalizada (PDF)</h2><p>Gere e imprima exatamente a lista que você precisa</p></div>
+      <button class="mclose" onclick="closeModal('ovPdf')">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="pdf-grid">
+        <div class="field pdf-full"><label>Título do Documento</label>
+          <input type="text" id="pdfTitulo" class="finp" value="RELAÇÃO OFICIAL DE SERVIDORES">
+        </div>
+
+        <div class="field"><label>Filtrar por Ano de Lotação no PDF</label>
+          <select id="pdfAnoFiltro" class="fsel2" onchange="aplicarFiltroAnoPdf(this.value)">
+            <option value="">Todos os Anos</option>
+            <option value="2030">Ano 2030</option>
+            <option value="2029">Ano 2029</option>
+            <option value="2028">Ano 2028</option>
+            <option value="2027">Ano 2027</option>
+            <option value="2026" selected>Ano 2026 (Vigente)</option>
+            <option value="2025">Ano 2025</option>
+            <option value="2024">Ano 2024</option>
+          </select>
+        </div>
+        <div class="field"><label>Filtro Rápido de Categoria</label>
+          <select id="pdfFiltroRapido" class="fsel2" onchange="aplicarFiltroRapidoPdf(this.value)">
+            <option value="atual">⭐ Manter o que já filtrei na tela</option>
+            <option value="manha">☀️ Imprimir SOMENTE quem é da MANHÃ (Matutino)</option>
+            <option value="tarde">⛅ Imprimir SOMENTE quem é da TARDE (Vespertino)</option>
+            <option value="integral">🔄 Imprimir SOMENTE quem é INTEGRAL</option>
+            <option value="voluntarios">🤝 Imprimir SOMENTE Voluntários Sociais</option>
+            <option value="professores">📚 Imprimir SOMENTE Professores / Docentes</option>
+            <option value="aso">🧹 Imprimir SOMENTE ASO & Apoio</option>
+            <option value="licenca">🟡 Imprimir SOMENTE quem está de Licença</option>
+            <option value="todos">👥 Imprimir TODOS os Servidores</option>
+          </select>
+        </div>
+
+        <div class="field"><label>Orientação da Folha</label>
+          <select id="pdfOrient" class="fsel2">
+            <option value="portrait">📄 Retrato (A4 Vertical)</option>
+            <option value="landscape">📜 Paisagem (A4 Horizontal)</option>
+          </select>
+        </div>
+
+        <div class="field"><label>Organização da Folha</label>
+          <select id="pdfAgrupar" class="fsel2">
+            <option value="nenhum">Sem Agrupar (Lista Corrida)</option>
+            <option value="turno">Agrupar por Turno (Manhã/Tarde/Integral)</option>
+            <option value="cargo">Agrupar por Função / Cargo</option>
+          </select>
+        </div>
+
+        <div class="field pdf-full">
+          <label>Colunas para Imprimir</label>
+          <div class="check-grid">
+            <label class="chk-row"><input type="checkbox" id="colId" checked> Código ID</label>
+            <label class="chk-row"><input type="checkbox" id="colCargo" checked> Cargo / Função</label>
+            <label class="chk-row"><input type="checkbox" id="colSexo" checked> Gênero</label>
+            <label class="chk-row"><input type="checkbox" id="colTurno" checked> Turno</label>
+            <label class="chk-row"><input type="checkbox" id="colPeriodo" checked> Ano & Período de Lotação</label>
+            <label class="chk-row"><input type="checkbox" id="colTel" checked> Telefone</label>
+            <label class="chk-row"><input type="checkbox" id="colRub"> Linha de Rubrica / Assinatura</label>
+          </div>
+        </div>
+
+        <div class="info-box pdf-full">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/></svg>
+          <span>Total que sairá na impressão: <strong id="pdfQtd">84 servidores</strong>.</span>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('ovPdf')">Cancelar</button>
+      <button class="btn btn-primary" onclick="printPdf()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        Imprimir / Salvar PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT PRINCIPAL
+═══════════════════════════════════════════ -->
+<script type="module">
+import { SERVIDORES_INICIAIS } from './servidores_data.js?v=2';
+
+const DB_KEY = 'ca_pessoal_v5';
+let db = [];
+let sortCol = 'nome', sortDir = 1;
+let activeKpi = 'todos';
+
+/* ── CARGO BADGE CONFIG ──────────────────── */
+const CARGO_MAP = {
+  'PROFESSOR':    { icon:'📚', label:'Professor(a)',       bg:'var(--c-prof-bg)',  fg:'var(--c-prof)',  bd:'var(--c-prof-bd)' },
+  'VOLUNTÁRIO':   { icon:'🤝', label:'Social Voluntário',  bg:'var(--c-vol-bg)',   fg:'var(--c-vol)',   bd:'var(--c-vol-bd)' },
+  'SOCIAL VOLUN': { icon:'🤝', label:'Social Voluntário',  bg:'var(--c-vol-bg)',   fg:'var(--c-vol)',   bd:'var(--c-vol-bd)' },
+  'ASO':          { icon:'🧹', label:'ASO / Apoio',        bg:'var(--c-asg-bg)',   fg:'var(--c-asg)',   bd:'var(--c-asg-bd)' },
+  'ASO':          { icon:'🧹', label:'ASO',                bg:'var(--c-asg-bg)',   fg:'var(--c-asg)',   bd:'var(--c-asg-bd)' },
+  'PORTARIA':     { icon:'🚪', label:'Agente de Portaria', bg:'var(--c-port-bg)',  fg:'var(--c-port)',  bd:'var(--c-port-bd)' },
+  'AGENTE DE P':  { icon:'🚪', label:'Agente de Portaria', bg:'var(--c-port-bg)',  fg:'var(--c-port)',  bd:'var(--c-port-bd)' },
+  'ESTAGIÁRIO':   { icon:'🎓', label:'Estagiário(a)',      bg:'var(--c-est-bg)',   fg:'var(--c-est)',   bd:'var(--c-est-bd)' },
+  'DIRETOR':      { icon:'⭐', label:'Diretor(a)',         bg:'var(--c-dir-bg)',   fg:'var(--c-dir)',   bd:'var(--c-dir-bd)' },
+  'VICE DIR':     { icon:'⭐', label:'Vice-Diretor(a)',    bg:'var(--c-dir-bg)',   fg:'var(--c-dir)',   bd:'var(--c-dir-bd)' },
+  'SECRETÁRI':    { icon:'📋', label:'Secretário(a)',      bg:'var(--c-sec-bg)',   fg:'var(--c-sec)',   bd:'var(--c-sec-bd)' },
+  'COORDENA':     { icon:'📌', label:'Coord. Pedagógica',  bg:'var(--c-dir-bg)',   fg:'var(--c-dir)',   bd:'var(--c-dir-bd)' },
+  'MONITOR':      { icon:'👁️', label:'Monitor(a)',         bg:'var(--c-asg-bg)',   fg:'var(--c-asg)',   bd:'var(--c-asg-bd)' },
+  'APOIO ITINER': { icon:'🔄', label:'Apoio Itinerante',   bg:'var(--c-other-bg)', fg:'var(--c-other)', bd:'var(--c-other-bd)' },
+};
+
+function getCargoBadge(cargo) {
+  const c = (cargo||'').toUpperCase();
+  for (const [key, cfg] of Object.entries(CARGO_MAP)) {
+    if (c.includes(key)) {
+      return `<span class="cargo-badge" style="background:${cfg.bg};color:${cfg.fg};border-color:${cfg.bd}">${cfg.icon} ${cargo||cfg.label}</span>`;
+    }
+  }
+  return `<span class="cargo-badge" style="background:var(--c-other-bg);color:var(--c-other);border-color:var(--c-other-bd)">💼 ${cargo||'Não informado'}</span>`;
+}
+
+function getCargoCategory(cargo) {
+  const c = (cargo||'').toUpperCase();
+  if (c.includes('PROFESSOR')) return 'professor';
+  if (c.includes('VOLUNTÁRIO') || c.includes('SOCIAL VOLUN') || c.includes('VOLUNTÁRIO')) return 'voluntario';
+  if (c.includes('ASO') || c.includes('ASG') || c.includes('MONITOR') || c.includes('APOIO')) return 'asg';
+  if (c.includes('PORTARIA') || c.includes('AGENTE DE P')) return 'portaria';
+  if (c.includes('ESTAGIÁRIO') || c.includes('ESTAGIARIA')) return 'estagiario';
+  if (c.includes('DIRETOR') || c.includes('SECRETÁRI') || c.includes('COORDENA')) return 'gestao';
+  return 'outro';
+}
+
+/* ── BANCO ──────────────────────────────── */
+function loadDb() {
+  try { const r = localStorage.getItem(DB_KEY); db = r ? JSON.parse(r) : [...SERVIDORES_INICIAIS]; }
+  catch { db = [...SERVIDORES_INICIAIS]; }
+  if (!localStorage.getItem(DB_KEY)) saveDb();
+}
+function saveDb() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+/* ── FILTROS ────────────────────────────── */
+const elBusca  = document.getElementById('fBusca');
+const elFuncao = document.getElementById('fFuncao');
+const elSeg    = document.getElementById('fSeg');
+const elSexo   = document.getElementById('fSexo');
+const elTurno  = document.getElementById('fTurno');
+const elAno    = document.getElementById('fAno');
+const elStatus = document.getElementById('fStatus');
+
+function getFiltered() {
+  const q   = elBusca ? elBusca.value.trim().toLowerCase() : '';
+  const fn  = elFuncao ? elFuncao.value : '';
+  const sg  = elSeg ? elSeg.value : '';
+  const sx  = elSexo ? elSexo.value : '';
+  const tu  = elTurno ? elTurno.value : '';
+  const an  = elAno ? elAno.value : '';
+  const st  = elStatus ? elStatus.value : '';
+
+  return db.filter(s => {
+    if (q && !`${s.id} ${s.nome} ${s.cargo} ${s.segmento}`.toLowerCase().includes(q)) return false;
+    const kpiFn = fn || (activeKpi !== 'todos' ? activeKpi : '');
+    if (kpiFn) { if (getCargoCategory(s.cargo) !== kpiFn) return false; }
+    if (sg && !(s.segmento||'').toLowerCase().includes(sg.toLowerCase().replace(' social',''))) return false;
+    if (sx === 'F' && !(s.sexo||'').toLowerCase().startsWith('f')) return false;
+    if (sx === 'M' && (s.sexo||'').toLowerCase().startsWith('f')) return false;
+    if (tu && (s.turno||'') !== tu) return false;
+    if (an && (s.anoLotacao || '2026') !== an) return false;
+    if (st === 'ativo')   { if (!(s.status||'Ativo').toLowerCase().includes('ativo')) return false; }
+    if (st === 'licenca') { if (!(s.status||'').toLowerCase().includes('licen')) return false; }
+    if (st === 'inativo') { if ((s.status||'Ativo').toLowerCase().includes('ativo') || (s.status||'').toLowerCase().includes('licen')) return false; }
+    return true;
+  });
+}
+
+/* ── SORT ───────────────────────────────── */
+window.sortBy = function(col) {
+  if (sortCol === col) sortDir *= -1; else { sortCol = col; sortDir = 1; }
+  document.querySelectorAll('thead th').forEach(th => th.classList.remove('sorted'));
+  renderTable();
+};
+
+/* ── RENDER TABLE ───────────────────────── */
+const tbody = document.getElementById('tbody');
+const COLORS = ['#7A2E0E','#C07030','#1D4ED8','#15803D','#7C3AED','#C2410C','#0369A1','#92400E'];
+function avatarColor(name) { let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))&0xFFFFFF; return COLORS[h%COLORS.length]; }
+function initials(name) { return name.split(' ').filter(Boolean).slice(0,2).map(n=>n[0]).join('').toUpperCase(); }
+const turnoIco = { Matutino:'☀️', Vespertino:'⛅', Noturno:'🌙', Integral:'🔄' };
+
+function renderTable() {
+  const rows = getFiltered().slice().sort((a,b) => {
+    const av = (a[sortCol]||'').toString().toLowerCase();
+    const bv = (b[sortCol]||'').toString().toLowerCase();
+    return av < bv ? -sortDir : av > bv ? sortDir : 0;
+  });
+
+  document.getElementById('filtroInfo').textContent = `Exibindo ${rows.length} de ${db.length} servidores`;
+  document.getElementById('pdfQtd').textContent = `${rows.length} servidores`;
+  updateKpis(rows);
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>Nenhum servidor encontrado</h3><p>Tente alterar os filtros</p>
+    </div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(s => {
+    const isF   = (s.sexo||'').toLowerCase().startsWith('f');
+    const isAtv = (s.status||'Ativo').toLowerCase().includes('ativo');
+    const tIco  = turnoIco[s.turno] || '☀️';
+    const color = avatarColor(s.nome);
+
+    return `<tr>
+      <td><span class="id-chip">${s.id}</span></td>
+      <td>
+        <div class="person">
+          <div class="avatar" style="background:${color}">${initials(s.nome)}</div>
+          <div>
+            <a class="person-name" onclick="openPerfil('${s.id}')">${s.nome}</a>
+            ${s.email ? `<div class="person-sub">✉️ ${s.email}</div>` : s.telefone ? `<div class="person-sub">📞 ${s.telefone}</div>` : ''}
+          </div>
+        </div>
+      </td>
+      <td>${getCargoBadge(s.cargo)}</td>
+      <td><span class="${isF?'sf':'sm'}">${isF?'♀ Fem':'♂ Masc'}</span></td>
+      <td><span class="turno-chip">${tIco} ${s.turno||'Matutino'}</span></td>
+      <td>
+        <span style="font-weight:700;color:var(--brand-mid);font-size:12px">${s.anoLotacao || '2026'}</span>
+        ${s.dataEntrada ? `<div style="font-size:10px;color:var(--text-3)">${s.dataEntrada}${s.dataSaida ? ' até ' + s.dataSaida : ''}</div>` : ''}
+      </td>
+      
+      <td>
+        <span class="st ${(s.status||'').toLowerCase().includes('licen') ? 'st-licenca' : (isAtv ? 'st-ativo' : 'st-inativo')}">
+          <span class="st-dot"></span>${(s.status||'').toLowerCase().includes('licen') ? 'Em Licença' : (isAtv ? 'Ativo' : 'Desligado')}
+        </span>
+      </td>
+      <td><div class="row-act">
+        <button class="btn btn-soft btn-sm btn-icon" title="Editar" onclick="openModal('${s.id}')">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="btn btn-danger-soft btn-sm btn-icon" title="Excluir" onclick="openConfirm('${s.id}','${s.nome.replace(/'/g,"\\'")}')">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── KPIs ───────────────────────────────── */
+function updateKpis(rows) {
+  const cats = { professor:0, voluntario:0, asg:0, estagiario:0, gestao:0 };
+  rows.forEach(s => { const k = getCargoCategory(s.cargo); if (k in cats) cats[k]++; });
+
+  document.getElementById('kTotal').textContent = rows.length;
+  document.getElementById('kProf').textContent  = cats.professor;
+  document.getElementById('kVol').textContent   = cats.voluntario;
+  document.getElementById('kAsg').textContent   = cats.asg;
+  document.getElementById('kEst').textContent   = cats.estagiario;
+  document.getElementById('kGest').textContent  = cats.gestao;
+
+  document.getElementById('totalTxt').textContent =
+    `${rows.filter(s => (s.status||'Ativo').toLowerCase().includes('ativo')).length} ativos`;
+
+  renderCharts(rows);
+}
+
+/* ── GRÁFICOS ───────────────────────────── */
+function renderCharts(rows) {
+  const total = rows.length || 1;
+
+  // Donut por função
+  const funcGroups = [
+    { key:'professor',  label:'Professores',   color:'#1D4ED8', count:0 },
+    { key:'voluntario', label:'Voluntários',    color:'#15803D', count:0 },
+    { key:'asg',        label:'ASO & Apoio',   color:'#C2410C', count:0 },
+    { key:'portaria',   label:'Portaria',       color:'#0369A1', count:0 },
+    { key:'gestao',     label:'Gestão',         color:'#F5C030', count:0 },
+    { key:'estagiario', label:'Estagiários',    color:'#7C3AED', count:0 },
+    { key:'outro',      label:'Outros',         color:'#64748B', count:0 },
+  ];
+  rows.forEach(s => { const cat = getCargoCategory(s.cargo); const g = funcGroups.find(g=>g.key===cat)||funcGroups[funcGroups.length-1]; g.count++; });
+  const activeGroups = funcGroups.filter(g=>g.count>0);
+
+  // Draw SVG donut
+  const r = 36, cx = 48, cy = 48, stroke = 20;
+  const circumference = 2 * Math.PI * r;
+  let offset = 0;
+  let paths = '';
+  activeGroups.forEach(g => {
+    const pct = g.count / total;
+    const dash = circumference * pct;
+    const gap  = circumference * (1 - pct);
+    paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${g.color}" stroke-width="${stroke}" stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}" style="transition:stroke-dasharray .8s ease,stroke-dashoffset .8s ease" transform="rotate(-90 ${cx} ${cy})"/>`;
+    offset += dash;
+  });
+  document.getElementById('donutSvg').innerHTML = `
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border-soft)" stroke-width="${stroke}"/>
+    ${paths}
+    <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" style="font:700 14px 'Plus Jakarta Sans',sans-serif;fill:var(--text)">${total}</text>
+  `;
+
+  document.getElementById('donutLegend').innerHTML = activeGroups.map(g => `
+    <div class="donut-item" onclick="kpiFilter('${g.key}',null)">
+      <div class="donut-dot" style="background:${g.color}"></div>
+      <span class="donut-name">${g.label}</span>
+      <span class="donut-n">${g.count}</span>
+    </div>
+  `).join('');
+
+  // Bar turno
+  const turnos = { Matutino:{c:'#F59E0B',n:0}, Vespertino:{c:'#6366F1',n:0}, Noturno:{c:'#1E293B',n:0}, Integral:{c:'#10B981',n:0} };
+  rows.forEach(s => { const k=s.turno||'Matutino'; if(k in turnos) turnos[k].n++; });
+  const tIcons = { Matutino:'☀️', Vespertino:'⛅', Noturno:'🌙', Integral:'🔄' };
+  document.getElementById('barTurno').innerHTML = Object.entries(turnos).filter(([,v])=>v.n>0).map(([k,v]) => `
+    <div class="bar-row">
+      <div class="bar-meta"><span>${tIcons[k]} ${k}</span><span>${v.n}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v.n/total*100)}%;background:${v.c}"></div></div>
+    </div>
+  `).join('');
+
+  // Sex chart
+  const fem  = rows.filter(s=>(s.sexo||'').toLowerCase().startsWith('f')).length;
+  const masc = rows.length - fem;
+  const pF = Math.round(fem/total*100), pM = 100-pF;
+  document.getElementById('sexChart').innerHTML = `
+    <div class="sex-item">
+      <div class="sex-lbl">Feminino</div>
+      <div class="sex-head"><span class="sex-icon">♀</span><span class="sex-val">${fem}</span><span class="sex-pct">${pF}%</span></div>
+      <div class="sex-bar-track"><div class="sex-bar-fill" style="width:${pF}%;background:#DB2777"></div></div>
+    </div>
+    <div class="sex-item">
+      <div class="sex-lbl">Masculino</div>
+      <div class="sex-head"><span class="sex-icon">♂</span><span class="sex-val">${masc}</span><span class="sex-pct">${pM}%</span></div>
+      <div class="sex-bar-track"><div class="sex-bar-fill" style="width:${pM}%;background:#2563EB"></div></div>
+    </div>
+  `;
+}
+
+/* ── KPI FILTER ─────────────────────────── */
+window.kpiFilter = function(key, el) {
+  activeKpi = (activeKpi === key && key !== 'todos') ? 'todos' : key;
+  document.querySelectorAll('.kpi').forEach(k => k.classList.remove('active-filter'));
+  if (activeKpi !== 'todos') {
+    const target = el || document.querySelector(`.kpi[data-kpi="${key}"]`);
+    if (target) target.classList.add('active-filter');
+  }
+  elFuncao.value = '';
+  renderTable();
+};
+
+/* ── EVENTOS FILTROS ────────────────────── */
+[elBusca, elFuncao, elSeg, elSexo, elTurno, elAno, elStatus].filter(Boolean).forEach(el => {
+  el.addEventListener('input', () => { activeKpi='todos'; document.querySelectorAll('.kpi').forEach(k=>k.classList.remove('active-filter')); renderTable(); });
+  el.addEventListener('change', () => { activeKpi='todos'; document.querySelectorAll('.kpi').forEach(k=>k.classList.remove('active-filter')); renderTable(); });
+});
+
+window.resetFiltros = () => {
+  elBusca.value=''; elFuncao.value=''; elSeg.value=''; elSexo.value='';
+  elTurno.value=''; if (elAno) elAno.value=''; elStatus.value='';
+  activeKpi='todos'; document.querySelectorAll('.kpi').forEach(k=>k.classList.remove('active-filter'));
+  renderTable();
+};
+
+/* ── MODAL HELPERS ──────────────────────── */
+window.closeModal = id => { document.getElementById(id).classList.remove('open'); };
+
+document.querySelectorAll('.overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('open'); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(ov => ov.classList.remove('open'));
+});
+
+/* ── MODAL FORM ─────────────────────────── */
+window.openModal = function(id = null) {
+  document.getElementById('mTitle').textContent = id ? 'Editar Servidor' : 'Novo Servidor';
+  document.getElementById('mSub').textContent   = id ? 'Altere os campos e salve.' : 'Preencha as informações para cadastrar.';
+  document.getElementById('fIdOrig').value = id || '';
+
+  if (id) {
+    const s = db.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById('fId').value = s.id || '';
+    document.getElementById('fNome').value = s.nome || '';
+    document.getElementById('fSexoF').value = (s.sexo||'').toLowerCase().startsWith('m') ? 'Masculino' : 'Feminino';
+    document.getElementById('fSeg2').value = s.segmento || '';
+    document.getElementById('fCargo').value = s.cargo || '';
+    if (document.getElementById('fAnoL')) document.getElementById('fAnoL').value = s.anoLotacao || '2026';
+    document.getElementById('fEntrada').value = s.dataEntrada || '';
+    if (document.getElementById('fTerminoPrevisto')) document.getElementById('fTerminoPrevisto').value = s.dataTermino || s.dataSaida || '';
+    document.getElementById('fSaida').value   = s.dataSaida || '';
+    document.getElementById('fMotivo').value  = s.motivoSaida || '';
+    document.getElementById('fTel').value     = s.telefone || '';
+    document.getElementById('fEmail').value   = s.email || '';
+    document.getElementById('fObs').value     = s.observacoes || '';
+    
+    const tu = s.turno || 'Matutino';
+    document.querySelectorAll('input[name="turno"]').forEach(r => r.checked = r.value === tu);
+    
+    let st = 'Ativo';
+    if ((s.status||'').toLowerCase().includes('licen')) st = 'Licença';
+    else if (!(s.status||'Ativo').toLowerCase().includes('ativo')) st = 'Inativo';
+    document.querySelectorAll('input[name="status"]').forEach(r => r.checked = r.value === st);
+    
+    toggleSaida();
+  } else {
+    document.getElementById('fForm').reset();
+    document.querySelector('input[name="turno"][value="Matutino"]').checked = true;
+    document.querySelector('input[name="status"][value="Ativo"]').checked = true;
+    document.getElementById('fId').value = `SERV-${String(db.length + 1).padStart(3,'0')}`;
+    if (document.getElementById('fAnoL')) document.getElementById('fAnoL').value = '2026';
+    toggleSaida();
+  }
+
+  document.getElementById('ovForm').classList.add('open');
+};
+
+window.toggleSaida = () => {
+  const isInativo = document.querySelector('input[name="status"]:checked')?.value === 'Inativo';
+  document.getElementById('saidaBox').classList.toggle('vis', isInativo);
+};
+
+window.saveServidor = function(e) {
+  e.preventDefault();
+  const idOrig = document.getElementById('fIdOrig').value;
+  const turno  = document.querySelector('input[name="turno"]:checked')?.value || 'Matutino';
+  const status = document.querySelector('input[name="status"]:checked')?.value || 'Ativo';
+  const anoLot = document.getElementById('fAnoL') ? document.getElementById('fAnoL').value : '2026';
+  const termPrev = document.getElementById('fTerminoPrevisto') ? document.getElementById('fTerminoPrevisto').value.trim() : '';
+
+  const novo = {
+    id:          document.getElementById('fId').value.trim(),
+    nome:        document.getElementById('fNome').value.trim().toUpperCase(),
+    sexo:        document.getElementById('fSexoF').value,
+    segmento:    document.getElementById('fSeg2').value,
+    cargo:       document.getElementById('fCargo').value,
+    anoLotacao:  anoLot,
+    turno, status,
+    dataEntrada: document.getElementById('fEntrada').value.trim(),
+    dataTermino: termPrev,
+    dataSaida:   document.getElementById('fSaida').value.trim() || termPrev,
+    motivoSaida: document.getElementById('fMotivo').value.trim(),
+    telefone:    document.getElementById('fTel').value.trim(),
+    email:       document.getElementById('fEmail').value.trim(),
+    observacoes: document.getElementById('fObs').value.trim(),
+  };
+
+  if (!novo.id || !novo.nome || !novo.segmento || !novo.cargo) {
+    showToast('⚠️ Preencha os campos obrigatórios', '#C2410C'); return;
+  }
+
+  if (idOrig) {
+    const idx = db.findIndex(x => x.id === idOrig);
+    if (idx !== -1) {
+      db[idx] = { ...db[idx], ...novo };
+    } else {
+      db.unshift(novo);
+    }
+  } else {
+    db.unshift(novo);
+  }
+
+  saveDb(); closeModal('ovForm'); renderTable();
+  showToast(`✅ ${novo.nome} atualizado com sucesso!`);
+};
+
+/* ── PERFIL ─────────────────────────────── */
+window.openPerfil = function(id) {
+  const s = db.find(x => x.id === id);
+  if (!s) return;
+  const isF   = (s.sexo||'').toLowerCase().startsWith('f');
+  const isAtv = (s.status||'Ativo').toLowerCase().includes('ativo');
+  const color = avatarColor(s.nome);
+
+  document.getElementById('pNome').textContent = s.nome;
+  document.getElementById('pSub').textContent  = `${s.cargo||'Sem cargo'}`;
+  document.getElementById('pEditBtn').onclick   = () => { closeModal('ovPerfil'); openModal(s.id); };
+
+  document.getElementById('perfilBody').innerHTML = `
+    <div class="profile-grid">
+      <div class="profile-avatar" style="background:${color}">${initials(s.nome)}</div>
+      <div>
+        <div class="profile-name">${s.nome}</div>
+        <div class="profile-sub">${s.segmento||'—'}</div>
+        <div class="profile-badges" style="margin-top:10px">
+          ${getCargoBadge(s.cargo)}
+          <span class="st ${isAtv?'st-ativo':'st-inativo'}" style="padding:4px 10px;border-radius:20px;font-size:12px"><span class="st-dot"></span>${isAtv?'Ativo':'Desligado'}</span>
+          <span class="${isF?'sf':'sm'}" style="font-size:13px">${isF?'♀ Feminino':'♂ Masculino'}</span>
+          <span class="turno-chip">${turnoIco[s.turno]||'☀️'} ${s.turno||'Matutino'}</span>
+        </div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">Código ID</div><div class="info-val">${s.id}</div></div>
+      
+      <div class="info-item"><div class="info-label">Data de Entrada</div><div class="info-val">${s.dataEntrada||'Não informado'}</div></div>
+      <div class="info-item"><div class="info-label">Situação</div><div class="info-val">${isAtv?'✅ Ativo':'🔴 Desligado'}</div></div>
+      ${!isAtv ? `<div class="info-item"><div class="info-label">Data de Saída</div><div class="info-val">${s.dataSaida||'—'}</div></div>
+      <div class="info-item"><div class="info-label">Motivo da Saída</div><div class="info-val">${s.motivoSaida||'—'}</div></div>` : ''}
+      <div class="info-item"><div class="info-label">Telefone</div><div class="info-val">${s.telefone||'Não informado'}</div></div>
+      <div class="info-item"><div class="info-label">E-mail</div><div class="info-val" style="word-break:break-all">${s.email||'Não informado'}</div></div>
+      ${s.observacoes ? `<div class="info-item" style="grid-column:1/-1"><div class="info-label">Observações</div><div class="info-val">${s.observacoes}</div></div>` : ''}
+    </div>
+  `;
+
+  document.getElementById('ovPerfil').classList.add('open');
+};
+
+/* ── CONFIRMAR EXCLUSÃO ─────────────────── */
+window.openConfirm = function(id, nome) {
+  document.getElementById('confirmMsg').textContent = `Deseja remover "${nome}"?\nEsta ação não pode ser desfeita.`;
+  document.getElementById('confirmBtn').onclick = () => {
+    db = db.filter(x => x.id !== id);
+    saveDb(); closeModal('ovConfirm'); renderTable();
+    showToast(`🗑️ ${nome} removido`);
+  };
+  document.getElementById('ovConfirm').classList.add('open');
+};
+
+/* ── PDF PERSONALIZADO DIRETO DA TELA OU POR SELEÇÃO ── */
+window.openPdfModal = () => {
+  const filtrados = getFiltered();
+  const tituloAuto = gerarTituloPdfAutomatico();
+  document.getElementById('pdfTitulo').value = tituloAuto;
+  document.getElementById('pdfQtd').textContent = `${filtrados.length} servidores`;
+  document.getElementById('pdfFiltroRapido').value = 'atual';
+  document.getElementById('ovPdf').classList.add('open');
+};
+
+function gerarTituloPdfAutomatico() {
+  const partes = [];
+  const tu = elTurno.value;
+  const sg = elSeg.value;
+  const fn = elFuncao.value;
+  const st = elStatus.value;
+
+  if (fn === 'voluntario' || sg.includes('Volunt')) partes.push('VOLUNTÁRIOS SOCIAIS');
+  else if (fn === 'professor' || sg.includes('Docente')) partes.push('CORPO DOCENTE (PROFESSORES)');
+  else if (fn === 'asg' || sg.includes('ASO')) partes.push('SERVIDORES ASO E APOIO');
+  else if (activeKpi === 'voluntario') partes.push('VOLUNTÁRIOS SOCIAIS');
+  else if (activeKpi === 'professor') partes.push('CORPO DOCENTE');
+  else if (activeKpi === 'asg') partes.push('EQUIPE ASO E APOIO');
+
+  if (tu) partes.push(`TURNO ${tu.toUpperCase()}`);
+  if (st === 'licenca') partes.push('EM LICENÇA');
+
+  if (partes.length === 0) return 'RELAÇÃO OFICIAL DO QUADRO DE PESSOAL';
+  return `RELAÇÃO OFICIAL — ${partes.join(' — ')}`;
+}
+
+window.aplicarFiltroRapidoPdf = function(val) {
+  let list = db.slice();
+  let tit = 'RELAÇÃO OFICIAL DO QUADRO DE PESSOAL';
+
+  if (val === 'atual') {
+    list = getFiltered();
+    tit = gerarTituloPdfAutomatico();
+  } else if (val === 'manha') {
+    list = list.filter(s => (s.turno||'').toLowerCase() === 'matutino');
+    tit = 'RELAÇÃO DE SERVIDORES — TURNO MATUTINO (MANHÃ)';
+  } else if (val === 'tarde') {
+    list = list.filter(s => (s.turno||'').toLowerCase() === 'vespertino');
+    tit = 'RELAÇÃO DE SERVIDORES — TURNO VESPERTINO (TARDE)';
+  } else if (val === 'integral') {
+    list = list.filter(s => (s.turno||'').toLowerCase() === 'integral');
+    tit = 'RELAÇÃO DE SERVIDORES — TURNO INTEGRAL';
+  } else if (val === 'voluntarios') {
+    list = list.filter(s => getCargoCategory(s.cargo) === 'voluntario' || (s.segmento||'').toLowerCase().includes('volunt'));
+    tit = 'RELAÇÃO OFICIAL DE VOLUNTÁRIOS SOCIAIS';
+  } else if (val === 'professores') {
+    list = list.filter(s => getCargoCategory(s.cargo) === 'professor' || (s.segmento||'').toLowerCase().includes('docente'));
+    tit = 'RELAÇÃO OFICIAL DO CORPO DOCENTE (PROFESSORES)';
+  } else if (val === 'aso') {
+    list = list.filter(s => getCargoCategory(s.cargo) === 'asg' || (s.cargo||'').toUpperCase().includes('ASO'));
+    tit = 'RELAÇÃO DE SERVIDORES ASO & APOIO OPERACIONAL';
+  } else if (val === 'licenca') {
+    list = list.filter(s => (s.status||'').toLowerCase().includes('licen'));
+    tit = 'RELAÇÃO DE SERVIDORES EM LICENÇA / AFASTAMENTO';
+  }
+
+  document.getElementById('pdfTitulo').value = tit;
+  document.getElementById('pdfQtd').textContent = `${list.length} servidores`;
+};
+
+window.aplicarFiltroAnoPdf = function(ano) {
+  let list = db.slice();
+  if (ano) list = list.filter(s => (s.anoLotacao || '2026') === ano);
+  document.getElementById('pdfQtd').textContent = `${list.length} servidores`;
+  document.getElementById('pdfTitulo').value = ano ? `RELAÇÃO OFICIAL DO QUADRO DE PESSOAL — ANO ${ano}` : 'RELAÇÃO OFICIAL DO QUADRO DE PESSOAL';
+};
+
+window.printPdf = function() {
+  const rapido = document.getElementById('pdfFiltroRapido') ? document.getElementById('pdfFiltroRapido').value : 'atual';
+  const anoPdf = document.getElementById('pdfAnoFiltro') ? document.getElementById('pdfAnoFiltro').value : '';
+  let rows = db.slice();
+
+  if (rapido === 'atual') {
+    rows = getFiltered();
+  } else if (rapido === 'manha') {
+    rows = rows.filter(s => (s.turno||'').toLowerCase() === 'matutino');
+  } else if (rapido === 'tarde') {
+    rows = rows.filter(s => (s.turno||'').toLowerCase() === 'vespertino');
+  } else if (rapido === 'integral') {
+    rows = rows.filter(s => (s.turno||'').toLowerCase() === 'integral');
+  } else if (rapido === 'voluntarios') {
+    rows = rows.filter(s => getCargoCategory(s.cargo) === 'voluntario' || (s.segmento||'').toLowerCase().includes('volunt'));
+  } else if (rapido === 'professores') {
+    rows = rows.filter(s => getCargoCategory(s.cargo) === 'professor' || (s.segmento||'').toLowerCase().includes('docente'));
+  } else if (rapido === 'aso') {
+    rows = rows.filter(s => getCargoCategory(s.cargo) === 'asg' || (s.cargo||'').toUpperCase().includes('ASO'));
+  } else if (rapido === 'licenca') {
+    rows = rows.filter(s => (s.status||'').toLowerCase().includes('licen'));
+  }
+
+  // Aplica filtro por ano selecionado no PDF
+  if (anoPdf && rapido !== 'atual') {
+    rows = rows.filter(s => (s.anoLotacao || '2026') === anoPdf);
+  }
+
+  const titulo    = (document.getElementById('pdfTitulo').value || 'RELAÇÃO OFICIAL DO QUADRO DE PESSOAL').trim().toUpperCase();
+  const agrupar   = document.getElementById('pdfAgrupar').value;
+  const orient    = document.getElementById('pdfOrient').value;
+  const incId     = document.getElementById('colId').checked;
+  const incCar    = document.getElementById('colCargo').checked;
+  const incSex    = document.getElementById('colSexo').checked;
+  const incTur    = document.getElementById('colTurno').checked;
+  const incTel    = document.getElementById('colTel').checked;
+  const incRub    = document.getElementById('colRub').checked;
+  const agora     = new Date();
+
+  // Injetar estilo de orientação dinâmico
+  let pageStyle = document.getElementById('dynamicPageStyle');
+  if (!pageStyle) {
+    pageStyle = document.createElement('style');
+    pageStyle.id = 'dynamicPageStyle';
+    document.head.appendChild(pageStyle);
+  }
+  pageStyle.innerHTML = `@media print { @page { size: A4 ${orient === 'landscape' ? 'landscape' : 'portrait'}; margin: 8mm 10mm 10mm 10mm; } }`;
+
+  // Cabeçalhos das colunas (<thead> sempre repetirá perfeitamente nas quebras)
+  const incPer  = document.getElementById('colPeriodo') ? document.getElementById('colPeriodo').checked : true;
+  let ths = `<th style="width:26px;text-align:center">Nº</th>`;
+  if (incId)  ths += `<th style="width:65px;text-align:center">CÓDIGO</th>`;
+  ths += `<th>NOME DO SERVIDOR / COLABORADOR</th>`;
+  if (incCar) ths += `<th style="width:170px">CARGO / FUNÇÃO</th>`;
+  if (incSex) ths += `<th style="width:38px;text-align:center">SEXO</th>`;
+  if (incTur) ths += `<th style="width:75px;text-align:center">TURNO</th>`;
+  if (incPer) ths += `<th style="width:110px;text-align:center">LOTAÇÃO / PERÍODO</th>`;
+  if (incTel) ths += `<th style="width:85px">CONTATO</th>`;
+  if (incRub) ths += `<th style="width:130px;text-align:center">RUBRICA / ASSINATURA</th>`;
+
+  const totalCols = (incId?1:0) + 1 + (incCar?1:0) + (incSex?1:0) + (incTur?1:0) + (incTel?1:0) + (incRub?1:0) + 1;
+
+  const rowHtml = (s, num) => {
+    const isF = (s.sexo||'').toLowerCase().startsWith('f');
+    const isLic = (s.status||'').toLowerCase().includes('licen');
+    return `<tr>
+      <td style="text-align:center;font-weight:700;color:#666">${num}</td>
+      ${incId ? `<td style="font-family:monospace;font-size:7pt;font-weight:700;text-align:center;color:#444">${s.id}</td>` : ''}
+      <td style="font-weight:700;color:#111">
+        ${s.nome}
+        ${isLic ? ' <span style="font-size:6.5pt;background:#FEF3C7;color:#92400E;padding:1px 4px;border-radius:2px;font-weight:600">[LICENÇA]</span>' : ''}
+      </td>
+      ${incCar ? `<td class="pt-badge-role">${s.cargo || '—'}</td>` : ''}
+      ${incSex ? `<td style="text-align:center;font-weight:600">${isF ? 'F' : 'M'}</td>` : ''}
+      ${incTur ? `<td style="text-align:center">${s.turno || 'Matutino'}</td>` : ''}
+      ${incPer ? `<td style="text-align:center;font-size:7pt">
+        <b>${s.anoLotacao || '2026'}</b>
+        ${s.dataEntrada ? `<div style="font-size:6.2pt;color:#555">${s.dataEntrada}${(s.dataTermino||s.dataSaida) ? ' a ' + (s.dataTermino||s.dataSaida) : ''}</div>` : ''}
+      </td>` : ''}
+      ${incTel ? `<td style="font-size:7pt">${s.telefone || '—'}</td>` : ''}
+      ${incRub ? `<td><div class="pt-rubrica-line"></div></td>` : ''}
+    </tr>`;
+  };
+
+  let tbodyHtml = '';
+  const catNames = {
+    professor: 'Professores / Docentes',
+    voluntario: 'Voluntários Sociais',
+    asg: 'ASO & Apoio Operacional',
+    portaria: 'Agente de Portaria',
+    estagiario: 'Estagiários',
+    gestao: 'Gestão Escolar & Secretaria'
+  };
+
+  if (agrupar === 'turno') {
+    const groups = {};
+    rows.forEach(s => {
+      const k = s.turno || 'Matutino';
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(s);
+    });
+    let counter = 0;
+    Object.entries(groups).forEach(([turnoKey, gRows]) => {
+      tbodyHtml += `<tr class="pt-group-header"><td colspan="${totalCols}">☀️ TURNO ${turnoKey.toUpperCase()} &mdash; ${gRows.length} SERVIDORES</td></tr>`;
+      gRows.forEach(s => { tbodyHtml += rowHtml(s, ++counter); });
+      tbodyHtml += `<tr class="pt-group-subtotal"><td colspan="${totalCols}">Subtotal Turno ${turnoKey}: <strong>${gRows.length} servidores</strong></td></tr>`;
+    });
+  } else if (agrupar === 'cargo') {
+    const groups = {};
+    rows.forEach(s => {
+      const k = getCargoCategory(s.cargo);
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(s);
+    });
+    let counter = 0;
+    Object.entries(groups).forEach(([catKey, gRows]) => {
+      const nomeGrupo = catNames[catKey] || catKey.toUpperCase();
+      tbodyHtml += `<tr class="pt-group-header"><td colspan="${totalCols}">📁 ${nomeGrupo.toUpperCase()} &mdash; ${gRows.length} SERVIDORES</td></tr>`;
+      gRows.forEach(s => { tbodyHtml += rowHtml(s, ++counter); });
+      tbodyHtml += `<tr class="pt-group-subtotal"><td colspan="${totalCols}">Subtotal ${nomeGrupo}: <strong>${gRows.length} servidores</strong></td></tr>`;
+    });
+  } else {
+    rows.forEach((s, i) => { tbodyHtml += rowHtml(s, i + 1); });
+  }
+
+  const hash = 'AUT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const dataExtenso = agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const horaExtenso = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+  document.getElementById('printArea').innerHTML = `
+    <div class="ph-header-box">
+      <table class="ph-table-head">
+        <tr>
+          <td class="ph-logo-cell">
+            <img src="/logo.png" class="ph-logo-img" alt="Brasão">
+          </td>
+          <td class="ph-center-cell">
+            <div class="ph-entidade">ESTADO DE GOIÁS &bull; PREFEITURA MUNICIPAL DE PLANALTINA</div>
+            <div class="ph-orgao">SECRETARIA MUNICIPAL DE EDUCAÇÃO</div>
+            <div class="ph-escola">ESCOLA MUNICIPAL JOÃO EDSON PEREIRA DE CARVALHO</div>
+            <div class="ph-inep">CÓDIGO INEP: 52050858 &bull; PLANALTINA-GO &bull; ESCOLA MUNICIPAL CASTRO ALVES</div>
+          </td>
+          <td class="ph-logo-cell">
+            <img src="/logo.png" class="ph-logo-img" alt="Brasão">
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="doc-title-bar">${titulo}</div>
+
+    <div class="doc-meta-strip">
+      <span><strong>Data de Emissão:</strong> ${dataExtenso} às ${horaExtenso}</span>
+      <span><strong>Total de Servidores:</strong> <strong>${rows.length}</strong></span>
+      <span><strong>Código de Autenticação:</strong> ${hash}</span>
+    </div>
+
+    <table class="pt-table">
+      <thead>
+        <tr>${ths}</tr>
+      </thead>
+      <tbody>
+        ${tbodyHtml}
+      </tbody>
+    </table>
+
+    <div class="pt-doc-footer">
+      <span>Sistema de Gestão &bull; E.M. Castro Alves &bull; Documento Oficial</span>
+      <span>Chave: ${hash} &bull; Gerado eletronicamente em ${dataExtenso}</span>
+    </div>
+  `;
+
+  closeModal('ovPdf');
+  setTimeout(() => window.print(), 250);
+};
+
+/* ── TEMA ───────────────────────────────── */
+window.toggleTheme = function() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const newTheme = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('ca_theme', newTheme);
+  document.getElementById('themeBtn').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+};
+
+function initTheme() {
+  const saved = localStorage.getItem('ca_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️' : '🌙';
+}
+
+/* ── TOAST ──────────────────────────────── */
+function showToast(msg, bg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  if (bg) t.style.background = bg;
+  t.classList.add('show');
+  setTimeout(() => { t.classList.remove('show'); if(bg) t.style.background=''; }, 2800);
+}
+
+/* ── INIT ───────────────────────────────── */
+initTheme();
+loadDb();
+renderTable();
+</script>
+</body>
+</html>

@@ -674,10 +674,12 @@
     </div>
   </div>
   <div class="topo-right">
+    <span class="db-status" id="aeeUserGreeting" style="display:none;color:#bae6fd;border-color:rgba(56,189,248,.35);"></span>
     <span class="db-status loading" id="db-status">
       <span class="dot"></span>
       <span id="db-status-text">Conectando...</span>
     </span>
+    <a href="/sistemas/hub.html" style="background:rgba(255,130,0,.16);border:1px solid rgba(255,130,0,.4);border-radius:8px;color:#ffd08a;font-size:.82rem;font-weight:700;padding:.4rem .9rem;text-decoration:none;">← Painel</a>
     <button class="btn-logout" onclick="fazerLogout()">⎋ Sair</button>
   </div>
 </header>
@@ -1306,10 +1308,26 @@ function limparFila() {
   }
 }
 
-/* ─── Logout ─── */
-function fazerLogout() {
+/* ─── Logout e Saudação ─── */
+(function mostrarNomeAee() {
+  try {
+    const p = JSON.parse(sessionStorage.getItem('castro_alves_user') || 'null');
+    const el = document.getElementById('aeeUserGreeting');
+    if (p && p.nome && el) {
+      el.textContent = `👋 Olá, ${p.nome}!`;
+      el.style.display = 'inline-flex';
+    }
+  } catch {}
+})();
+
+async function fazerLogout() {
   localStorage.removeItem('sigea_auth');
-  window.location.href = 'login.html';
+  sessionStorage.clear();
+  try {
+    const mod = await import('../firebase-config.js?v=6');
+    await mod.signOut(mod.auth);
+  } catch (e) {}
+  window.location.href = '/sistemas/index.html';
 }
 
 window.onload = carregarDados;

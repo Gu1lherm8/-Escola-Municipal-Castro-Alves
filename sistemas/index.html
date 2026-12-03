@@ -423,7 +423,7 @@
       onAuthStateChanged,
       sendPasswordResetEmail,
       obterPerfilUsuario 
-    } from "./firebase-config.js?v=2";
+    } from "./firebase-config.js?v=6";
 
     const accessForm = document.getElementById('accessForm');
     const emailInput = document.getElementById('userEmail');
@@ -433,6 +433,7 @@
     const errBox = document.getElementById('errorNotification');
     const errMsg = document.getElementById('errorMessage');
     const succBox = document.getElementById('successNotification');
+    const succMsg = document.getElementById('successMessage');
     // Se já estiver logado na sessão atual, vai direto para o Hub
     if (sessionStorage.getItem('castro_alves_auth') === 'true') {
       window.location.replace('/sistemas/hub.html');

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Usuários · Escola Municipal Castro Alves</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --warn: #b45309;
+      --warn-light: #fef3c7;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1rem; }
+
+    .page-header {
+      max-width: 960px; margin: 0 auto 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .page-header .icon-box {
+      width: 52px; height: 52px; background: var(--primary); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 1.5rem;
+    }
+    .page-header h1 { font-size: 1.5rem; font-weight: 700; }
+    .page-header p { font-size: 0.9rem; color: var(--text-muted); margin-top: 2px; }
+
+    .card {
+      background: var(--surface); border-radius: 16px; border: 1px solid var(--border);
+      padding: 1.75rem; box-shadow: var(--shadow); max-width: 960px; margin: 0 auto 1.5rem;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* FORMULÁRIO NOVO USUÁRIO */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .modules-box {
+      margin-top: 1rem;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .modules-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+    }
+    .modules-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 8px;
+    }
+    .mod-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 0;
+    }
+    .mod-check:hover { border-color: #93c5fd; background: #eff6ff; }
+    .mod-check input { width: auto; accent-color: var(--primary); cursor: pointer; }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+    input[type="text"], input[type="email"], select {
+      width: 100%; padding: 0.72rem 0.9rem; border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.95rem; color: var(--text);
+      background: #f8fafc; outline: none; transition: border-color 0.15s;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, select:focus { border-color: var(--primary); background: #fff; }
+
+    .help-hint {
+      font-size: 0.82rem; color: var(--text-muted); margin-top: 0.8rem; line-height: 1.45;
+    }
+
+    .form-actions {
+      margin-top: 1.1rem;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.72rem 1.25rem; border-radius: 10px; border: none; cursor: pointer;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-danger { background: var(--danger-light); color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-warn { background: var(--warn-light); color: var(--warn); }
+    .btn-warn:hover { background: #fde68a; }
+    .btn-soft { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
+    .btn-soft:hover { background: #dbeafe; }
+    .btn-ghost { background: #f1f5f9; color: #475569; }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; border-radius: 7px; }
+
+    /* NOTIFICAÇÃO */
+    .notif {
+      display: none; align-items: center; gap: 10px; padding: 0.9rem 1.1rem;
+      border-radius: 10px; margin-top: 1rem; font-size: 0.9rem; font-weight: 500; line-height: 1.45;
+    }
+    .notif.show { display: flex; flex-wrap: wrap; }
+    .notif.success { background: var(--success-light); color: var(--success); border: 1px solid #86efac; }
+    .notif.error { background: var(--danger-light); color: var(--danger); border: 1px solid #fca5a5; }
+    .notif.warn { background: var(--warn-light); color: var(--warn); border: 1px solid #fcd34d; }
+
+    /* ALERTA DE REGRAS DO FIRESTORE */
+    .rules-box {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      max-width: 960px;
+      margin: 0 auto 1.5rem;
+      color: #78350f;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .rules-box.show { display: block; }
+    .rules-box h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #92400e; display: flex; align-items: center; gap: 8px; }
+    .rules-box ol { margin: 0.65rem 0 0.85rem 1.3rem; }
+    .rules-box pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      margin: 0.65rem 0;
+      font-family: Consolas, monospace;
+    }
+
+    /* TABELA DE USUÁRIOS */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead th {
+      text-align: left; padding: 0.65rem 0.9rem; background: #f8fafc;
+      border-bottom: 2px solid var(--border); font-size: 0.76rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody td { padding: 0.85rem 0.9rem; vertical-align: middle; }
+
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 20px;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2px; margin: 2px 3px 2px 0;
+    }
+    .badge-secretaria { background: #ede9fe; color: #7c3aed; }
+    .badge-portaria    { background: #dbeafe; color: #1d4ed8; }
+    .badge-aee         { background: #fce7f3; color: #9d174d; }
+    .badge-transporte  { background: #fef9c3; color: #854d0e; }
+    .badge-voluntarios { background: #dcfce7; color: #15803d; }
+    .badge-fixo        { background: #e2e8f0; color: #334155; font-size: 0.7rem; }
+
+    .empty-state {
+      text-align: center; padding: 3rem 1rem; color: var(--text-muted);
+    }
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .empty-state p { font-size: 0.95rem; }
+
+    .loading-spinner {
+      display: inline-block; width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.4); border-top-color: white;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .acesso-negado {
+      max-width: 500px; margin: 4rem auto; text-align: center;
+      background: var(--surface); padding: 2.5rem; border-radius: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .acesso-negado .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .acesso-negado h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .acesso-negado p { color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE ACESSO NEGADO (aparece se não for admin) -->
+  <div class="acesso-negado" id="telaAcessoNegado" style="display:none;">
+    <div class="icon">🔒</div>
+    <h2>Acesso Restrito</h2>
+    <p>Esta área é exclusiva para a <strong>Secretaria / Administração</strong> da escola.</p>
+    <a href="/sistemas/hub.html" style="display:inline-block;margin-top:1.25rem;color:var(--primary);font-weight:600;">← Voltar ao Hub</a>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL (só aparece para admins) -->
+  <div id="conteudoPrincipal" style="display:none;">
+
+    <div class="page-header">
+      <div class="icon-box">👥</div>
+      <div>
+        <h1>Gerenciar Usuários, Nomes e Permissões</h1>
+        <p>Escola Municipal Castro Alves · Personalize quem pode acessar cada módulo</p>
+      </div>
+    </div>
+
+    <!-- AVISO DE REGRAS DO FIRESTORE -->
+    <div class="rules-box" id="firestoreRulesBox">
+      <h3>⚠️ O banco de perfis do Firebase está bloqueando alterações ("Missing or insufficient permissions")</h3>
+      <p>
+        Isso acontece quando as regras do banco de dados no Google Firebase ainda não liberam a tabela <code>perfis_email</code>.
+      </p>
+      <ol>
+        <li>Abra o <a href="https://console.firebase.google.com/project/castro-alves-43a37/firestore/rules" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:700;">Console do Firebase → Firestore Database → Regras</a>.</li>
+        <li><strong>Clique dentro do editor no Firebase, aperte <code>Ctrl + A</code> e depois <code>Delete</code> para apagar tudo</strong> (para não repetir <code>rules_version = '2';</code> duas vezes!) e só então cole o código abaixo:</li>
+      </ol>
+      <pre id="rulesCodeBlock">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /perfis_email/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    match /voluntarios/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    match /faltas/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</pre>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-warn btn-sm" onclick="copiarRegrasFirestore()">📋 Copiar Regras Prontas</button>
+        <span id="copyRulesStatus" style="font-size:0.82rem; font-weight:600;"></span>
+      </div>
+    </div>
+
+    <!-- CARD: CADASTRAR / ATUALIZAR USUÁRIO -->
+    <div class="card">
+      <div class="card-title">➕ Cadastrar Novo Login ou Personalizar Perfil</div>
+
+      <div class="form-grid">
+        <div>
+          <label for="inputNome">Nome da Pessoa (aparece na saudação e nas faltas)</label>
+          <input type="text" id="inputNome" placeholder="ex: Angela Maria">
+        </div>
+        <div>
+          <label for="inputCargo">Cargo / Função (interno)</label>
+          <input type="text" id="inputCargo" placeholder="ex: Professora / Sala de Recursos">
+        </div>
+        <div>
+          <label for="inputEmail">E-mail de Login *</label>
+          <input type="email" id="inputEmail" placeholder="ex: julianaemanuela123@gmail.com">
+        </div>
+        <div>
+          <label for="inputSenha">Senha de Acesso (mín. 6 dígitos — opcional se já existe)</label>
+          <input type="text" id="inputSenha" placeholder="ex: castro2026">
+        </div>
+      </div>
+
+      <div class="modules-box">
+        <div class="modules-title">🎛️ O que esta pessoa pode acessar? (Marque uma ou mais opções)</div>
+        <div class="modules-checks">
+          <label class="mod-check"><input type="checkbox" class="chk-modulo" value="voluntarios" checked> 🤝 Voluntários Sociais (Faltas)</label>
+          <label class="mod-check"><input type="checkbox" class="chk-modulo" value="aee" checked> 🌟 AEE / Sala de Recursos</label>
+          <label class="mod-check"><input type="checkbox" class="chk-modulo" value="portaria"> 🚪 Portaria &amp; Pátio</label>
+          <label class="mod-check"><input type="checkbox" class="chk-modulo" value="transporte"> 🚌 Transporte Escolar</label>
+          <label class="mod-check"><input type="checkbox" class="chk-modulo" value="secretaria" onchange="toggleSecretariaGlobal(this)"> 🏛️ Secretaria Geral (Acesso a Tudo)</label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btnSalvar" onclick="salvarPerfil()">
+          <span id="btnSalvarTexto">💾 Salvar / Criar Usuário</span>
+        </button>
+        <button class="btn btn-ghost" type="button" onclick="limparFormulario()">Limpar Campos</button>
+      </div>
+
+      <p class="help-hint">
+        💡 <strong>Dica:</strong> Se preencher a <strong>Senha</strong>, o login é criado na hora no Google Firebase. Se a pessoa já existe no sistema e só quer trocar o nome ou os módulos que ela vê, deixe a senha em branco e clique em Salvar!
+      </p>
+
+      <div class="notif" id="notifForm"></div>
+    </div>
+
+    <!-- CARD: LISTA DE USUÁRIOS CADASTRADOS -->
+    <div class="card">
+      <div class="card-title" style="justify-content:space-between;">
+        <span>📋 Usuários e Permissões do Sistema</span>
+        <button class="btn btn-sm" style="background:#f1f5f9;color:#475569;" onclick="carregarUsuarios()">🔄 Atualizar</button>
+      </div>
+
+      <div id="listaUsuarios">
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          <p>Carregando lista de usuários...</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:1rem;">
+      <a href="/sistemas/hub.html" style="color:var(--text-muted); font-size:0.88rem;">← Voltar ao Hub de Sistemas</a>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+    import { collection, doc, setDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+    import {
+      auth,
+      db,
+      firebaseConfig,
+      ADMIN_EMAILS,
+      PERFIS_FIXOS,
+      sendPasswordResetEmail
+    } from "./firebase-config.js?v=6";
+
+    let listaCacheUsuarios = [];
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace('/sistemas/index.html');
+        return;
+      }
+
+      const emailLower = user.email.toLowerCase();
+      const isAdmin = ADMIN_EMAILS.includes(emailLower) ||
+                      emailLower.includes('admin') ||
+                      emailLower.includes('secretaria') ||
+                      emailLower.includes('direcao');
+
+      if (!isAdmin) {
+        document.getElementById('telaAcessoNegado').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('conteudoPrincipal').style.display = 'block';
+      carregarUsuarios();
+    });
+
+    window.toggleSecretariaGlobal = function(cb) {
+      if (cb.checked) {
+        document.querySelectorAll('.chk-modulo').forEach(el => {
+          if (el.value !== 'secretaria') el.checked = true;
+        });
+      }
+    };
+
+    window.limparFormulario = function() {
+      document.getElementById('inputNome').value = '';
+      document.getElementById('inputCargo').value = '';
+      document.getElementById('inputEmail').value = '';
+      document.getElementById('inputSenha').value = '';
+      document.querySelectorAll('.chk-modulo').forEach(el => {
+        el.checked = (el.value === 'voluntarios' || el.value === 'aee');
+      });
+    };
+
+    window.editarUsuario = function(email) {
+      const u = listaCacheUsuarios.find(x => x.email === email);
+      if (!u) return;
+      document.getElementById('inputNome').value = u.nome || '';
+      document.getElementById('inputCargo').value = u.cargo || '';
+      document.getElementById('inputEmail').value = u.email || '';
+      document.getElementById('inputSenha').value = '';
+      const mods = u.modulos || [u.perfil];
+      document.querySelectorAll('.chk-modulo').forEach(el => {
+        el.checked = u.perfil === 'secretaria' ? true : mods.includes(el.value);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('inputNome').focus();
+    };
+
+    window.copiarRegrasFirestore = async function() {
+      const texto = document.getElementById('rulesCodeBlock').textContent;
+      const statusEl = document.getElementById('copyRulesStatus');
+      try {
+        await navigator.clipboard.writeText(texto);
+        statusEl.textContent = '✅ Copiado! Agora cole no Firebase e clique em Publicar.';
+        statusEl.style.color = '#16a34a';
+      } catch {
+        statusEl.textContent = 'Selecione o bloco acima e aperte Ctrl+C.';
+      }
+    };
+
+    async function criarLoginNoFirebaseAuth(email, senha) {
+      const appName = 'CriacaoUsuario_' + Date.now();
+      const secApp = initializeApp(firebaseConfig, appName);
+      const secAuth = getAuth(secApp);
+      try {
+        await createUserWithEmailAndPassword(secAuth, email, senha);
+        await signOut(secAuth);
+        return { criado: true };
+      } catch (err) {
+        return { criado: false, code: err.code, message: err.message };
+      } finally {
+        try { await deleteApp(secApp); } catch {}
+      }
+    }
+
+    window.salvarPerfil = async function() {
+      const nome = document.getElementById('inputNome').value.trim();
+      const cargo = document.getElementById('inputCargo').value.trim();
+      const email = document.getElementById('inputEmail').value.trim().toLowerCase();
+      const senha = document.getElementById('inputSenha').value.trim();
+      const modulosSelecionados = Array.from(document.querySelectorAll('.chk-modulo:checked')).map(el => el.value);
+
+      const btn = document.getElementById('btnSalvar');
+      const btnTexto = document.getElementById('btnSalvarTexto');
+      const notif = document.getElementById('notifForm');
+
+      notif.className = 'notif';
+      notif.innerHTML = '';
+
+      if (!email || !email.includes('@')) {
+        notif.textContent = '⚠️ Digite um e-mail válido antes de salvar.';
+        notif.classList.add('show', 'error');
+        return;
+      }
+
+      if (modulosSelecionados.length === 0) {
+        notif.textContent = '⚠️ Marque pelo menos um módulo que essa pessoa pode acessar.';
+        notif.classList.add('show', 'error');
+        return;
+      }
+
+      if (senha && senha.length < 6) {
+        notif.textContent = '⚠️ A senha precisa ter pelo menos 6 caracteres (ex: castro2026).';
+        notif.classList.add('show', 'error');
+        return;
+      }
+
+      // Determina o código principal do perfil
+      let perfilPrincipal = modulosSelecionados[0];
+      if (modulosSelecionados.includes('secretaria')) {
+        perfilPrincipal = 'secretaria';
+      } else if (modulosSelecionados.includes('aee') && modulosSelecionados.includes('voluntarios') && modulosSelecionados.length === 2) {
+        perfilPrincipal = 'aee_voluntarios';
+      } else if (modulosSelecionados.length > 1) {
+        perfilPrincipal = 'personalizado';
+      }
+
+      btn.disabled = true;
+      btnTexto.innerHTML = '<span class="loading-spinner"></span>';
+
+      let authResumo = '';
+      let authErro = '';
+
+      try {
+        if (senha) {
+          const resAuth = await criarLoginNoFirebaseAuth(email, senha);
+          if (resAuth.criado) {
+            authResumo = `✅ Login e senha criados no Firebase para "${email}"!`;
+          } else if (resAuth.code === 'auth/email-already-in-use') {
+            authResumo = `ℹ️ O e-mail "${email}" já possuía cadastro no Firebase (se precisar trocar a senha, use "Redefinir Senha").`;
+          } else if (resAuth.code === 'auth/operation-not-allowed') {
+            authErro = '❌ O método "E-mail/senha" está desativado no Firebase Authentication.';
+          } else if (resAuth.code === 'auth/invalid-email') {
+            authErro = '❌ E-mail em formato inválido.';
+          } else {
+            authErro = `❌ Não foi possível criar a senha no Firebase: ${resAuth.message}`;
+          }
+        }
+
+        if (authErro) {
+          notif.textContent = authErro;
+          notif.classList.add('show', 'error');
+          return;
+        }
+
+        const docId = email.replace(/[@.]/g, '_');
+        await setDoc(doc(db, "perfis_email", docId), {
+          email,
+          nome: nome || email.split('@')[0],
+          cargo: cargo || '',
+          perfil: perfilPrincipal,
+          modulos: modulosSelecionados,
+          atualizadoEm: new Date().toISOString()
+        });
+
+        notif.innerHTML = `${authResumo ? authResumo + '<br>' : ''}✅ Perfil de "<strong>${nome || email}</strong>" salvo com sucesso!`;
+        notif.classList.add('show', 'success');
+        limparFormulario();
+        carregarUsuarios();
+      } catch (err) {
+        console.error(err);
+        const isPerm = err.code === 'permission-denied' || (err.message || '').includes('permissions');
+        if (isPerm) {
+          document.getElementById('firestoreRulesBox').classList.add('show');
+          notif.innerHTML = `${authResumo ? authResumo + '<br>' : ''}⚠️ O banco do Firebase bloqueou o salvamento (<em>Missing or insufficient permissions</em>). Confira o quadro amarelo acima.`;
+          notif.classList.add('show', 'warn');
+        } else {
+          notif.textContent = `❌ Erro ao salvar: ${err.message}`;
+          notif.classList.add('show', 'error');
+        }
+      } finally {
+        btn.disabled = false;
+        btnTexto.textContent = '💾 Salvar / Criar Usuário';
+      }
+    };
+
+    window.enviarResetSenha = async function(email) {
+      const notif = document.getElementById('notifForm');
+      notif.className = 'notif';
+      try {
+        await sendPasswordResetEmail(auth, email);
+        notif.innerHTML = `📧 Link para definir/trocar a senha enviado para <strong>${email}</strong>! Peça para conferir também a caixa de Spam.`;
+        notif.classList.add('show', 'success');
+      } catch (err) {
+        notif.textContent = `❌ Erro ao enviar link de senha para ${email}: ${err.message}`;
+        notif.classList.add('show', 'error');
+      }
+    };
+
+    window.carregarUsuarios = async function() {
+      const div = document.getElementById('listaUsuarios');
+      const rulesBox = document.getElementById('firestoreRulesBox');
+      div.innerHTML = '<div class="empty-state"><div class="empty-icon">⏳</div><p>Carregando...</p></div>';
+
+      const usuariosMapa = new Map();
+
+      ADMIN_EMAILS.forEach(email => {
+        usuariosMapa.set(email, {
+          id: null,
+          email,
+          nome: 'Secretaria',
+          cargo: 'Secretaria Geral',
+          perfil: 'secretaria',
+          modulos: ['secretaria', 'aee', 'voluntarios', 'portaria', 'transporte'],
+          fixo: true,
+          atualizadoEm: null
+        });
+      });
+
+      Object.entries(PERFIS_FIXOS).forEach(([email, info]) => {
+        usuariosMapa.set(email, {
+          id: null,
+          email,
+          nome: info.nome,
+          cargo: info.cargo,
+          perfil: info.perfil,
+          modulos: info.modulos,
+          fixo: true,
+          atualizadoEm: null
+        });
+      });
+
+      let avisoFirestore = '';
+      try {
+        const snap = await getDocs(collection(db, "perfis_email"));
+        rulesBox.classList.remove('show');
+        snap.forEach(d => {
+          const data = d.data();
+          if (data.tipo === 'recado' || d.id.startsWith('recado_')) return;
+          const email = (data.email || '').toLowerCase();
+          if (email) {
+            const fixo = PERFIS_FIXOS[email];
+            usuariosMapa.set(email, {
+              id: d.id,
+              email,
+              nome: data.nome || fixo?.nome || email.split('@')[0],
+              cargo: data.cargo || fixo?.cargo || '',
+              perfil: data.perfil || fixo?.perfil || 'portaria',
+              modulos: Array.isArray(data.modulos) && data.modulos.length ? data.modulos : (fixo?.modulos || [data.perfil || 'portaria']),
+              fixo: Boolean(fixo || ADMIN_EMAILS.includes(email)),
+              atualizadoEm: data.atualizadoEm || null
+            });
+          }
+        });
+      } catch (err) {
+        const isPerm = err.code === 'permission-denied' || (err.message || '').includes('permissions');
+        if (isPerm) {
+          rulesBox.classList.add('show');
+          avisoFirestore = `<div class="notif warn show" style="margin-bottom:1rem;">⚠️ Banco aguardando regras de permissão. Exibindo os usuários garantidos no sistema.</div>`;
+        } else {
+          avisoFirestore = `<div class="notif error show" style="margin-bottom:1rem;">❌ Erro ao consultar banco: ${err.message}</div>`;
+        }
+      }
+
+      const usuarios = Array.from(usuariosMapa.values());
+      usuarios.sort((a, b) => (a.nome || a.email).localeCompare(b.nome || b.email));
+      listaCacheUsuarios = usuarios;
+
+      let html = avisoFirestore + `
+        <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome &amp; E-mail</th>
+              <th>Módulos Liberados</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>`;
+
+      usuarios.forEach(u => {
+        const badgeFixo = u.fixo ? '<span class="badge badge-fixo">Garantido</span>' : '';
+        const modsHtml = u.perfil === 'secretaria'
+          ? '<span class="badge badge-secretaria">🏛️ Acesso Global (Tudo)</span>'
+          : (u.modulos || [u.perfil]).map(m => `<span class="badge badge-${m}">${rotuloModulo(m)}</span>`).join('');
+
+        const btnRemover = u.id
+          ? `<button class="btn btn-danger btn-sm" onclick="removerUsuario('${u.id}', '${u.email}')">🗑️</button>`
+          : '';
+
+        html += `
+          <tr>
+            <td>
+              <div style="font-weight:700; color:var(--text);">${u.nome || '—'} ${badgeFixo}</div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">${u.email}${u.cargo ? ' · ' + u.cargo : ''}</div>
+            </td>
+            <td>${modsHtml}</td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" onclick="editarUsuario('${u.email}')">✏️ Editar</button>
+              <button class="btn btn-soft btn-sm" onclick="enviarResetSenha('${u.email}')">🔑 Senha</button>
+              ${btnRemover}
+            </td>
+          </tr>`;
+      });
+
+      html += `</tbody></table></div>`;
+      div.innerHTML = html;
+    };
+
+    window.removerUsuario = async function(docId, email) {
+      if (!confirm(`Tem certeza que deseja remover o acesso salvo no banco para:\n\n${email}?`)) return;
+      try {
+        await deleteDoc(doc(db, "perfis_email", docId));
+        carregarUsuarios();
+      } catch (err) {
+        alert('Erro ao remover: ' + err.message);
+      }
+    };
+
+    function rotuloModulo(m) {
+      const mapa = {
+        secretaria: '🏛️ Secretaria',
+        portaria: '🚪 Portaria',
+        aee: '🌟 AEE',
+        transporte: '🚌 Transporte',
+        voluntarios: '🤝 Voluntários'
+      };
+      return mapa[m] || m;
+    }
+  </script>
+</body>
+</html>

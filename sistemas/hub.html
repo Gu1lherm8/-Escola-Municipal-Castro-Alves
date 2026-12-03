@@ -164,6 +164,206 @@
       border: 1px solid rgba(234, 88, 12, 0.4);
     }
 
+    .role-aee-vol {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(0, 168, 120, 0.25));
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    /* Saudação e Mural de Recados da Secretaria */
+    .greeting-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    .greeting-title span {
+      color: var(--gold);
+    }
+
+    .recados-board {
+      background: linear-gradient(145deg, rgba(249, 195, 31, 0.12), rgba(16, 36, 27, 0.94));
+      border: 1.5px solid rgba(249, 195, 31, 0.45);
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .recados-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .recados-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recados-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .recados-count-badge {
+      background: var(--gold);
+      color: #0b1a13;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .btn-recado-novo {
+      background: var(--gold);
+      color: #0b1a13;
+      border: none;
+      border-radius: 9px;
+      padding: 0.48rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-recado-novo:hover { filter: brightness(1.06); }
+
+    .recado-composer {
+      display: none;
+      background: rgba(11, 26, 19, 0.85);
+      border: 1px solid rgba(249, 195, 31, 0.3);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .recado-composer.open { display: block; }
+
+    .recado-form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .recado-form-grid { grid-template-columns: 1fr; }
+    }
+
+    .recado-input, .recado-select, .recado-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 0.58rem 0.8rem;
+      outline: none;
+    }
+
+    .recado-select option { background: #10241b; color: #ffffff; }
+
+    .recado-input:focus, .recado-select:focus, .recado-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .recados-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .recado-card {
+      background: rgba(16, 36, 27, 0.92);
+      border: 1px solid rgba(249, 195, 31, 0.25);
+      border-left: 4px solid var(--gold);
+      border-radius: 11px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .recado-card.prio-urgente {
+      border-left-color: #f87171;
+      background: rgba(127, 29, 29, 0.25);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .recado-card.prio-normal {
+      border-left-color: #34d399;
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .recado-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .recado-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .recado-pill-urgente { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .recado-pill-importante { background: rgba(249, 195, 31, 0.2); color: var(--gold); }
+    .recado-pill-normal { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+    .recado-card h4 { font-size: 0.96rem; color: #ffffff; margin-bottom: 3px; }
+    .recado-card p { font-size: 0.88rem; color: #e2ede7; line-height: 1.45; white-space: pre-line; }
+
+    .recado-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-ciente {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      border-radius: 8px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ciente.ok {
+      background: rgba(16, 185, 129, 0.32);
+      color: #ffffff;
+    }
+
+    .btn-excluir-recado {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 0.38rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .user-email-text {
       color: var(--text);
       max-width: 180px;
@@ -534,14 +734,56 @@
   <!-- Conteúdo Principal -->
   <main class="workspace-container">
     <header class="workspace-header">
-      <h1 class="workspace-title">Módulos Operacionais</h1>
-      <p class="workspace-desc">Selecione o sistema desejado para emissão de carteirinhas, gestão de autorizações ou controle de frequência.</p>
+      <h1 class="greeting-title" id="greetingTitle">Módulos <span>Operacionais</span></h1>
+      <p class="workspace-desc">Selecione o sistema desejado abaixo ou confira os recados da secretaria.</p>
     </header>
 
     <div class="permission-notice" id="permissionNotice">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       <span id="permissionText">Você está conectado com privilégios de <strong>Secretaria Geral</strong>. Todos os módulos estão liberados para consulta e alteração.</span>
     </div>
+
+    <!-- MURAL / ABA DE RECADOS DA SECRETARIA (BEM VISÍVEL) -->
+    <section class="recados-board" id="recadosBoard" style="display:none;">
+      <div class="recados-head">
+        <div class="recados-title-wrap">
+          <span style="font-size:1.3rem;">📢</span>
+          <h2 class="recados-title">Mural de Recados da Secretaria</h2>
+          <span class="recados-count-badge" id="recadosCountBadge">0</span>
+        </div>
+        <button type="button" class="btn-recado-novo" id="btnToggleComposer" style="display:none;" onclick="toggleRecadoComposer()">
+          + Lançar Novo Recado
+        </button>
+      </div>
+
+      <!-- Formulário para a Secretaria escrever recados por Sistema -->
+      <form class="recado-composer" id="recadoComposer" onsubmit="enviarNovoRecado(event)">
+        <div class="recado-form-grid">
+          <input type="text" id="recadoTitulo" class="recado-input" placeholder="Título do recado (ex: Atenção reposições)" required>
+          <select id="recadoModulo" class="recado-select">
+            <option value="voluntarios">🤝 Sistema: Voluntários Sociais</option>
+            <option value="aee">🌟 Sistema: AEE / Sala de Recursos</option>
+            <option value="portaria">🚪 Sistema: Portaria &amp; Pátio</option>
+            <option value="transporte">🚌 Sistema: Transporte Escolar</option>
+            <option value="todos">🏫 Todos os Sistemas (Geral)</option>
+          </select>
+          <select id="recadoPrioridade" class="recado-select">
+            <option value="importante">⚠️ Importante (Dourado)</option>
+            <option value="urgente">🚨 Urgente (Vermelho)</option>
+            <option value="normal">✅ Informativo (Verde)</option>
+          </select>
+        </div>
+        <textarea id="recadoMensagem" class="recado-textarea" rows="2" placeholder="Escreva aqui o recado para quem acessar o sistema selecionado..." required></textarea>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+          <button type="button" class="nav-btn" onclick="toggleRecadoComposer()">Cancelar</button>
+          <button type="submit" class="btn-recado-novo" id="btnPublicarRecado">Publicar Recado no Sistema</button>
+        </div>
+      </form>
+
+      <div class="recados-list" id="recadosList">
+        <p style="font-size:0.86rem; color:var(--text-muted);">Carregando recados...</p>
+      </div>
+    </section>
 
     <div class="modules-grid">
 
@@ -737,6 +979,38 @@
         </a>
       </article>
 
+      <!-- Módulo Montador de Convites Formatura G05 -->
+      <article class="module-card card-estudio" id="cardConviteFormatura">
+        <div>
+          <div class="module-badge">
+            <span class="badge-indicator badge-indicator-gold"></span>
+            <span>Formatura G05 · Frente e Verso A4</span>
+          </div>
+          <h2 class="module-title">Convites de Formatura</h2>
+          <p class="module-summary">Montagem automática em lote dos convites da formatura G05. Verso e laterais fixos travados: substitua apenas a imagem central e baixe em PDF ou Word.</p>
+
+          <ul class="module-capabilities">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Carregamento de pasta inteira em lote</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Download direto em PDF A4 frente e verso</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Exportação pronta para Word (.DOCX e .ZIP)</span>
+            </li>
+          </ul>
+        </div>
+
+        <a href="/sistemas/convite-formatura/index.html" class="btn-module-open" id="btnLinkConviteFormatura">
+          <span>Acessar Convites Formatura</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </article>
+
     </div>
 
     <!-- Botão de Gerenciamento de Usuários (só aparece para secretaria) -->
@@ -755,13 +1029,22 @@
       auth, 
       signOut, 
       onAuthStateChanged, 
-      obterPerfilUsuario 
-    } from "./firebase-config.js?v=2";
+      obterPerfilUsuario,
+      temAcessoModulo,
+      saudacaoPorHorario,
+      listarRecados,
+      publicarRecado,
+      marcarRecadoCiente,
+      excluirRecado,
+      recadoEhParaUsuario,
+      rotuloSistemaRecado
+    } from "./firebase-config.js?v=6";
 
     const loadingOverlay = document.getElementById('loadingOverlay');
     const userEmailDisplay = document.getElementById('userEmailDisplay');
     const userRoleBadge = document.getElementById('userRoleBadge');
     const permissionText = document.getElementById('permissionText');
+    const greetingTitle = document.getElementById('greetingTitle');
     const btnLogout = document.getElementById('btnLogout');
 
     const cardTransporte = document.getElementById('cardTransporte');
@@ -770,10 +1053,18 @@
     const cardPortaria = document.getElementById('cardPortaria');
     const cardQuadroPessoal = document.getElementById('cardQuadroPessoal');
     const cardEstudio3x4 = document.getElementById('cardEstudio3x4');
+    const cardConviteFormatura = document.getElementById('cardConviteFormatura');
+
+    let perfilAtual = null;
+
+    function esc(s) {
+      const d = document.createElement('div');
+      d.textContent = s == null ? '' : String(s);
+      return d.innerHTML;
+    }
 
     // 1. Aplicação instantânea do perfil salvo na sessão (zero flicker)
     const perfilSalvoStr = sessionStorage.getItem('castro_alves_user');
-    const authAtiva = sessionStorage.getItem('castro_alves_auth') === 'true';
 
     if (perfilSalvoStr) {
       try {
@@ -793,86 +1084,196 @@
         sessionStorage.setItem('castro_alves_auth', 'true');
         localStorage.setItem('sigea_auth', 'ok');
         aplicarPermissoes(perfil);
+        carregarMuralRecados(perfil);
         if (loadingOverlay) loadingOverlay.classList.add('hidden');
       } else {
-        // Só redireciona se realmente não houver nenhuma sessão válida
         if (!sessionStorage.getItem('castro_alves_auth')) {
           sessionStorage.clear();
           localStorage.removeItem('sigea_auth');
           window.location.replace('/sistemas/index.html');
         } else {
-          // Mantém o painel visível se já autenticado na sessão
           if (loadingOverlay) loadingOverlay.classList.add('hidden');
         }
       }
     });
 
     function aplicarPermissoes(perfil) {
-      userEmailDisplay.textContent = perfil.email || 'Usuário';
-      const role = (perfil.perfil || 'secretaria').toLowerCase();
+      perfilAtual = perfil;
+      const nomeExibicao = perfil.nome || perfil.email || 'Usuário';
+      userEmailDisplay.textContent = nomeExibicao;
 
-      // Configuração visual do crachá
+      // Saudação somente com o nome (sem cargo!)
+      if (greetingTitle) {
+        const saudacao = saudacaoPorHorario(nomeExibicao);
+        const partes = saudacao.split(',');
+        greetingTitle.innerHTML = `${esc(partes[0])}, <span>${esc(partes.slice(1).join(',').trim())}</span> 👋`;
+      }
+
+      const role = (perfil.perfil || 'secretaria').toLowerCase();
+      const isSecretaria = role === 'secretaria';
+      const temAee = temAcessoModulo(perfil, 'aee');
+      const temVol = temAcessoModulo(perfil, 'voluntarios');
+      const temPort = temAcessoModulo(perfil, 'portaria');
+      const temTransp = temAcessoModulo(perfil, 'transporte');
+      const temQuadro = temAcessoModulo(perfil, 'quadro-pessoal') || isSecretaria;
+      const temEstudio = temAcessoModulo(perfil, 'estudio-3x4') || isSecretaria;
+      const temConvite = temAcessoModulo(perfil, 'convite-formatura') || isSecretaria;
+
+      if (cardQuadroPessoal) cardQuadroPessoal.style.display = temQuadro ? 'flex' : 'none';
+      if (cardEstudio3x4) cardEstudio3x4.style.display = temEstudio ? 'flex' : 'none';
+      if (cardConviteFormatura) cardConviteFormatura.style.display = temConvite ? 'flex' : 'none';
+      cardPortaria.style.display = temPort ? 'flex' : 'none';
+      cardTransporte.style.display = temTransp ? 'flex' : 'none';
+      cardAEE.style.display = temAee ? 'flex' : 'none';
+      cardVoluntarios.style.display = temVol ? 'flex' : 'none';
+
+      const linkAdmin = document.getElementById('linkAdminUsuarios');
+      if (linkAdmin) linkAdmin.style.display = isSecretaria ? 'block' : 'none';
+
+      const btnComposer = document.getElementById('btnToggleComposer');
+      if (btnComposer) btnComposer.style.display = isSecretaria ? 'inline-flex' : 'none';
+
       userRoleBadge.className = 'user-role';
 
-      if (role === 'secretaria') {
+      if (isSecretaria) {
         userRoleBadge.classList.add('role-secretaria');
         userRoleBadge.textContent = 'SECRETARIA · TUDO';
-        permissionText.innerHTML = 'Você está conectado como <strong>Secretaria Geral</strong>. Todos os módulos estão liberados para consulta e emissão.';
-        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'flex';
-        if (cardEstudio3x4) cardEstudio3x4.style.display = 'flex';
-        cardPortaria.style.display = 'flex';
-        cardTransporte.style.display = 'flex';
-        cardAEE.style.display = 'flex';
-        cardVoluntarios.style.display = 'flex';
-        // Mostra botão de gerenciar usuários somente para a secretaria
-        const linkAdmin = document.getElementById('linkAdminUsuarios');
-        if (linkAdmin) linkAdmin.style.display = 'block';
-      } 
-      else if (role === 'portaria' || role === 'patio') {
-        userRoleBadge.classList.add('role-portaria');
-        userRoleBadge.textContent = 'PORTARIA & PÁTIO';
-        permissionText.innerHTML = 'Você está conectado como <strong>Portaria & Pátio</strong>. Acesso prioritário para a Consulta Rápida de Alunos e Ônibus.';
-        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
-        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        cardPortaria.style.display = 'flex';
-        cardTransporte.style.display = 'none';
-        cardAEE.style.display = 'none';
-        cardVoluntarios.style.display = 'none';
-      }
-      else if (role === 'voluntarios') {
+        permissionText.innerHTML = `Olá, <strong>${esc(nomeExibicao)}</strong>! Todos os módulos e o mural de recados estão liberados para você.`;
+      } else if (temAee && temVol) {
+        userRoleBadge.classList.add('role-aee-vol');
+        userRoleBadge.textContent = 'AEE & VOLUNTÁRIOS';
+        permissionText.innerHTML = `Olá, <strong>${esc(nomeExibicao)}</strong>! Os módulos de <strong>Saída Antecipada (AEE)</strong> e <strong>Voluntários Sociais (Faltas)</strong> estão liberados para você.`;
+      } else if (temVol) {
         userRoleBadge.classList.add('role-voluntarios');
         userRoleBadge.textContent = 'VOLUNTÁRIOS';
-        permissionText.innerHTML = 'Você está conectado como <strong>Coordenação de Voluntários</strong>. Apenas o módulo de frequência e faltas está ativo para seu perfil.';
-        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
-        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        cardPortaria.style.display = 'none';
-        cardTransporte.style.display = 'none';
-        cardAEE.style.display = 'none';
-        cardVoluntarios.style.display = 'flex';
-      } 
-      else if (role === 'aee') {
+        permissionText.innerHTML = `Olá, <strong>${esc(nomeExibicao)}</strong>! O módulo de frequência e faltas está ativo para você.`;
+      } else if (temAee) {
         userRoleBadge.classList.add('role-aee');
         userRoleBadge.textContent = 'AEE / SALA DE RECURSOS';
-        permissionText.innerHTML = 'Você está conectado como <strong>Sala de Recursos (AEE)</strong>. Apenas as carteirinhas de AEE estão liberadas.';
-        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
-        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        cardPortaria.style.display = 'none';
-        cardTransporte.style.display = 'none';
-        cardAEE.style.display = 'flex';
-        cardVoluntarios.style.display = 'none';
-      } 
-      else if (role === 'transporte') {
+        permissionText.innerHTML = `Olá, <strong>${esc(nomeExibicao)}</strong>! O módulo de carteirinhas AEE está liberado para você.`;
+      } else if (temTransp) {
         userRoleBadge.classList.add('role-transporte');
         userRoleBadge.textContent = 'TRANSPORTE';
-        permissionText.innerHTML = 'Você está conectado como <strong>Transporte Escolar</strong>. Acesso liberado para carteirinhas e consulta de pátio.';
-        if (cardQuadroPessoal) cardQuadroPessoal.style.display = 'none';
-        if (cardEstudio3x4) cardEstudio3x4.style.display = 'none';
-        cardPortaria.style.display = 'flex';
-        cardTransporte.style.display = 'flex';
-        cardAEE.style.display = 'none';
-        cardVoluntarios.style.display = 'none';
+        permissionText.innerHTML = `Olá, <strong>${esc(nomeExibicao)}</strong>! Acesso liberado para Transporte Escolar e Portaria.`;
+      } else {
+        userRoleBadge.classList.add('role-portaria');
+        userRoleBadge.textContent = 'PORTARIA & PÁTIO';
+        permissionText.innerHTML = `Olá, <strong>${esc(nomeExibicao)}</strong>! Acesso prioritário para a Consulta Rápida da Portaria.`;
       }
     }
+
+    async function carregarMuralRecados(perfil) {
+      const board = document.getElementById('recadosBoard');
+      const listEl = document.getElementById('recadosList');
+      const countEl = document.getElementById('recadosCountBadge');
+      if (!board || !listEl) return;
+
+      const isSecretaria = (perfil.perfil || '').toLowerCase() === 'secretaria';
+      const todos = await listarRecados();
+      const visiveis = todos.filter(r => recadoEhParaUsuario(r, perfil));
+
+      countEl.textContent = visiveis.length;
+
+      // Secretaria sempre vê o mural (para poder lançar recados); equipe vê se houver recados
+      if (!isSecretaria && visiveis.length === 0) {
+        board.style.display = 'none';
+        return;
+      }
+
+      board.style.display = 'block';
+
+      if (visiveis.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.88rem; color:var(--text-muted);">Nenhum recado lançado ainda. Clique em <strong>"+ Lançar Novo Recado"</strong> para publicar um aviso em qualquer sistema.</p>`;
+        return;
+      }
+
+      const nomeAtual = perfil.nome || perfil.email;
+
+      listEl.innerHTML = visiveis.map(r => {
+        const prio = r.prioridade || 'importante';
+        const prioTxt = prio === 'urgente' ? '🚨 URGENTE' : (prio === 'normal' ? '✅ INFORMATIVO' : '⚠️ IMPORTANTE');
+        const dt = r.criadoEm ? new Date(r.criadoEm).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+        const cientes = Array.isArray(r.cientes) ? r.cientes : [];
+        const jaViu = cientes.includes(nomeAtual);
+        const modLabel = rotuloSistemaRecado(r.modulo || 'voluntarios');
+
+        return `
+          <div class="recado-card prio-${esc(prio)}">
+            <div style="flex:1; min-width:220px;">
+              <div class="recado-meta">
+                <span class="recado-pill recado-pill-${esc(prio)}">${prioTxt}</span>
+                <span>📌 ${esc(modLabel)}</span>
+                <span>• Por <strong>${esc(r.autorNome || 'Secretaria')}</strong></span>
+                ${dt ? `<span>• ${esc(dt)}</span>` : ''}
+              </div>
+              <h4>${esc(r.titulo)}</h4>
+              <p>${esc(r.mensagem)}</p>
+              ${cientes.length > 0 ? `<div style="margin-top:6px; font-size:0.76rem; color:#6ee7b7;">✓ Visto por: ${esc(cientes.join(', '))}</div>` : ''}
+            </div>
+            <div class="recado-actions">
+              ${!isSecretaria ? `
+                <button type="button" class="btn-ciente ${jaViu ? 'ok' : ''}" onclick="confirmarCienteRecado('${esc(r.id)}')" ${jaViu ? 'disabled' : ''}>
+                  ${jaViu ? '✓ Ciente' : '✓ Marcar como Ciente'}
+                </button>
+              ` : `
+                <button type="button" class="btn-excluir-recado" onclick="removerRecadoHub('${esc(r.id)}')">🗑️ Apagar</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleRecadoComposer = function() {
+      const el = document.getElementById('recadoComposer');
+      if (el) el.classList.toggle('open');
+    };
+
+    window.enviarNovoRecado = async function(e) {
+      e.preventDefault();
+      if (!perfilAtual) return;
+      const btn = document.getElementById('btnPublicarRecado');
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+      try {
+        await publicarRecado({
+          titulo: document.getElementById('recadoTitulo').value,
+          mensagem: document.getElementById('recadoMensagem').value,
+          modulo: document.getElementById('recadoModulo').value,
+          prioridade: document.getElementById('recadoPrioridade').value,
+          autorNome: perfilAtual.nome || 'Secretaria',
+          autorEmail: perfilAtual.email || ''
+        });
+        document.getElementById('recadoComposer').reset();
+        document.getElementById('recadoComposer').classList.remove('open');
+        await carregarMuralRecados(perfilAtual);
+      } catch (err) {
+        alert('Não foi possível publicar o recado: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar Recado no Sistema';
+      }
+    };
+
+    window.confirmarCienteRecado = async function(id) {
+      if (!perfilAtual) return;
+      try {
+        await marcarRecadoCiente(id, perfilAtual.nome || perfilAtual.email);
+        await carregarMuralRecados(perfilAtual);
+      } catch (err) {
+        alert('Erro ao confirmar leitura: ' + err.message);
+      }
+    };
+
+    window.removerRecadoHub = async function(id) {
+      if (!confirm('Apagar este recado do mural?')) return;
+      try {
+        await excluirRecado(id);
+        await carregarMuralRecados(perfilAtual);
+      } catch (err) {
+        alert('Erro ao apagar recado: ' + err.message);
+      }
+    };
 
     // Ação de Logout Seguro
     btnLogout.addEventListener('click', async () => {
